@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunglon word game</title>
+<meta name="claude:search" content="A party word game for 3 to 8 people about bluffing and spotting the impostor. Everyone sees a secret word except one player, the chameleon, who has to blend in; players give one-word clues, vote and keep score. Plays on one phone passed around. Leafy green screens with an orange chameleon. Also called a social deduction game or bunglon.">
+<meta name="description" content="A bluffing word game for 3 to 8 people, on one phone or several.">
+<meta name="theme-color" content="#0e4a39">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#10201a);--ink:light-dark(#14130f,#f3f1e8);--soft:light-dark(#5b5850,#a9b8ae);--card:light-dark(#fff,#1a2f27);--line:light-dark(#d9d6cb,#34493f);--leaf:#0e4a39;--leaf2:#18664e;--coral:#ff7647;--deep:#2b0f05}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:600 clamp(34px,9vw,48px)/1.05 "EB Garamond",Georgia,serif;margin:0;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:clamp(30px,8vw,40px)}
+p{margin:0;text-wrap:pretty}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#app{min-height:100%;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:600px;margin:0 auto;padding:22px 18px 32px;display:flex;flex-direction:column;gap:18px}
+.soft{color:var(--soft)}
+.btn{min-height:52px;width:100%;border:0;border-radius:14px;padding:12px 18px;font-weight:800;background:var(--coral);color:var(--deep)}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.link{min-height:44px;background:none;border:0;padding:0 4px;color:var(--soft);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+input,select{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px;font-size:17px}
+form{display:flex;gap:10px}form .btn{width:auto;flex:none}
+form.col{flex-direction:column}form.col .btn{width:100%}
+label{display:grid;gap:6px;font-weight:700}
+/* top bar */
+header{background:var(--leaf);color:#fff;padding:max(10px,env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{font:600 24px/1 "EB Garamond",Georgia,serif}
+header .link{color:#d5e8de}header>*{white-space:nowrap}
+/* home */
+.home{flex:1;background:var(--leaf);color:#fff;display:flex;flex-direction:column}
+.home svg{display:block;width:100%;height:clamp(230px,43vh,400px)}
+.home main{flex:1;padding-top:8px;gap:12px}
+.home h1{font-size:clamp(48px,15vw,68px)}
+.home p{color:#d5e8de;max-width:34ch}
+.home .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #4d8f78}
+.home .link{color:#d5e8de}
+/* players */
+.who{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.who li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:8px 12px;min-height:54px}
+.who .n{flex:1;font-weight:800;overflow-wrap:anywhere}
+.who .n small{display:block;font-weight:500;font-size:14px;color:var(--soft)}
+.who .w{font:600 24px/1.1 "EB Garamond",Georgia,serif;text-align:right;overflow-wrap:anywhere}
+.dot{flex:none;width:34px;height:34px;border-radius:50% 50% 50% 8px;display:grid;place-items:center;font-weight:800;color:#14130f;background:var(--c)}
+.off{opacity:.5}
+.pick{display:grid;gap:10px}
+.pick button{display:flex;align-items:center;gap:12px;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px 14px;font-weight:800;text-align:left}
+/* word grid */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.grid>*{min-height:54px;display:grid;place-items:center;text-align:center;border:0;border-radius:9px;background:var(--card);padding:4px 2px;font-weight:700;font-size:13px;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
+.grid .hit{background:var(--coral);color:var(--deep);font-weight:800}
+.grid .miss{opacity:.35;text-decoration:line-through}
+/* secret card */
+.card{border-radius:22px;padding:22px 16px;background:var(--leaf);color:#fff;display:grid;gap:14px;align-content:center;min-height:340px;text-align:center;user-select:none;-webkit-user-select:none}
+.card .grid>*{background:var(--leaf2)}.card .grid .hit{background:var(--coral)}
+.card.cham{background:var(--coral);color:var(--deep)}.card.cham .grid>*{background:#ff9a75;color:var(--deep)}
+.card svg{width:min(210px,60%);margin:auto}
+.code{font:600 64px/1 "EB Garamond",Georgia,serif;letter-spacing:.12em;margin-right:-.12em}
+.share{background:var(--leaf);color:#fff;border-radius:22px;padding:20px 16px;display:grid;gap:12px;justify-items:center;text-align:center}
+.note{background:var(--coral);color:var(--deep);font-weight:700;padding:10px 18px;text-align:center}
+.end{margin-top:auto;display:grid;gap:6px}
+ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+@media(min-width:600px){.grid>*{font-size:15px;min-height:62px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="say" role="status" aria-live="polite" style="position:fixed;left:0;right:0;bottom:0"></div>
+
+<script type="module">
+import { newGame, act, view, MIN, MAX, TARGET } from './engine.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const COLORS = ['#ff9a75', '#ffd166', '#8fd3ff', '#b7e08a', '#f7a8d0', '#c9b6ff', '#7fe0cf', '#e5c9a0'];
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem('bunglon-' + k)); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem('bunglon-' + k) : localStorage.setItem('bunglon-' + k, JSON.stringify(v)); } catch {} },
+};
+
+let token = store.get('token');
+if (!/^[a-f0-9]{32}$/.test(token)) {
+  token = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  store.set('token', token);
+}
+
+let mode = null;            // null, 'local' or 'room'
+let game = null;            // full state, one-phone play only
+let V = null;               // what this phone may see
+let code = null;
+let page = 'home';          // home, host, join, rules
+let holder = null;          // who has confirmed they are holding the phone
+let peek = null;            // player whose card is open
+let lost = false;
+let run = 0;                // stops old poll loops
+
+/* ---------- drawing ---------- */
+const lizard = (c = '#ff7647', d = '#d9512a', l = '#ffb08f') => `
+  <path d="M112 150c-34-4-62 10-62 38 0 22 18 36 37 34 17-2 27-15 25-29-2-12-12-19-22-17-8 1-13 8-12 15" fill="none" stroke="${c}" stroke-width="15" stroke-linecap="round"/>
+  <path d="M150 158l-14 30-15 8M236 156l14 32 16 6" fill="none" stroke="${d}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 157c2-50 48-82 98-78 26 2 46 14 58 30l-10 48c-40 16-100 18-146 0z" fill="${c}"/>
+  <path d="M104 157c30-10 100-6 150-20l-4 20c-40 16-100 18-146 0z" fill="${d}"/>
+  <path d="M132 105c14 10 18 24 16 40M164 88c14 14 18 32 15 54M198 82c12 16 15 34 12 56" fill="none" stroke="${l}" stroke-width="9" stroke-linecap="round"/>
+  <path d="M238 142c-10-34-4-66 22-90 6 18 22 26 44 38 18 10 30 22 28 32-2 14-24 22-48 24-18 2-34 2-46-4z" fill="${c}"/>
+  <path d="M331 121c-20 6-42 8-62 4" fill="none" stroke="#2b0f05" stroke-width="4" stroke-linecap="round"/>
+  <path d="M331 122c-2 14-23 22-47 24-18 2-34 2-46-4 30 0 66-4 93-20z" fill="${d}"/>
+  <circle cx="276" cy="95" r="19" fill="${l}"/><circle cx="276" cy="95" r="12" fill="#fff"/><circle cx="281" cy="93" r="6" fill="#2b0f05"/>
+  <path d="M180 164l-8 28 18 6M218 163l4 30-18 5" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+const leaf = (x, y, a, s, f, v) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C30-46 96-50 150 0 96 44 30 42 0 0z" fill="${f}"/><path d="M0 0C30 42 96 44 150 0z" fill="${v}"/><path d="M4 0H140" stroke="#0e4a39" stroke-width="3"/></g>`;
+const scene = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An orange chameleon on a branch among big leaves">
+  <rect x="-400" width="1200" height="300" fill="#12574a"/><circle cx="215" cy="130" r="120" fill="#1b6e58"/><circle cx="215" cy="130" r="84" fill="#25816a"/>
+  ${leaf(-150, 90, 12, 1.6, '#18664e', '#145a45')}${leaf(560, 80, 168, 1.6, '#18664e', '#145a45')}
+  ${leaf(-20, 30, 30, .95, '#2f9a6c', '#237d58')}${leaf(420, 20, 140, 1, '#2f9a6c', '#237d58')}
+  <path d="M-400 236C-100 200 120 222 230 206S480 170 800 200" fill="none" stroke="#3b2417" stroke-width="20"/><path d="M-400 231C-100 195 120 217 230 201S480 165 800 195" fill="none" stroke="#6a4329" stroke-width="8"/>
+  <g transform="translate(16 7)">${lizard()}</g>
+  ${leaf(-30, 262, -24, 1, '#4fbf83', '#38a06b')}${leaf(430, 256, 200, 1.05, '#4fbf83', '#38a06b')}
+  ${leaf(-330, 270, -14, 1.5, '#2f9a6c', '#237d58')}${leaf(730, 264, 194, 1.5, '#2f9a6c', '#237d58')}
+  <path d="M-400 300V286C-60 264 80 300 200 290S480 270 800 288V300z" fill="#0e4a39"/></svg>`;
+const mark = (...c) => `<svg viewBox="40 45 300 185" aria-hidden="true">${lizard(...c)}</svg>`;
+
+/* ---------- helpers ---------- */
+const P = id => V.players.find(p => p.id === id);
+const mine = () => V.players.filter(p => p.mine);
+const name = id => esc(P(id)?.name ?? 'Someone');
+const dot = p => `<span class="dot" style="--c:${COLORS[p.color]}" aria-hidden="true">${esc([...p.name][0].toUpperCase())}</span>`;
+const btn = (label, a, cls = '') => `<button class="btn ${cls}" data-a='${esc(JSON.stringify(a))}'>${label}</button>`;
+const ui = (label, u, cls = 'btn') => `<button class="${cls}" data-u="${u}">${label}</button>`;
+const grid = (o = {}) => `<div class="grid" lang="en">${V.r.words.map((w, i) => {
+  const cls = i === o.hit ? 'hit' : o.miss?.includes(i) ? 'miss' : '';
+  return o.tap ? `<button class="${cls}" ${cls ? 'disabled' : ''} data-a='{"type":"guess","word":${i}}'>${esc(w)}</button>` : `<div class="${cls}">${esc(w)}</div>`;
+}).join('')}</div>`;
+const list = (ps, right = () => '', sub = () => '') => `<ul class="who">${ps.map(p => `<li class="${p.online ? '' : 'off'}">${dot(p)}<span class="n">${esc(p.name)}<small>${[sub(p), p.online ? '' : 'offline'].filter(Boolean).join(', ')}</small></span>${right(p)}</li>`).join('')}</ul>`;
+const waiting = ids => `<p class="soft">Waiting for ${ids.map(name).join(', ')}.</p>`;
+const pass = (id, why) => `<h2>Pass the phone to ${name(id)}</h2><p class="soft">${why}</p><div class="card">${mark('#4fbf83', '#38a06b', '#8fe0b3')}</div>${ui(`I’m ${name(id)}`, 'hold:' + id)}`;
+const face = id => {
+  const c = V.r.cards[id];
+  return c.cham
+    ? `<div class="card cham"><h2>You are the chameleon</h2><p>The word is one of these. Listen, blend in, don’t get caught.</p>${grid()}</div>`
+    : `<div class="card"><p>${esc(V.r.topic)}. The secret word is</p><h2>${esc(V.r.words[c.secret])}</h2>${grid({ hit: c.secret })}</div>`;
+};
+
+/* ---------- screens ---------- */
+const home = () => `<div class="home">${scene}<main><h1>Bunglon</h1><p>Everyone knows the secret word except one of you. Find the chameleon before it works the word out.</p>
+  ${store.get('local') ? ui('Continue your game', 'resume') : ''}
+  ${ui('Play on one phone', 'local', store.get('local') ? 'btn alt' : 'btn')}${ui('Start a room for several phones', 'host', 'btn alt')}${ui('Join a room', 'join', 'btn alt')}
+  <div>${ui('How to play', 'rules', 'link')}</div></main></div>`;
+
+const hostForm = () => `<main><h2>Start a room</h2><p class="soft">You’ll get a code to share. Friends without a phone can share yours.</p>
+  <form class="col" data-f="host"><label>Your name<input id="hname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Open the room</button></form></main>`;
+
+const joinForm = () => `<main><h2>Join a room</h2><form class="col" data-f="join">
+  <label>Room code<input id="jcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" value="${esc(code || '')}"></label>
+  <label>Your name<input id="jname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Join</button></form></main>`;
+
+const rules = () => `<main><h2>How to play</h2><ol>
+  <li>Everyone looks at their own card. All cards show the same 16 words. One word is marked, except on the chameleon’s card.</li>
+  <li>Take turns giving a one-word clue. Too obvious and the chameleon learns the word. Too vague and you look guilty.</li>
+  <li>Argue about it, then vote. The dealer, who gives the first clue, breaks a tie.</li>
+  <li>If the chameleon is caught, it gets one guess at the word. With three players it gets two.</li></ol>
+  <h2>Scoring</h2>${`<ul class="who">
+  <li><span class="n">Chameleon escapes</span><span class="w">Chameleon +2</span></li>
+  <li><span class="n">Caught, but guesses the word</span><span class="w">Chameleon +1</span></li>
+  <li><span class="n">Caught and guesses wrong</span><span class="w">Others +2</span></li></ul>`}
+  <p class="soft">First to ${TARGET} wins. With 7 or 8 players, the words are hidden after the last clue.</p>${ui('Back', 'back')}</main>`;
+
+const screens = {
+  lobby() {
+    const n = V.players.length;
+    return `${mode === 'room' ? `<div class="share"><p>Room code</p><div class="code">${V.code}</div>${ui('Copy invite link', 'share')}</div>` : '<h2>Who’s playing?</h2>'}
+      ${n ? list(V.players, p => p.mine || V.host ? `<button class="link" data-a='{"type":"remove","id":${p.id}}' aria-label="Remove ${esc(p.name)}">Remove</button>` : '', p => [mode === 'room' && p.mine ? 'this phone' : '', p.score ? p.score + ' points' : ''].filter(Boolean).join(', ')) : ''}
+      ${n < MAX ? `<form data-f="add"><input id="pname" maxlength="14" autocomplete="off" aria-label="Player name" placeholder="${mode === 'room' ? 'Shares this phone' : 'Player name'}"><button class="btn alt">Add</button></form>` : ''}
+      ${V.host ? `<label>Words<select id="pack">${[['both', 'English and Indonesian topics'], ['en', 'English topics'], ['id', 'Indonesian topics']].map(([k, t]) => `<option value="${k}" ${V.pack === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
+      <div class="end">${V.host ? `<button class="btn" data-a='{"type":"start"}' ${n < MIN ? 'disabled' : ''}>${n < MIN ? `Add ${MIN - n} more to start` : 'Deal the cards'}</button>` : '<p class="soft">The host starts the game when everyone is in.</p>'}</div>`;
+  },
+  reveal() {
+    const todo = mine().find(p => V.r.cards[p.id] && !V.r.seen.includes(p.id));
+    if (!todo) return `<h2>Keep a straight face</h2>${waiting(V.r.order.filter(i => !V.r.seen.includes(i)))}${again()}`;
+    if (mine().length > 1 && holder !== todo.id) return pass(todo.id, 'Everyone else, look away.');
+    return peek === todo.id
+      ? `${face(todo.id)}${btn('Hide it, I’m ready', { type: 'seen', id: todo.id })}`
+      : `<h2>${esc(todo.name)}, here’s your card</h2><p class="soft">Make sure nobody can see your screen.</p><div class="card">${mark('#4fbf83', '#38a06b', '#8fe0b3')}</div>${ui('Show my card', 'peek:' + todo.id)}`;
+  },
+  clues() {
+    const id = V.r.order[V.r.clues.length], me = P(id)?.mine;
+    return `<div><p class="soft">${esc(V.r.topic)}</p><h2>${me ? `${name(id)}, give one word` : `${name(id)} is thinking`}</h2></div>
+      ${me ? `<form data-f="clue" data-id="${id}"><input id="word" maxlength="24" autocomplete="off" aria-label="Your clue" placeholder="Your clue"><button class="btn">Send</button></form>${btn('I said it out loud', { type: 'clue', id, aloud: true }, 'alt')}` : ''}
+      ${clues()}${grid()}${again()}`;
+  },
+  discuss() {
+    return `<h2>Who’s bluffing?</h2><p class="soft">Ask people to defend their clue. Vote when you’ve heard enough.</p>${clues()}${words()}${again()}
+      <div class="end">${V.host ? btn('Start the vote', { type: 'vote-open' }) : '<p class="soft">The host opens the vote.</p>'}</div>`;
+  },
+  vote() {
+    const todo = mine().find(p => V.r.cards[p.id] && !V.r.voted.includes(p.id));
+    if (!todo) return `<h2>Vote sent</h2>${waiting(V.r.order.filter(i => !V.r.voted.includes(i)))}${clues()}`;
+    if (mine().length > 1 && holder !== todo.id) return pass(todo.id, 'Votes stay secret until everyone has voted.');
+    return `<h2>${esc(todo.name)}, who is the chameleon?</h2><div class="pick">${V.r.order.filter(i => i !== todo.id).map(i => `<button data-a='${esc(JSON.stringify({ type: 'vote', id: todo.id, for: i }))}'>${dot(P(i))}<span>${name(i)}${clueOf(i) ? `<br><span class="soft">${esc(clueOf(i))}</span>` : ''}</span></button>`).join('')}</div>`;
+  },
+  tie() {
+    const d = V.r.order[0];
+    return `<h2>It’s a tie</h2><p class="soft">${name(d)} gave the first clue, so ${name(d)} decides.</p>${P(d)?.mine ? `<div class="pick">${V.r.tied.map(i => `<button data-a='{"type":"tie","for":${i}}'>${dot(P(i))}${name(i)}</button>`).join('')}</div>` : list(V.r.tied.map(P))}`;
+  },
+  guess() {
+    const c = V.r.cham, me = P(c)?.mine;
+    return `<h2>Caught! ${name(c)} is the chameleon</h2><p class="soft">${me ? `${name(c)}, tap the secret word to steal a point. ${V.r.left === 2 ? 'You have two guesses.' : V.r.guesses.length ? 'Wrong. One guess left.' : 'You have one guess.'} Everyone else, say nothing.` : `${name(c)} is guessing the word. Say nothing.`}</p>${grid({ tap: me, miss: V.r.guesses })}${clues()}`;
+  },
+  result() {
+    const r = V.r, over = V.phase === 'over', top = Math.max(...V.players.map(p => p.score));
+    const won = V.players.filter(p => p.score === top).map(p => esc(p.name)).join(' and ');
+    const says = {
+      escaped: `${name(r.accused)} was innocent. ${name(r.cham)} was the chameleon and scores 2.`,
+      stolen: `You caught ${name(r.cham)}, but the chameleon named the word and scores 1.`,
+      caught: `${name(r.cham)} was the chameleon and guessed wrong. Everyone else scores 2.`,
+    }[r.outcome];
+    return `<h2>${over ? `${won} ${won.includes(' and ') ? 'win' : 'wins'} the game` : { escaped: 'The chameleon got away', stolen: 'The chameleon stole it', caught: 'The chameleon is caught' }[r.outcome]}</h2><p>${says}</p>
+      <div class="card ${r.outcome === 'caught' ? '' : 'cham'}" style="min-height:0"><p>The word was</p><h2>${esc(r.words[r.secret])}</h2></div>
+      ${list([...V.players].sort((a, b) => b.score - a.score), p => `<span class="w">${p.score}${r.points[p.id] ? ` (+${r.points[p.id]})` : ''}</span>`, p => r.votes[p.id] ? `voted for ${name(r.votes[p.id])}` : 'joining next round')}
+      <div class="end">${V.host ? (over ? btn('Play again', { type: 'again' }) : btn('Next round', { type: 'start' }) + `<button class="link" data-a='{"type":"lobby"}'>Change players</button>`) : '<p class="soft">The host starts the next round.</p>'}</div>`;
+  },
+};
+screens.over = screens.result;
+const clueOf = id => V.r.clues.find(c => c.id === id)?.word;
+const clues = () => V.r.clues.length ? list(V.r.clues.filter(c => P(c.id)).map(c => P(c.id)), p => `<span class="${clueOf(p.id) ? 'w' : 'soft'}">${esc(clueOf(p.id) || 'said aloud')}</span>`) : '';
+const words = () => V.r.order.length >= 7 ? '<p class="soft">With 7 or more players, the words stay hidden now.</p>' : grid();
+// A second look at your own card, for players who forgot.
+const again = () => {
+  const ps = mine().filter(p => V.r.cards[p.id] && V.r.seen.includes(p.id));
+  if (!ps.length) return '';
+  const open = ps.find(p => p.id === peek);
+  return open ? face(open.id) + ui('Hide card', 'unpeek', 'btn alt')
+    : `<div>${ps.map(p => ui(ps.length > 1 ? `${esc(p.name)}’s card` : 'Check my card again', 'peek:' + p.id, 'link')).join(' ')}</div>`;
+};
+
+/* ---------- render ---------- */
+let last = '';
+function render() {
+  const inGame = mode && V, seat = inGame && (mode === 'local' || mine().length);
+  let h;
+  if (page === 'rules') h = bar() + rules();
+  else if (seat) h = bar() + `<main>${screens[V.phase]()}${V.host && V.r && !['result', 'over'].includes(V.phase) ? `<div>${ui('End this round without scoring', 'void', 'link')}</div>` : ''}</main>`;
+  else if (page === 'host') h = bar() + hostForm();
+  else if (page === 'join' || inGame) h = bar() + joinForm();
+  else h = home();
+  h = (lost ? '<div class="note" role="status">Connection lost. Trying again.</div>' : '') + h;
+  if (h === last) return;
+  const f = document.activeElement, id = f?.id, keep = [...document.querySelectorAll('#app input')].map(e => [e.id, e.value]);
+  const before = $('app').dataset.s, now = [page, V?.phase, V?.round, holder].join();
+  $('app').innerHTML = last = h;
+  for (const [i, v] of keep) if (v && $(i)) $(i).value = v;
+  if (id && $(id)) $(id).focus();
+  if (before !== now) scrollTo(0, 0);
+  $('app').dataset.s = now;
+}
+const bar = () => `<header><b>Bunglon${mode === 'room' && V?.code ? ` · ${V.code}` : ''}</b><span>${page === 'rules' ? '' : ui('Rules', 'rules', 'link')} ${ui('Leave', 'leave', 'link')}</span></header>`;
+let sayT;
+function say(t) {
+  $('say').innerHTML = `<div class="note">${esc(t)}</div>`;
+  clearTimeout(sayT); sayT = setTimeout(() => { $('say').innerHTML = ''; }, 4000);
+}
+
+/* ---------- moves ---------- */
+async function post(path, data) {
+  let r;
+  try { r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, ...data }), signal: AbortSignal.timeout(35000) }); }
+  catch { throw Object.assign(new Error('Can’t reach the game server. One-phone play still works.'), { net: true }); }
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j) throw Object.assign(new Error(j?.error || 'Can’t reach the game server. One-phone play still works.'), { status: j?.error ? r.status : 0, net: !j?.error || r.status >= 500 });
+  return j;
+}
+function take(v) {
+  if (V && v.code === V.code && v.rev < V.rev) return;
+  if (V && (V.phase !== v.phase || V.round !== v.round)) { peek = null; holder = null; }
+  V = v; render();
+}
+async function move(a) {
+  try {
+    if (mode === 'local') {
+      act(game, 'local', a);
+      store.set('local', game);
+      take(view(game, 'local'));
+    } else take(await post('/api/act', { code, action: a }));
+    if (['seen', 'vote'].includes(a.type)) { peek = null; holder = null; render(); }
+    return true;
+  } catch (e) { say(e.message); return false; }
+}
+function enter(v) {
+  mode = 'room'; code = v.code; V = null; page = 'home'; peek = holder = null;
+  store.set('room', code);
+  try { history.replaceState(null, '', '#' + code); } catch {}
+  take(v); poll(++run);
+}
+async function poll(me) {
+  while (me === run) {
+    try {
+      const v = await post('/api/poll', { code, rev: V?.rev ?? 0 });
+      if (me !== run) return;
+      lost = false; take(v); render();
+    } catch (e) {
+      if (me !== run) return;
+      if (e.status === 404) { leave(); return say(e.message); }
+      lost = true; render();
+      await new Promise(r => setTimeout(r, 2000));
+    }
+  }
+}
+function leave() {
+  run++; mode = V = game = code = null; page = 'home'; lost = false; peek = holder = null;
+  store.set('room', null);
+  try { history.replaceState(null, '', location.pathname); } catch {}
+  render();
+}
+function local(g) { mode = 'local'; game = g; page = 'home'; peek = holder = null; V = view(game, 'local'); store.set('local', game); render(); }
+
+const taps = {
+  local: () => local(newGame('local')),
+  resume: () => local(store.get('local')),
+  host() { page = 'host'; render(); }, join() { page = 'join'; render(); },
+  rules() { page = 'rules'; render(); }, back() { page = 'home'; render(); },
+  leave() {
+    if (page === 'rules') return taps.back();
+    // Give up this phone's seats if the round hasn't started; mid-round the host can end it.
+    if (mode === 'room' && V?.phase === 'lobby') for (const p of mine()) post('/api/act', { code, action: { type: 'remove', id: p.id } }).catch(() => {});
+    leave();
+  },
+  void: () => move({ type: 'lobby' }),
+  hold(id) { holder = +id; render(); }, peek(id) { peek = +id; render(); }, unpeek() { peek = null; render(); },
+  async share() {
+    const url = `${location.origin}/#${code}`;
+    try { await navigator.clipboard.writeText(url); say('Invite link copied.'); } catch { say(url); }
+  },
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a],[data-u]');
+  if (!b || b.disabled) return;
+  if (b.dataset.a) return move(JSON.parse(b.dataset.a));
+  const [k, v] = b.dataset.u.split(':');
+  taps[k](v);
+});
+document.addEventListener('change', e => { if (e.target.id === 'pack') move({ type: 'pack', pack: e.target.value }); });
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target.dataset.f, b = e.target.querySelector('button');
+  b.disabled = true;
+  try {
+    if (f === 'add') { const n = $('pname').value; $('pname').value = ''; if (!await move({ type: 'add', name: n }) && $('pname')) $('pname').value = n; $('pname')?.focus(); }
+    if (f === 'clue') { const w = $('word').value; $('word').value = ''; if (!await move({ type: 'clue', id: +e.target.dataset.id, word: w }) && $('word')) $('word').value = w; }
+    if (f === 'host') { const n = $('hname').value; store.set('name', n); enter(await post('/api/create', { name: n })); }
+    if (f === 'join') { const n = $('jname').value, c = $('jcode').value.trim().toUpperCase(); store.set('name', n); enter(await post('/api/act', { code: c, action: { type: 'add', name: n } })); }
+  } catch (err) { say(err.message); }
+  b.disabled = false;
+});
+
+/* ---------- start ---------- */
+const invited = location.hash.slice(1).toUpperCase(), saved = store.get('room');
+if (/^[A-Z]{4}$/.test(invited) || saved) {
+  code = /^[A-Z]{4}$/.test(invited) ? invited : saved;
+  page = 'join'; render();
+  // Already seated in this room (a refresh or a locked phone)? Go straight back in.
+  post('/api/poll', { code, rev: 0 }).then(v => { if (v.players.some(p => p.mine)) enter(v); }).catch(e => { if (e.status === 404) { leave(); say(e.message); } });
+} else render();
+</script>
+</body>
+</html>
