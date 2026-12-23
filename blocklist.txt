@@ -1,0 +1,71 @@
+# Words that can't be sent in public rooms. One per line; restart the server after a change.
+# A leading * also blocks the word inside longer ones. Lines with spaces match as a phrase.
+# Digit swaps, spaced-out letters and stretched letters are handled by the filter.
+# Animal names and mild slang are left out on purpose, because they are fair clues.
+
+# Indonesian
+*bangsat
+bajingan
+goblok
+tolol
+*kontol
+memek
+*ngentot
+entot
+*jembut
+perek
+lonte
+pepek
+colmek
+coli
+*bokep
+bugil
+toket
+titit
+sange
+sangean
+vcs
+open bo
+pap tt
+jancok
+jancuk
+asu
+bencong
+banci
+maho
+kafir
+aseng
+cokin
+
+# English
+*fuck
+bitch
+bitches
+cunt
+dick
+cock
+pussy
+whore
+slut
+rape
+rapist
+porn
+porno
+nude
+nudes
+horny
+sex
+sexting
+*nigger
+nigga
+niggas
+faggot
+fag
+retard
+retarded
+tranny
+chink
+kike
+nazi
+kys
+kill yourself

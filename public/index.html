@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Sopo Intel</title>
-<meta name="claude:search" content="A party word game for 3 to 8 people about bluffing and spotting the undercover intel. Everyone sees a secret word except one player, who has to pretend to know it; players give one-word clues, vote and keep score. The host picks topic categories in English or Indonesian. Plays on one phone passed around. Red street scene with a bakso cart. Also called an impostor game or social deduction game.">
-<meta name="description" content="A bluffing word game for 3 to 8 people, on one phone or several.">
+<meta name="claude:search" content="A party word game for 3 to 10 people about bluffing and spotting the undercover intel. Everyone sees a secret word except one player, who pretends to know it; a second mode gives the intel a slightly different word without telling anyone. Players give one-word clues, vote and keep score, in English or Indonesian topics. Plays on one phone passed around; on its own site it also has private rooms and public rooms with chat. Red street scene with a bakso cart. Also called an impostor or social deduction game.">
+<meta name="description" content="A bluffing word game for 3 to 10 people, on one phone, several, or with strangers.">
 <meta name="theme-color" content="#a3231b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font:600 clamp(34px,9vw,48px)/1.05 "EB Garamond",Georgia,serif;margin:0;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
-h2{font-size:clamp(30px,8vw,40px)}
+h2{font-size:clamp(30px,8vw,40px)}h2.big{font-size:clamp(42px,12vw,60px)}
 p{margin:0;text-wrap:pretty}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
@@ -45,6 +45,7 @@ header .link{color:#ffe3d3}header>*{white-space:nowrap}
 .home p{color:#ffe3d3;max-width:34ch}
 .home .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #df7a68}
 .home .link{color:#ffe3d3}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 /* players */
 .who{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .who li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:8px 12px;min-height:54px}
@@ -74,21 +75,66 @@ header .link{color:#ffe3d3}header>*{white-space:nowrap}
 .share{background:var(--main);color:#fff;border-radius:22px;padding:20px 16px;display:grid;gap:12px;justify-items:center;text-align:center}
 .note{background:var(--pop);color:var(--deep);font-weight:700;padding:10px 18px;text-align:center}
 .end{margin-top:auto;display:grid;gap:6px}
-ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+ol,ul.plain{margin:0;padding-left:1.3em;display:grid;gap:8px}
+#say{position:fixed;left:0;right:0;bottom:0;z-index:5}
+/* public rooms: the game on top, the chat below, both inside the visible screen */
+.live{position:fixed;inset:0 0 auto;height:var(--h,100dvh);transform:translateY(var(--top,0));display:flex;flex-direction:column;overflow:hidden}
+.live #app{flex:none;min-height:0;max-height:62%}
+.live[data-phase=reveal] #app{max-height:84%}
+/* keyboard open: chatting keeps your word and the headline, giving a clue takes the whole screen */
+.typing:has(#msg:focus) main>:is(.grid,.two,.tags,.btn,.card,p:not(.strip)){display:none}
+.typing:has(#word:focus) #app{max-height:none}.typing:has(#word:focus) #chat{display:none}
+.live main{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;gap:10px}.live main>*{flex:none}
+.live header{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}
+.live h2{font-size:26px}.live h2.big{font-size:40px}
+.live .btn{min-height:46px;padding-block:8px}
+.live .card{min-height:0;padding:14px 10px;gap:8px;border-radius:16px}.live .card svg{width:64px!important}
+.live .grid>*{min-height:38px}
+.live #say{bottom:auto;top:calc(52px + env(safe-area-inset-top))}
+.clock{font-weight:800;font-variant-numeric:tabular-nums;background:#7d1610;border-radius:20px;padding:4px 14px}.clock:empty{display:none}
+.clock.hot{background:var(--pop);color:var(--deep)}
+.strip{background:var(--main);color:#fff;border-radius:12px;padding:8px 14px}.strip.spy{background:var(--pop);color:var(--deep)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:22px;background:var(--card);padding:4px 14px 4px 6px;font-weight:700;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.two>*{display:flex;align-items:center;gap:8px;min-height:50px;border:2px solid transparent;border-radius:12px;background:var(--card);padding:4px 8px;font-weight:700;font-size:14px;line-height:1.2;text-align:left;overflow-wrap:anywhere}
+.two button{border-color:var(--line)}
+.two small{display:block;font:600 18px/1.1 "EB Garamond",Georgia,serif}
+.tag .dot,.two .dot{width:28px;height:28px;font-size:14px}
+#chat{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--card);border-top:2px solid var(--line)}#chat[hidden]{display:none}
+#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding:10px 16px}
+#log>:first-child{margin-top:auto}
+#log p{font-size:15px;line-height:1.4;overflow-wrap:anywhere}#log [hidden]{display:none}
+#log .sys{color:var(--soft);font-size:14px;text-align:center}
+#log .clue{background:light-dark(#fff0c2,#54401a);border-radius:12px;padding:4px 12px}#log .clue b{font:600 22px/1.1 "EB Garamond",Georgia,serif}
+.nm{border:0;background:none;padding:0;font-weight:800}
+.d{display:inline-block;width:12px;height:12px;border-radius:50% 50% 50% 3px;background:var(--c);margin-right:6px}
+#quick{display:flex;gap:8px;overflow-x:auto;padding:4px 16px}#quick:empty{display:none}
+#quick button{flex:none;min-height:40px;border:2px solid var(--line);border-radius:20px;background:none;padding:4px 14px;font-weight:700;font-size:14px}
+#chat form{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px}#chat input,#chat form .btn{min-height:46px}
+dialog{border:0;border-radius:22px 22px 0 0;margin:auto auto 0;width:min(100%,480px);max-width:none;padding:22px 18px calc(22px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink)}
+dialog[open]{display:grid;gap:10px}dialog::backdrop{background:#0009}
+@media(min-width:860px){.live{flex-direction:row}.live #app{flex:1;max-height:none!important}.live #chat{flex:0 0 380px;border-top:0;border-left:2px solid var(--line)}}
 @media(min-width:600px){.grid>*,.grid .long{font-size:15px;min-height:62px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<div id="say" role="status" aria-live="polite" style="position:fixed;left:0;right:0;bottom:0"></div>
+<section id="chat" aria-label="Chat" hidden>
+  <div id="log" role="log" tabindex="0" aria-label="Messages"></div>
+  <div id="quick"></div>
+  <form data-f="chat"><input id="msg" maxlength="140" autocomplete="off" enterkeyhint="send" aria-label="Message" placeholder="Say something"><button class="btn">Send</button></form>
+</section>
+<dialog id="sheet"></dialog>
+<div id="say" role="status" aria-live="polite"></div>
 
 <script type="module">
 import { newGame, act, view, MIN, MAX, TARGET, CATS } from './engine.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const COLORS = ['#ff9a75', '#ffd166', '#8fd3ff', '#b7e08a', '#f7a8d0', '#c9b6ff', '#7fe0cf', '#e5c9a0'];
+const COLORS = ['#ff9a75', '#ffd166', '#8fd3ff', '#b7e08a', '#f7a8d0', '#c9b6ff', '#7fe0cf', '#e5c9a0', '#dbe86a', '#b9c0c9'];
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('sopointel-' + k)); } catch { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem('sopointel-' + k) : localStorage.setItem('sopointel-' + k, JSON.stringify(v)); } catch {} },
@@ -104,11 +150,15 @@ let mode = null;            // null, 'local' or 'room'
 let game = null;            // full state, one-phone play only
 let V = null;               // what this phone may see
 let code = null;
-let page = 'home';          // home, host, join, rules
+let page = 'home';          // home, host, join, gate (public rooms), rules
 let holder = null;          // who has confirmed they are holding the phone
 let peek = null;            // player whose card is open
 let lost = false;
 let run = 0;                // stops old poll loops
+let crowd = null;           // how many people are in public rooms
+let ends = 0;               // when the clock on this step runs out
+let heard = 0;              // last chat message received
+const muted = new Set();
 
 /* ---------- drawing ---------- */
 // Head and shoulders. The origin is the top left of a 120 by 150 box.
@@ -166,11 +216,15 @@ const waiting = ids => `<p class="soft">Waiting for ${ids.map(name).join(', ')}.
 const pass = (id, why) => `<h2>Pass the phone to ${name(id)}</h2><p class="soft">${why}</p><div class="card">${mark}</div>${ui(`I’m ${name(id)}`, 'hold:' + id)}`;
 const face = id => {
   const c = V.r.cards[id];
+  if (c.word) return `<div class="card"><p>${esc(P(id).name)}, your word is</p><h2 class="big">${esc(c.word)}</h2><p>One person has a slightly different word. It could be you.</p></div>`;
   return c.imp
     ? `<div class="card imp">${spy}<h2>You are the intel</h2><p>The word is one of these. Blend in with the warga and act like you know it.</p>${grid()}</div>`
     : `<div class="card"><p>${esc(V.r.topic)}. The secret word is</p><h2>${esc(V.r.words[c.secret])}</h2>${grid({ hit: c.secret })}</div>`;
 };
 
+const MODES = { classic: ['The intel knows', 'Everyone sees the word except the intel, who has to bluff.'], blind: ['Nobody knows', 'Everyone gets a word. The intel’s is slightly different, and even the intel isn’t told.'] };
+const setup = () => V.host ? `<div role="group" aria-labelledby="mt" style="display:grid;gap:8px"><b id="mt">Mode</b><div class="cats">${Object.entries(MODES).map(([k, [t]]) => `<button id="mode-${k}" aria-pressed="${V.mode === k}" data-a='{"type":"mode","mode":"${k}"}'>${t}</button>`).join('')}</div><p class="soft">${MODES[V.mode][1]}</p></div>${topics()}`
+  : `<p class="soft">Mode: ${MODES[V.mode][0]}. ${MODES[V.mode][1]}</p>${topics()}`;
 const topics = () => V.host ? `<div role="group" aria-labelledby="ct" style="display:grid;gap:8px"><b id="ct">Topics to draw from</b><div class="cats">
   ${[['all', 'Surprise me'], ...Object.entries(CATS)].map(([k, t]) => `<button id="cat-${k}" aria-pressed="${k === 'all' ? !V.cats.length : V.cats.includes(k)}" data-a='{"type":"cat","cat":"${k}"}'>${t}</button>`).join('')}</div>
   <select id="pack" aria-label="Topic language">${[['both', 'English and Indonesian'], ['en', 'English only'], ['id', 'Indonesian only']].map(([k, t]) => `<option value="${k}" ${V.pack === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`
@@ -179,34 +233,44 @@ const topics = () => V.host ? `<div role="group" aria-labelledby="ct" style="dis
 /* ---------- screens ---------- */
 const home = () => `<div class="home">${scene}<main><h1>Sopo Intel</h1><p>Everyone knows the secret word. One of you is an undercover intel, faking it. Sopo?</p>
   ${store.get('local') ? ui('Continue your game', 'resume') : ''}
-  ${ui('Play on one phone', 'local', store.get('local') ? 'btn alt' : 'btn')}${ui('Start a room for several phones', 'host', 'btn alt')}${ui('Join a room', 'join', 'btn alt')}
+  ${ui('Play on one phone', 'local', store.get('local') ? 'btn alt' : 'btn')}<div class="pair">${ui('Start a room', 'host', 'btn alt')}${ui('Join a room', 'join', 'btn alt')}</div>${ui('Play with strangers', 'gate', 'btn alt')}
   <div>${ui('How to play', 'rules', 'link')}</div></main></div>`;
 
-const hostForm = () => `<main><h2>Start a room</h2><p class="soft">You’ll get a code to share. Friends without a phone can share yours.</p>
+const hostForm = () => `<main><h2>Start a room</h2><p class="soft">For friends on their own phones. You’ll get a code to share, and anyone without a phone can use yours.</p>
   <form class="col" data-f="host"><label>Your name<input id="hname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Open the room</button></form></main>`;
 
 const joinForm = () => `<main><h2>Join a room</h2><form class="col" data-f="join">
   <label>Room code<input id="jcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" value="${esc(code || '')}"></label>
   <label>Your name<input id="jname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Join</button></form></main>`;
 
+const gate = () => `<main><h2>Play with strangers</h2>
+  <p>You’ll join a room of up to ${MAX} people and talk in the chat.${!crowd ? '' : !crowd.open ? ' <b>Public rooms are closed right now.</b>' : crowd.people ? ` ${crowd.people} ${crowd.people === 1 ? 'person is' : 'people are'} in public rooms now.` : ' Nobody is in one right now, so you’d be the first.'}</p>
+  <ul class="plain">
+    <li>You get a random nickname. Don’t share your real name, number or accounts.</li>
+    <li>Tap a name to mute or report someone. If enough of the room reports them, they’re removed.</li>
+    <li>When someone is reported, their recent messages are saved so they can be checked.</li></ul>
+  <div class="end">${ui('I’m 18 or older, find me a game', 'match')}<p class="soft">Under 18? Play with friends instead, on one phone or in a private room.</p></div></main>`;
+
 const rules = () => `<main><h2>How to play</h2><ol>
   <li>Everyone looks at their own card. All cards show the same 16 words. One word is marked, except on the intel’s card.</li>
   <li>Take turns giving a one-word clue. Too obvious and the intel learns the word. Too vague and you look guilty.</li>
   <li>Argue about it, then vote. The dealer, who gives the first clue, breaks a tie.</li>
   <li>If the intel is caught, they get one guess at the word. With three players they get two.</li></ol>
+  <h2>Nobody knows mode</h2><p>Everyone gets a word, but the intel’s is slightly different and nobody is told who has it. Give two rounds of clues, or one with 7 or more players, then vote. If the intel is caught, there is no last guess.</p>
+  <h2>Playing with strangers</h2><p>Public rooms take turns between the two modes, and every step has a clock. Nobody can type a word that’s on the card, in a clue or in the chat.</p>
   <h2>Scoring</h2>${`<ul class="who">
   <li><span class="n">Intel escapes</span><span class="w">Intel +2</span></li>
   <li><span class="n">Caught, but guesses the word</span><span class="w">Intel +1</span></li>
   <li><span class="n">Caught and guesses wrong</span><span class="w">Others +2</span></li></ul>`}
-  <p class="soft">First to ${TARGET} wins. With 7 or 8 players, the words are hidden after the last clue.</p>${ui('Back', 'back')}</main>`;
+  <p class="soft">First to ${TARGET} wins. With 7 or more players, the words are hidden after the last clue.</p>${ui('Back', 'back')}</main>`;
 
 const screens = {
   lobby() {
     const n = V.players.length;
     return `${mode === 'room' ? `<div class="share"><p>Room code</p><div class="code">${V.code}</div>${ui('Copy invite link', 'share')}</div>` : '<h2>Who’s playing?</h2>'}
       ${n ? list(V.players, p => p.mine || V.host ? `<button class="link" data-a='{"type":"remove","id":${p.id}}' aria-label="Remove ${esc(p.name)}">Remove</button>` : '', p => [mode === 'room' && p.mine ? 'this phone' : '', p.score ? p.score + ' points' : ''].filter(Boolean).join(', ')) : ''}
-      ${n < MAX ? `<form data-f="add"><input id="pname" maxlength="14" autocomplete="off" aria-label="Player name" placeholder="${mode === 'room' ? 'Shares this phone' : 'Player name'}"><button class="btn alt">Add</button></form>` : ''}
-      ${topics()}
+      ${n < MAX ? `<form id="f-add" data-f="add"><input id="pname" maxlength="14" autocomplete="off" aria-label="Player name" placeholder="${mode === 'room' ? 'Shares this phone' : 'Player name'}"><button class="btn alt">Add</button></form>` : ''}
+      ${setup()}
       <div class="end">${V.host ? `<button class="btn" data-a='{"type":"start"}' ${n < MIN ? 'disabled' : ''}>${n < MIN ? `Add ${MIN - n} more to start` : 'Deal the cards'}</button>` : '<p class="soft">The host starts the game when everyone is in.</p>'}</div>`;
   },
   reveal() {
@@ -218,13 +282,13 @@ const screens = {
       : `<h2>${esc(todo.name)}, here’s your card</h2><p class="soft">Make sure nobody can see your screen.</p><div class="card">${mark}</div>${ui('Show my card', 'peek:' + todo.id)}`;
   },
   clues() {
-    const id = V.r.order[V.r.clues.length], me = P(id)?.mine;
-    return `<div><p class="soft">${esc(V.r.topic)}</p><h2>${me ? `${name(id)}, give one word` : `${name(id)} is thinking`}</h2></div>
-      ${me ? `<form data-f="clue" data-id="${id}"><input id="word" maxlength="24" autocomplete="off" aria-label="Your clue" placeholder="Your clue"><button class="btn">Send</button></form>${btn('I said it out loud', { type: 'clue', id, aloud: true }, 'alt')}` : ''}
-      ${clues()}${grid()}${again()}`;
+    const id = V.r.turn, me = P(id)?.mine;
+    return `<div><p class="soft">${!V.r.blind ? esc(V.r.topic) : V.r.laps > 1 ? `Clue round ${V.r.lap} of ${V.r.laps}` : 'One clue each'}</p><h2>${me ? `${name(id)}, give one word` : `${name(id)} is thinking`}</h2></div>
+      ${me ? `<form id="f-clue" data-f="clue" data-id="${id}"><input id="word" maxlength="24" autocomplete="off" aria-label="Your clue" placeholder="Your clue"><button class="btn">Send</button></form>${btn('I said it out loud', { type: 'clue', id, aloud: true }, 'alt')}` : ''}
+      ${clues()}${V.r.blind ? '' : grid()}${again()}`;
   },
   discuss() {
-    return `<h2>Who’s bluffing?</h2><p class="soft">Ask people to defend their clue. Vote when you’ve heard enough.</p>${clues()}${words()}${again()}
+    return `<h2>Who’s bluffing?</h2><p class="soft">${V.r.blind ? 'Did your word match the others? If not, you may be the intel. Keep it to yourself.' : 'Ask people to defend their clue. Vote when you’ve heard enough.'}</p>${clues()}${words()}${again()}
       <div class="end">${V.host ? btn('Start the vote', { type: 'vote-open' }) : '<p class="soft">The host opens the vote.</p>'}</div>`;
   },
   vote() {
@@ -242,24 +306,33 @@ const screens = {
     return `<h2>Caught! ${name(c)} is the intel</h2><p class="soft">${me ? `${name(c)}, tap the secret word to steal a point. ${V.r.left === 2 ? 'You have two guesses.' : V.r.guesses.length ? 'Wrong. One guess left.' : 'You have one guess.'} Everyone else, say nothing.` : `${name(c)} is guessing the word. Say nothing.`}</p>${grid({ tap: me, miss: V.r.guesses })}${clues()}`;
   },
   result() {
-    const r = V.r, over = V.phase === 'over', top = Math.max(...V.players.map(p => p.score));
-    const won = V.players.filter(p => p.score === top).map(p => esc(p.name)).join(' and ');
-    const says = {
-      escaped: `${name(r.accused)} was innocent. ${name(r.imp)} was the intel and scores 2.`,
-      stolen: `You caught ${name(r.imp)}, but the intel named the word and scores 1.`,
-      caught: `${name(r.imp)} was the intel and guessed wrong. Everyone else scores 2.`,
-    }[r.outcome];
-    return `<h2>${over ? `${won} ${won.includes(' and ') ? 'win' : 'wins'} the game` : { escaped: 'The intel got away', stolen: 'The intel cracked the word', caught: 'The intel is caught' }[r.outcome]}</h2><p>${says}</p>
-      <div class="card ${r.outcome === 'caught' ? '' : 'imp'}" style="min-height:0"><p>The word was</p><h2>${esc(r.words[r.secret])}</h2></div>
-      ${list([...V.players].sort((a, b) => b.score - a.score), p => `<span class="w">${p.score}${r.points[p.id] ? ` (+${r.points[p.id]})` : ''}</span>`, p => r.votes[p.id] ? `voted for ${name(r.votes[p.id])}` : 'joining next round')}
-      ${over ? '' : topics()}
+    const r = V.r, over = V.phase === 'over';
+    return `<h2>${headline()}</h2><p>${story()}</p>
+      <div class="card ${r.outcome === 'caught' ? '' : 'imp'}" style="min-height:0"><p>The word was</p><h2>${esc(r.word)}</h2>${r.decoy ? `<p>${name(r.imp)} had <b>${esc(r.decoy)}</b></p>` : ''}</div>
+      ${list(ranked(), p => `<span class="w">${p.score}${r.points[p.id] ? ` (+${r.points[p.id]})` : ''}</span>`, p => r.votes[p.id] ? `voted for ${name(r.votes[p.id])}` : 'joining next round')}
+      ${over ? '' : setup()}
       <div class="end">${V.host ? (over ? btn('Play again', { type: 'again' }) : btn('Next round', { type: 'start' }) + `<button class="link" data-a='{"type":"lobby"}'>Change players</button>`) : '<p class="soft">The host starts the next round.</p>'}</div>`;
   },
 };
 screens.over = screens.result;
-const clueOf = id => V.r.clues.find(c => c.id === id)?.word;
-const clues = () => V.r.clues.length ? list(V.r.clues.filter(c => P(c.id)).map(c => P(c.id)), p => `<span class="${clueOf(p.id) ? 'w' : 'soft'}">${esc(clueOf(p.id) || 'said aloud')}</span>`) : '';
-const words = () => V.r.order.length >= 7 ? '<p class="soft">With 7 or more players, the words stay hidden now.</p>' : grid();
+const ranked = () => V.players.filter(p => !p.gone).sort((a, b) => b.score - a.score);
+const headline = () => {
+  if (V.phase !== 'over') return { escaped: 'The intel got away', stolen: 'The intel cracked the word', caught: 'The intel is caught', void: 'Round called off' }[V.r.outcome];
+  const best = ranked().filter((p, _, all) => p.score === all[0].score);
+  return `${best.map(p => esc(p.name)).join(' and ')} ${best.length > 1 ? 'win' : 'wins'} the game`;
+};
+const story = () => {
+  const r = V.r, spy = name(r.imp);
+  return {
+    escaped: `${r.accused ? `${name(r.accused)} was innocent.` : 'Nobody agreed on a suspect.'} ${spy} was the intel and scores 2.`,
+    stolen: `You caught ${spy}, but the intel named the word and scores 1.`,
+    caught: `${spy} was the intel${r.blind ? '' : ' and guessed wrong'}. Everyone else scores 2.`,
+    void: `${spy} was the intel. ${P(r.imp).gone ? 'They left' : 'Too many people left'}, so nobody scores.`,
+  }[r.outcome];
+};
+const clueOf = id => V.r.clues.filter(c => c.id === id && c.word).map(c => c.word).join(', ');
+const clues = () => V.r.clues.length ? list(V.r.order.filter(i => V.r.clues.some(c => c.id === i)).map(P), p => `<span class="${clueOf(p.id) ? 'w' : 'soft'}">${esc(clueOf(p.id) || 'said aloud')}</span>`) : '';
+const words = () => V.r.blind ? '' : V.r.order.length >= 7 ? '<p class="soft">With 7 or more players, the words stay hidden now.</p>' : grid();
 // A second look at your own card, for players who forgot.
 const again = () => {
   const ps = mine().filter(p => V.r.cards[p.id] && V.r.seen.includes(p.id));
@@ -269,27 +342,171 @@ const again = () => {
     : `<div>${ps.map(p => ui(ps.length > 1 ? `${esc(p.name)}’s card` : 'Check my card again', 'peek:' + p.id, 'link')).join(' ')}</div>`;
 };
 
+/* ---------- public rooms ---------- */
+// Everyone is on their own phone here, so cards stay open and the clock keeps things moving.
+const QUICK = {
+  lobby: ['Halo semua!', 'Gas mulai', 'Ajak temen dong'],
+  discuss: ['Gue warga!', 'Mencurigakan…', 'Jelasin clue lo', 'Setuju', 'Bukan gue!'],
+  result: ['GG', 'Wkwkwk', 'Udah gue duga', 'Kok bisa lolos'],
+};
+QUICK.vote = QUICK.tie = QUICK.discuss;
+QUICK.over = QUICK.result;
+
+const card = () => V.r.cards[mine()[0].id];
+const here = ids => ids.filter(i => !P(i).gone);
+const tags = ps => `<div class="tags">${ps.map(p => `<button class="tag" data-u="who:${p.id}">${dot(p)}<span>${esc(p.name)}${p.mine ? ' (you)' : ''}</span></button>`).join('')}</div>`;
+const strip = () => !card() ? '<p class="strip">You join in the next round. Watch and chat for now.</p>'
+  : card().imp ? '<p class="strip spy">You are the <b>intel</b>. Act like you know the word.</p>'
+  : `<p class="strip">Your word is <b>${esc(card().word ?? V.r.words[card().secret])}</b></p>`;
+// Players two to a row with what they said. With `a`, each one is a button.
+const said = (ids, a) => `<div class="two">${ids.map(i => {
+  const inner = `${dot(P(i))}<span>${name(i)}<small>${esc(clueOf(i) || '…')}</small></span>`;
+  return a ? `<button data-a='${esc(JSON.stringify(a(i)))}'>${inner}</button>` : `<div class="${P(i).gone ? 'off' : ''}">${inner}</div>`;
+}).join('')}</div>`;
+
+const live = {
+  lobby() {
+    const n = V.players.length;
+    return `<h2>${n < MIN ? 'Waiting for players' : 'Starting soon'}</h2>
+      <p class="soft">${n < MIN ? `${n} here so far. It starts once ${MIN} people are in.` : n < 5 ? `${n} here. It starts when the clock runs out, or sooner if more people join.` : `${n} of ${MAX} here. Get ready.`}</p>
+      ${tags(V.players)}${ui('Copy a link to this room', 'share', 'btn alt')}`;
+  },
+  reveal() {
+    const me = mine()[0].id;
+    if (!card()) return strip() + tags(V.players.filter(p => !p.gone));
+    return face(me) + (V.r.seen.includes(me) ? waiting(here(V.r.order).filter(i => !V.r.seen.includes(i))) : btn('I’m ready', { type: 'seen', id: me }));
+  },
+  clues() {
+    const p = P(V.r.turn);
+    return `${strip()}<div><p class="soft">Clue ${V.r.clues.length + 1} of ${V.r.order.length * V.r.laps}${V.r.blind ? '' : `, ${esc(V.r.topic)}`}</p><h2>${p.mine ? 'Your turn. Give one word' : `${esc(p.name)} is thinking`}</h2></div>
+      ${p.mine ? `<form id="f-clue" data-f="clue" data-id="${p.id}"><input id="word" maxlength="24" autocomplete="off" enterkeyhint="send" aria-label="Your clue" placeholder="Your clue"><button class="btn">Send</button></form>` : ''}
+      ${V.r.blind ? (V.r.clues.length ? said(V.r.order.filter(i => clueOf(i))) : '') : grid({ hit: card()?.secret })}`;
+  },
+  discuss() {
+    const me = mine()[0].id, need = Math.floor(here(V.r.order).length / 2) + 1, ready = here(V.r.ready).length;
+    return `${strip()}<h2>Who is the intel?</h2>${said(V.r.order)}
+      ${!card() ? '' : V.r.ready.includes(me) ? `<p class="soft">You’re ready. The vote opens with ${need - ready} more, or when the clock runs out.</p>` : btn(`Ready to vote (${ready} of ${need})`, { type: 'ready', id: me })}`;
+  },
+  vote() {
+    const me = mine()[0].id;
+    if (card() && !V.r.voted.includes(me)) return `${strip()}<h2>Vote: who is the intel?</h2>${said(here(V.r.order).filter(i => i !== me), i => ({ type: 'vote', id: me, for: i }))}`;
+    return `${strip()}<h2>${card() ? 'Vote sent' : 'Everyone is voting'}</h2><p class="soft">${here(V.r.order).filter(i => !V.r.voted.includes(i)).length} still to vote.</p>${said(V.r.order)}`;
+  },
+  tie() {
+    const d = P(V.r.order[0]);
+    return `${strip()}<h2>It’s a tie</h2><p class="soft">${d.mine ? 'You gave the first clue, so you decide.' : `${esc(d.name)} gave the first clue, so they decide.`}</p>${said(V.r.tied, d.mine && (i => ({ type: 'tie', for: i })))}`;
+  },
+  guess() {
+    const p = P(V.r.imp);
+    return `<h2>${p.mine ? 'You’re caught!' : `Caught! It was ${esc(p.name)}`}</h2>
+      <p class="soft">${p.mine ? `Name the word to steal a point. You have ${V.r.left === 2 ? 'two guesses' : 'one guess'}${V.r.guesses.length ? ' left' : ''}.` : 'They’re guessing the word now, so the chat is paused.'}</p>${grid({ tap: p.mine, hit: card()?.secret, miss: V.r.guesses })}`;
+  },
+  result() {
+    const r = V.r;
+    return `<h2>${headline()}</h2><p>${story()}</p><p class="strip${r.outcome === 'caught' ? '' : ' spy'}">The word was <b>${esc(r.word)}</b>${r.decoy ? `. ${name(r.imp)} had <b>${esc(r.decoy)}</b>` : ''}</p>
+      <div class="two">${ranked().map(p => `<div>${dot(p)}<span>${esc(p.name)}<small>${p.score}${r.points[p.id] ? ` (+${r.points[p.id]})` : ''}</small></span></div>`).join('')}</div>
+      <p class="soft">${V.phase === 'over' ? 'A new game' : 'The next round'} starts when the clock runs out.</p>`;
+  },
+};
+live.over = live.result;
+
+// Follow new messages unless the player has scrolled back to read.
+let pinned = true;
+const pin = () => { if (pinned) $('log').scrollTop = $('log').scrollHeight; };
+$('log').addEventListener('scroll', e => { const l = e.target; pinned = l.scrollHeight - l.scrollTop - l.clientHeight < 60; }, { passive: true });
+const watchLog = new ResizeObserver(pin);
+watchLog.observe($('log'));
+
+function hear(messages) {
+  const log = $('log');
+  for (const m of messages) {
+    if (m.n <= heard) continue;
+    heard = m.n;
+    const who = m.from && `<i class="d" style="--c:${COLORS[m.color]}"></i><button class="nm" data-u="who:${m.from}">${P(m.from)?.mine ? 'You' : esc(m.name)}</button>`;
+    log.insertAdjacentHTML('beforeend', m.sys ? `<p class="sys">${esc(m.text)}</p>`
+      : m.clue ? `<p class="clue">${who} said <b>${esc(m.text)}</b></p>`
+      : `<p data-from="${m.from}" ${muted.has(m.from) ? 'hidden' : ''}>${who} ${esc(m.text)}</p>`);
+  }
+  while (log.children.length > 80) log.firstElementChild.remove();
+  pin();
+}
+
+function tick() {
+  const c = $('clock'), s = Math.max(0, Math.ceil((ends - Date.now()) / 1000));
+  if (!c) return;
+  c.textContent = ends ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
+  c.classList.toggle('hot', s <= 5);
+}
+setInterval(tick, 250);
+
+// Keep the room inside what's visible when the keyboard opens.
+const vv = window.visualViewport;
+let tall = 0, wide = 0;
+function fit() {
+  if (!vv || Math.abs(vv.scale - 1) > .01) return;
+  if (wide !== innerWidth) { wide = innerWidth; tall = 0; }
+  tall = Math.max(tall, vv.height);
+  document.body.classList.toggle('typing', vv.height < tall * .75);
+  document.documentElement.style.setProperty('--h', vv.height + 'px');
+  document.documentElement.style.setProperty('--top', vv.offsetTop + 'px');
+}
+vv?.addEventListener('resize', fit);
+vv?.addEventListener('scroll', fit);
+fit();
+
 /* ---------- render ---------- */
+// Change only what differs, so a field being typed in is never replaced and the keyboard stays up.
+function morph(old, now) {
+  let o = old.firstChild;
+  for (const n of [...now.childNodes]) {
+    let m = null;
+    if (n.id) { m = o; while (m && m.id !== n.id) m = m.nextSibling; }
+    else if (o && !o.id && o.nodeName === n.nodeName) m = o;
+    if (!m) { old.insertBefore(n, o); continue; }
+    while (o !== m) { const next = o.nextSibling; o.remove(); o = next; }
+    if (n.nodeType === 1) {
+      for (const { name, value } of [...n.attributes]) if (m.getAttribute(name) !== value) m.setAttribute(name, value);
+      for (const { name } of [...m.attributes]) if (!n.hasAttribute(name)) m.removeAttribute(name);
+      morph(m, n);
+    } else if (m.data !== n.data) m.data = n.data;
+    o = m.nextSibling;
+  }
+  while (o) { const next = o.nextSibling; o.remove(); o = next; }
+}
+
 let last = '';
 function render() {
-  const inGame = mode && V, seat = inGame && (mode === 'local' || mine().length);
+  const inGame = mode && V, seat = inGame && (mode === 'local' || mine().length), pub = seat && V.open && page !== 'rules';
   let h;
   if (page === 'rules') h = bar() + rules();
+  else if (pub) h = bar() + `<main>${live[V.phase]()}</main>`;
   else if (seat) h = bar() + `<main>${screens[V.phase]()}${V.host && V.r && !['result', 'over'].includes(V.phase) ? `<div>${ui('End this round without scoring', 'void', 'link')}</div>` : ''}</main>`;
   else if (page === 'host') h = bar() + hostForm();
+  else if (page === 'gate') h = bar() + gate();
   else if (page === 'join' || inGame) h = bar() + joinForm();
   else h = home();
   h = (lost ? '<div class="note" role="status">Connection lost. Trying again.</div>' : '') + h;
-  if (h === last) return;
-  const f = document.activeElement, id = f?.id, keep = [...document.querySelectorAll('#app input')].map(e => [e.id, e.value]);
-  const before = $('app').dataset.s, now = [page, V?.phase, V?.round, holder].join();
-  $('app').innerHTML = last = h;
-  for (const [i, v] of keep) if (v && $(i)) $(i).value = v;
-  if (id && $(id)) $(id).focus();
-  if (before !== now) scrollTo(0, 0);
-  $('app').dataset.s = now;
+  document.body.classList.toggle('live', !!pub);
+  document.body.dataset.phase = pub ? V.phase : '';
+  $('chat').hidden = !pub;
+  if (pub) {
+    const quick = (QUICK[V.phase] || []).map(t => `<button data-u="quick">${t}</button>`).join('');
+    if ($('quick').innerHTML !== quick) $('quick').innerHTML = quick;
+    $('msg').disabled = V.phase === 'guess';
+    $('msg').placeholder = V.phase === 'guess' ? 'Chat is paused' : 'Say something';
+  }
+  if (h !== last) {
+    const t = document.createElement('template'), app = $('app');
+    t.innerHTML = last = h;
+    morph(app, t.content);
+    for (const s of app.querySelectorAll('select')) s.value = s.querySelector('[selected]').value;
+    const at = [page, V?.phase, V?.round, holder].join();
+    if (app.dataset.s !== at) { scrollTo(0, 0); app.querySelector('main')?.scrollTo(0, 0); }
+    app.dataset.s = at;
+  }
+  tick();
 }
-const bar = () => `<header><b>${mode === 'room' && V?.code ? `Room ${V.code}` : 'Sopo Intel'}</b><span>${page === 'rules' ? '' : ui('Rules', 'rules', 'link')} ${ui('Leave', 'leave', 'link')}</span></header>`;
+const bar = () => `<header><b>${mode === 'room' && V ? (!V.open ? `Room ${V.code}` : V.round ? `Round ${V.round}` : 'Public room') : 'Sopo Intel'}</b>${mode && V?.open && page !== 'rules' ? '<span class="clock" id="clock" role="timer" aria-label="Time left"></span>' : ''}<span>${page === 'rules' ? '' : ui('Rules', 'rules', 'link')} ${ui(mode && page !== 'rules' ? 'Leave' : 'Back', 'leave', 'link')}</span></header>`;
 let sayT;
 function say(t) {
   $('say').innerHTML = `<div class="note">${esc(t)}</div>`;
@@ -305,10 +522,21 @@ async function post(path, data) {
   if (!r.ok || !j) throw Object.assign(new Error(j?.error || 'Can’t reach the game server. One-phone play still works.'), { status: j?.error ? r.status : 0, net: !j?.error || r.status >= 500 });
   return j;
 }
+const myTurn = v => v?.phase === 'clues' && v.players.some(p => p.mine && p.id === v.r.turn);
 function take(v) {
-  if (V && v.code === V.code && v.rev < V.rev) return;
-  if (V && (V.phase !== v.phase || V.round !== v.round)) { peek = null; holder = null; }
-  V = v; render();
+  if (v.open && !v.players.some(p => p.mine)) {
+    leave();
+    return say({ away: 'You were quiet for a while, so you lost your seat.', reported: 'Other players reported you, so you were removed.' }[v.out] || 'You’re no longer in that room.');
+  }
+  if (!V || v.code !== V.code || v.rev >= V.rev) {
+    if (V && (V.phase !== v.phase || V.round !== v.round)) { peek = null; holder = null; }
+    if (v.open && myTurn(v) && !myTurn(V)) navigator.vibrate?.(80);
+    if (v.open && v.phase === 'reveal' && V?.phase !== 'reveal') $('msg').blur();   // a new card needs the screen
+    V = v;
+    ends = v.wait == null ? 0 : Date.now() + v.wait;
+    render();
+  }
+  if (v.chat) hear(v.chat);
 }
 async function move(a) {
   try {
@@ -316,23 +544,24 @@ async function move(a) {
       act(game, 'local', a);
       store.set('local', game);
       take(view(game, 'local'));
-    } else take(await post('/api/act', { code, action: a }));
+    } else take(await post('/api/act', { code, action: a, chat: heard }));
     if (['seen', 'vote'].includes(a.type)) { peek = null; holder = null; render(); }
     return true;
   } catch (e) { say(e.message); return false; }
 }
 function enter(v) {
-  mode = 'room'; code = v.code; V = null; page = 'home'; peek = holder = null;
+  mode = 'room'; code = v.code; V = null; page = 'home'; peek = holder = null; heard = 0; pinned = true;
+  muted.clear(); $('log').replaceChildren();
   store.set('room', code);
   try { history.replaceState(null, '', '#' + code); } catch {}
-  take(v); poll(++run);
+  take(v); poll(++run); stayAwake();
 }
 async function poll(me) {
   while (me === run) {
     try {
-      const v = await post('/api/poll', { code, rev: V?.rev ?? 0 });
+      const v = await post('/api/poll', { code, rev: V?.rev ?? 0, chat: heard });
       if (me !== run) return;
-      lost = false; take(v); render();
+      lost = false; take(v); if (me === run) render();
     } catch (e) {
       if (me !== run) return;
       if (e.status === 404) { leave(); return say(e.message); }
@@ -342,22 +571,60 @@ async function poll(me) {
   }
 }
 function leave() {
-  run++; mode = V = game = code = null; page = 'home'; lost = false; peek = holder = null;
+  run++; mode = V = game = code = null; page = 'home'; lost = false; peek = holder = null; ends = 0;
+  if ($('sheet').open) $('sheet').close();
+  awake?.release().catch(() => {}); awake = null;
   store.set('room', null);
   try { history.replaceState(null, '', location.pathname); } catch {}
   render();
 }
-function local(g) { mode = 'local'; game = g; page = 'home'; peek = holder = null; V = view(game, 'local'); store.set('local', game); render(); }
+function local(g) { mode = 'local'; game = g; page = 'home'; peek = holder = null; V = view(game, 'local'); store.set('local', game); render(); stayAwake(); }
+
+// Phones lock themselves while everyone is talking, which would drop them from a room.
+let awake = null;
+async function stayAwake() {
+  try { if (mode && !document.hidden) awake = await navigator.wakeLock.request('screen'); } catch {}
+}
+document.addEventListener('visibilitychange', () => {
+  stayAwake();
+  if (mode === 'room' && !document.hidden) poll(++run);   // the old request may have died while the phone slept
+});
 
 const taps = {
   local: () => local(newGame('local')),
   resume: () => local(store.get('local')),
   host() { page = 'host'; render(); }, join() { page = 'join'; render(); },
+  gate() {
+    page = 'gate'; render();
+    fetch('/api/public').then(r => r.json()).then(c => { crowd = c; render(); }).catch(() => {});
+  },
+  async match() {
+    try { enter(await post('/api/match', code ? { code } : {})); } catch (e) { if (e.status === 404) code = null; say(e.message); }
+  },
+  quick(_, b) { speak(b.textContent); },
+  who(id) {
+    const p = P(+id);
+    if (!p || p.gone) return say('They have left.');
+    if (p.mine) return;
+    $('sheet').innerHTML = `<h2>${esc(p.name)}</h2>${ui(muted.has(p.id) ? 'Unmute' : 'Mute', 'mute:' + p.id, 'btn alt')}${ui('Report and mute', 'report:' + p.id, 'btn alt')}${ui('Cancel', 'shut', 'link')}`;
+    $('sheet').showModal();
+  },
+  shut: () => $('sheet').close(),
+  mute(id, _, on = !muted.has(+id)) {
+    on ? muted.add(+id) : muted.delete(+id);
+    for (const m of document.querySelectorAll(`#log [data-from="${+id}"]`)) m.hidden = on;
+    $('sheet').close();
+  },
+  async report(id) {
+    taps.mute(id, null, true);
+    if (await move({ type: 'report', id: +id })) say('Reported and muted. Their recent messages were saved.');
+  },
   rules() { page = 'rules'; render(); }, back() { page = 'home'; render(); },
   leave() {
     if (page === 'rules') return taps.back();
     // Give up this phone's seats if the round hasn't started; mid-round the host can end it.
-    if (mode === 'room' && V?.phase === 'lobby') for (const p of mine()) post('/api/act', { code, action: { type: 'remove', id: p.id } }).catch(() => {});
+    if (mode === 'room' && V?.open) post('/api/act', { code, action: { type: 'leave' } }).catch(() => {});
+    else if (mode === 'room' && V?.phase === 'lobby') for (const p of mine()) post('/api/act', { code, action: { type: 'remove', id: p.id } }).catch(() => {});
     leave();
   },
   void: () => move({ type: 'lobby' }),
@@ -372,18 +639,30 @@ document.addEventListener('click', e => {
   if (!b || b.disabled) return;
   if (b.dataset.a) return move(JSON.parse(b.dataset.a));
   const [k, v] = b.dataset.u.split(':');
-  taps[k](v);
+  taps[k](v, b);
 });
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').close(); });
 document.addEventListener('change', e => { if (e.target.id === 'pack') move({ type: 'pack', pack: e.target.value }); });
+async function speak(text) {
+  try { take(await post('/api/act', { code, action: { type: 'chat', text }, chat: heard })); pinned = true; pin(); return true; } catch (e) { say(e.message); }
+}
 document.addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target.dataset.f, b = e.target.querySelector('button');
+  if (f === 'chat') {      // focus first, inside the tap, so the keyboard stays open
+    const box = $('msg'), text = box.value;
+    box.focus(); box.value = '';
+    if (text.trim() && !await speak(text) && !box.value) box.value = text;
+    return;
+  }
   b.disabled = true;
   try {
     if (f === 'add') { const n = $('pname').value; $('pname').value = ''; if (!await move({ type: 'add', name: n }) && $('pname')) $('pname').value = n; $('pname')?.focus(); }
     if (f === 'clue') { const w = $('word').value; $('word').value = ''; if (!await move({ type: 'clue', id: +e.target.dataset.id, word: w }) && $('word')) $('word').value = w; }
     if (f === 'host') { const n = $('hname').value; store.set('name', n); enter(await post('/api/create', { name: n })); }
-    if (f === 'join') { const n = $('jname').value, c = $('jcode').value.trim().toUpperCase(); store.set('name', n); enter(await post('/api/act', { code: c, action: { type: 'add', name: n } })); }
+    if (f === 'join') { const n = $('jname').value, c = $('jcode').value.trim().toUpperCase(); store.set('name', n);
+      if ((await post('/api/poll', { code: c, rev: 0 })).open) { code = c; taps.gate(); }
+      else enter(await post('/api/act', { code: c, action: { type: 'add', name: n } })); }
   } catch (err) { say(err.message); }
   b.disabled = false;
 });
@@ -394,7 +673,10 @@ if (/^[A-Z]{4}$/.test(invited) || saved) {
   code = /^[A-Z]{4}$/.test(invited) ? invited : saved;
   page = 'join'; render();
   // Already seated in this room (a refresh or a locked phone)? Go straight back in.
-  post('/api/poll', { code, rev: 0 }).then(v => { if (v.players.some(p => p.mine)) enter(v); }).catch(e => { if (e.status === 404) { leave(); say(e.message); } });
+  post('/api/poll', { code, rev: 0 }).then(v => {
+    if (v.players.some(p => p.mine)) enter(v);
+    else if (v.open) { if (code === invited) taps.gate(); else leave(); }
+  }).catch(e => { if (e.status === 404) { leave(); say(e.message); } });
 } else render();
 </script>
 </body>

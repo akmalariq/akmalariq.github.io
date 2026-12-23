@@ -1,7 +1,7 @@
 // Game rules. Runs unchanged in the browser (one phone) and on the server (rooms).
 // A "client" is a phone. A phone can hold one player or several.
 
-export const MIN = 3, MAX = 8, TARGET = 5;
+export const MIN = 3, MAX = 10, TARGET = 5;
 
 export const CATS = {
   food: 'Food and drink', places: 'Places', daily: 'Everyday life', nature: 'Nature',
@@ -58,50 +58,142 @@ export const TOPICS = [
   T('id', 'fun', 'Nongkrong', 'Patungan,Wacana,Gorengan,Wi-Fi,Gitar,Kopi,Gosip,Karaoke,Main kartu,Colokan,Martabak,Bola,Foto,Curhat,Pulang,Telat'),
 ];
 
+// Blind mode: two words close enough that the odd one out may not notice.
+const pairs = (pack, cat, list) => list.split(',').map(p => ({ pack, cat, words: p.split('/') }));
+export const PAIRS = [
+  ...pairs('en', 'food', 'Pancake/Waffle,Coffee/Tea,Burger/Sandwich,Donut/Bagel,Jam/Honey,Ice cream/Yoghurt'),
+  ...pairs('en', 'places', 'Hotel/Hostel,Beach/Swimming pool,Museum/Library,Airport/Train station,Cinema/Theatre,Zoo/Farm'),
+  ...pairs('en', 'daily', 'Shower/Bath,Pillow/Blanket,Laptop/Tablet,Bicycle/Motorbike,Dentist/Doctor,Umbrella/Raincoat'),
+  ...pairs('en', 'nature', 'Crocodile/Lizard,Dolphin/Shark,Butterfly/Moth,River/Lake,Owl/Eagle,Lightning/Thunder'),
+  ...pairs('en', 'fun', 'Karaoke/Concert,Birthday/Wedding,Badminton/Tennis,Magician/Clown,Chess/Cards,Guitar/Ukulele'),
+  ...pairs('en', 'spooky', 'Vampire/Zombie,Ghost/Demon,Graveyard/Haunted house,Nightmare/Horror film,Witch/Fortune teller,Spider/Snake'),
+  ...pairs('en', 'drama', 'First date/Job interview,Ex/Crush,Break-up/Divorce,Love letter/Text message,Jealousy/Envy,Best friend/Sibling'),
+  ...pairs('id', 'food', 'Bakso/Mie ayam,Rendang/Semur,Es teh/Es jeruk,Cilok/Cireng,Nasi goreng/Nasi uduk,Martabak/Terang bulan'),
+  ...pairs('id', 'places', 'Warteg/Restoran Padang,Indomaret/Pasar,Ancol/Dufan,Puncak/Bandung,Kosan/Apartemen,Blok M/Tanah Abang'),
+  ...pairs('id', 'daily', 'Ojek online/Taksi,KRL/MRT,Lembur/Meeting,Gajian/THR,Macet/Banjir,Grup keluarga/Grup kantor'),
+  ...pairs('id', 'nature', 'Cicak/Tokek,Durian/Nangka,Nyamuk/Lalat,Kambing/Sapi,Bebek/Ayam,Melati/Mawar'),
+  ...pairs('id', 'fun', 'Kondangan/Arisan,Lebaran/Tahun baru,Layangan/Balon,Catur/Karambol,Nobar/Konser,Mudik/Liburan'),
+  ...pairs('id', 'spooky', 'Pocong/Kuntilanak,Dukun/Ustaz,Santet/Pelet,Tuyul/Babi ngepet,Kuburan/Rumah kosong,Kesurupan/Ketindihan'),
+  ...pairs('id', 'drama', 'Mantan/Gebetan,Mertua/Orang tua,Jomblo/LDR,Lamaran/Tunangan,Bucin/Baper,Cemburu/Curiga'),
+];
+
 const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 const pick = a => a[rnd(a.length)];
 const fail = m => { throw new Error(m); };
 const clean = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().replace(/\s+/g, ' ').slice(0, n);
 
-export const newGame = host => ({
-  host, rev: 1, phase: 'lobby', pack: 'both', cats: [], players: [], nextId: 1, round: 0, used: [], dealer: null, r: null,
+// An open game is a public room: it has no host, and the server moves it along on a clock.
+export const newGame = (host, open = false) => ({
+  host, open, rev: 1, phase: 'lobby', mode: 'classic', pack: 'both', cats: [], players: [], nextId: 1, round: 0, used: [], dealer: null, r: null,
 });
 
+export const present = g => g.players.filter(p => !p.gone);
+const isGone = (g, id) => !present(g).some(p => p.id === id);
+const isDone = g => g.phase === 'result' || g.phase === 'over';
+const turn = r => r.order[r.clues.length % r.order.length];
+
+// A random entry from the chosen categories, with no repeats until they run out.
+function draw(g, all, key) {
+  let used = g[key] || [];
+  const pool = [...all.keys()].filter(i => (g.pack === 'both' || all[i].pack === g.pack) && (!g.cats?.length || g.cats.includes(all[i].cat)));
+  let left = pool.filter(i => !used.includes(i));
+  if (!left.length) { used = used.filter(i => !pool.includes(i)); left = pool; }
+  const i = pick(left);
+  g[key] = [...used, i];
+  return i;
+}
+
 function deal(g) {
+  g.players = present(g);
   if (g.players.length < MIN) fail(`You need at least ${MIN} players.`);
-  const inPack = TOPICS.map((t, i) => i).filter(i => (g.pack === 'both' || TOPICS[i].pack === g.pack) && (!g.cats?.length || g.cats.includes(TOPICS[i].cat)));
-  let left = inPack.filter(i => !g.used.includes(i));
-  if (!left.length) { g.used = g.used.filter(i => !inPack.includes(i)); left = inPack; }
-  const topic = pick(left);
-  g.used.push(topic);
+  const blind = g.mode === 'blind', topic = draw(g, blind ? PAIRS : TOPICS, blind ? 'usedPairs' : 'used');
   const at = Math.max(0, g.players.findIndex(p => p.id === g.dealer));
   const from = g.round === 0 ? rnd(g.players.length) : at;
   const order = g.players.map((_, i) => g.players[(from + i) % g.players.length].id);
   g.dealer = order[0];
   g.round++;
   g.r = {
-    topic, secret: rnd(16), imp: pick(g.players).id, order, seen: [], clues: [], votes: {},
+    // Classic: secret is the word's place in the topic. Blind: which of the pair the warga hold.
+    blind, laps: blind && g.players.length < 7 ? 2 : 1, topic, secret: rnd(blind ? 2 : 16), imp: pick(g.players).id, order, seen: [], clues: [], ready: [], votes: {},
     tied: [], accused: null, guesses: [], left: g.players.length === 3 ? 2 : 1, outcome: null, points: {},
   };
   g.phase = 'reveal';
 }
 
+// escaped, stolen, caught, or void when the round can't go on.
 function finish(g, outcome) {
   const r = g.r;
   r.outcome = outcome;
   for (const p of g.players) {
+    if (outcome === 'void' || p.gone || !r.order.includes(p.id)) continue;
     const isImp = p.id === r.imp;
     const pts = outcome === 'escaped' ? (isImp ? 2 : 0) : outcome === 'stolen' ? (isImp ? 1 : 0) : (isImp ? 0 : 2);
     r.points[p.id] = pts;
     p.score += pts;
   }
   g.dealer = r.imp;
-  g.phase = g.players.some(p => p.score >= TARGET) ? 'over' : 'result';
+  g.phase = present(g).some(p => p.score >= TARGET) ? 'over' : 'result';
 }
 
 function accuse(g, id) {
   g.r.accused = id;
-  if (id === g.r.imp) g.phase = 'guess'; else finish(g, 'escaped');
+  if (id !== g.r.imp) finish(g, 'escaped');
+  else if (g.r.blind) finish(g, 'caught');
+  else g.phase = 'guess';
+}
+
+function count(g) {
+  const r = g.r, n = {};
+  for (const v of Object.values(r.votes)) if (!isGone(g, v)) n[v] = (n[v] || 0) + 1;
+  const top = Math.max(0, ...Object.values(n));
+  r.tied = r.order.filter(id => top && n[id] === top);
+  if (!top) finish(g, 'escaped'); else if (r.tied.length === 1) accuse(g, r.tied[0]); else g.phase = 'tie';
+}
+
+// Move on as soon as nobody still at the table is being waited for.
+function settle(g) {
+  const r = g.r, here = r.order.filter(id => !isGone(g, id));
+  if (g.phase === 'reveal' && here.every(id => r.seen.includes(id))) g.phase = 'clues';
+  if (g.phase === 'clues') {
+    const total = r.order.length * (r.laps || 1);
+    while (r.clues.length < total && isGone(g, turn(r))) r.clues.push({ id: turn(r), word: null, skip: true });
+    if (r.clues.length >= total) g.phase = 'discuss';
+  }
+  if (g.phase === 'discuss' && g.open && r.ready.filter(id => here.includes(id)).length * 2 > here.length) g.phase = 'vote';
+  if (g.phase === 'vote' && here.every(id => r.votes[id])) count(g);
+  if (g.phase === 'tie' && isGone(g, r.order[0])) finish(g, 'escaped');
+}
+
+// Someone walked away. Mid-round their seat stays, marked gone, so turns and votes still add up.
+export function leave(g, id) {
+  const p = present(g).find(p => p.id === id), r = g.r;
+  if (!p) return;
+  g.rev++;
+  if (!r?.order.includes(id)) { g.players = g.players.filter(x => x !== p); return; }
+  p.gone = true;
+  if (isDone(g)) return;
+  if (id === r.imp || r.order.filter(i => !isGone(g, i)).length < MIN) finish(g, 'void'); else settle(g);
+}
+
+// An open game's clock ran out. Returns players who missed two moves in a row.
+export function expire(g) {
+  const r = g.r, idle = [];
+  switch (g.phase) {
+    case 'reveal': r.seen = [...r.order]; break;
+    case 'clues': idle.push(turn(r)); r.clues.push({ id: turn(r), word: null, skip: true }); break;
+    case 'discuss': g.phase = 'vote'; break;
+    case 'vote': idle.push(...r.order.filter(id => !r.votes[id])); count(g); break;
+    case 'tie': idle.push(r.order[0]); finish(g, 'escaped'); break;
+    case 'guess': idle.push(r.imp); finish(g, 'caught'); break;
+    default: // Waiting, or between rounds: deal again if enough people are here.
+      if (g.phase === 'over') for (const p of g.players) p.score = 0;
+      if (present(g).length < MIN) { g.players = present(g); g.phase = 'lobby'; g.r = null; break; }
+      g.mode = g.round % 2 ? 'blind' : 'classic';
+      deal(g);
+  }
+  if (g.r && !isDone(g)) settle(g);
+  g.rev++;
+  return present(g).filter(p => idle.includes(p.id) && (p.idle = (p.idle || 0) + 1) >= 2);
 }
 
 export function act(g, client, a) {
@@ -109,17 +201,23 @@ export function act(g, client, a) {
   const host = () => isHost || fail('Only the host can do that.');
   const phase = (...p) => p.includes(g.phase) || fail('The game has already moved on.');
   const mine = id => {
-    const p = g.players.find(p => p.id === id);
+    const p = present(g).find(p => p.id === id);
     return p && p.client === client ? p : fail('That player is not on this phone.');
+  };
+  // For moves in a round. People who arrive mid-round watch until the next one.
+  const seat = id => {
+    const p = mine(id);
+    if (!r.order.includes(id)) fail('You join in the next round.');
+    p.idle = 0;
   };
   switch (a?.type) {
     case 'add': {
-      if (!['lobby', 'result', 'over'].includes(g.phase)) fail('A round is being played. You can join when it ends.');
-      if (g.players.length >= MAX) fail(`The table is full (${MAX} players).`);
-      const name = clean(a.name, 14) || fail('Type a name first.');
+      if (!g.open && !['lobby', 'result', 'over'].includes(g.phase)) fail('A round is being played. You can join when it ends.');
+      if (present(g).length >= MAX) fail(`The table is full (${MAX} players).`);
+      const name = clean(a.name, g.open ? 24 : 14) || fail('Type a name first.');
       if (g.players.some(p => p.name.toLowerCase() === name.toLowerCase())) fail('That name is taken. Try another.');
       const free = [...Array(MAX).keys()].filter(c => !g.players.some(p => p.color === c));
-      g.players.push({ id: g.nextId++, name, client, score: 0, color: free[0] });
+      g.players.push({ id: g.nextId++, name, client, score: 0, color: free[0] ?? g.nextId % MAX });
       break;
     }
     case 'remove': {
@@ -129,6 +227,7 @@ export function act(g, client, a) {
       if (g.players.length && !g.players.some(p => p.client === g.host)) g.host = g.players[0].client;
       break;
     }
+    case 'mode': host(); phase('lobby', 'result'); g.mode = a.mode === 'blind' ? 'blind' : 'classic'; break;
     case 'pack': host(); phase('lobby', 'result'); g.pack = ['en', 'id', 'both'].includes(a.pack) ? a.pack : 'both'; break;
     // Tap to add or remove a category. An empty list means all of them.
     case 'cat': {
@@ -139,33 +238,33 @@ export function act(g, client, a) {
       break;
     }
     case 'start': host(); phase('lobby', 'result'); deal(g); break;
-    case 'seen': phase('reveal'); mine(a.id);
-      if (!r.seen.includes(a.id)) r.seen.push(a.id);
-      if (r.seen.length === r.order.length) g.phase = 'clues';
-      break;
+    case 'seen': phase('reveal'); seat(a.id); if (!r.seen.includes(a.id)) r.seen.push(a.id); settle(g); break;
     case 'clue': {
-      phase('clues'); mine(a.id);
-      if (r.order[r.clues.length] !== a.id) fail('It is not your turn yet.');
+      phase('clues'); seat(a.id);
+      if (turn(r) !== a.id) fail('It is not your turn yet.');
       r.clues.push({ id: a.id, word: a.aloud ? null : clean(a.word, 24) || fail('Type one word first.') });
-      if (r.clues.length === r.order.length) g.phase = 'discuss';
+      settle(g);
       break;
     }
     case 'vote-open': host(); phase('discuss'); g.phase = 'vote'; break;
-    case 'vote': {
-      phase('vote'); mine(a.id);
-      if (a.id === a.for || !r.order.includes(a.for)) fail('Pick another player.');
-      r.votes[a.id] = a.for;
-      if (Object.keys(r.votes).length < r.order.length) break;
-      const n = {};
-      for (const v of Object.values(r.votes)) n[v] = (n[v] || 0) + 1;
-      const top = Math.max(...Object.values(n));
-      r.tied = r.order.filter(id => n[id] === top);
-      if (r.tied.length === 1) accuse(g, r.tied[0]); else g.phase = 'tie';
+    // In open games the vote starts once more than half are ready.
+    case 'ready': {
+      phase('discuss'); seat(a.id);
+      if (!g.open) fail('The host opens the vote.');
+      if (!r.ready.includes(a.id)) r.ready.push(a.id);
+      settle(g);
       break;
     }
-    case 'tie': phase('tie'); mine(r.order[0]); r.tied.includes(a.for) || fail('Pick one of the tied players.'); accuse(g, a.for); break;
+    case 'vote': {
+      phase('vote'); seat(a.id);
+      if (a.id === a.for || !r.order.includes(a.for) || isGone(g, a.for)) fail('Pick another player.');
+      r.votes[a.id] = a.for;
+      settle(g);
+      break;
+    }
+    case 'tie': phase('tie'); seat(r.order[0]); r.tied.includes(a.for) && !isGone(g, a.for) || fail('Pick one of the tied players.'); accuse(g, a.for); break;
     case 'guess': {
-      phase('guess'); mine(r.imp);
+      phase('guess'); seat(r.imp);
       if (!Number.isInteger(a.word) || a.word < 0 || a.word > 15 || r.guesses.includes(a.word)) fail('Pick another word.');
       r.guesses.push(a.word); r.left--;
       if (a.word === r.secret) finish(g, 'stolen'); else if (!r.left) finish(g, 'caught');
@@ -180,19 +279,21 @@ export function act(g, client, a) {
 
 // What one phone is allowed to know. Secrets for other phones never leave the server.
 export function view(g, client, online = () => true) {
-  const r = g.r, done = g.phase === 'result' || g.phase === 'over';
+  const r = g.r, done = isDone(g);
   const v = {
-    rev: g.rev, phase: g.phase, pack: g.pack, cats: g.cats || [], round: g.round, host: client === g.host,
-    players: g.players.map(p => ({ id: p.id, name: p.name, score: p.score, color: p.color, mine: p.client === client, host: p.client === g.host, online: online(p.client) })),
+    rev: g.rev, phase: g.phase, open: !!g.open, mode: g.mode || 'classic', pack: g.pack, cats: g.cats || [], round: g.round, host: client === g.host,
+    players: g.players.map(p => ({ id: p.id, name: p.name, score: p.score, color: p.color, mine: p.client === client && !p.gone, host: p.client === g.host, gone: !!p.gone, online: !p.gone && online(p.client) })),
   };
   if (!r) return v;
-  const cards = {};
-  for (const p of g.players) if (p.client === client && r.order.includes(p.id)) cards[p.id] = p.id === r.imp ? { imp: true } : { secret: r.secret };
+  const cards = {}, pair = r.blind && PAIRS[r.topic].words;
+  for (const p of present(g)) if (p.client === client && r.order.includes(p.id)) cards[p.id] = pair ? { word: pair[p.id === r.imp ? 1 - r.secret : r.secret] } : p.id === r.imp ? { imp: true } : { secret: r.secret };
   v.r = {
-    topic: TOPICS[r.topic].name, cat: TOPICS[r.topic].cat, words: TOPICS[r.topic].words, order: r.order, seen: r.seen, clues: r.clues, cards,
+    // In blind mode nothing here may hint at whose word is the odd one.
+    ...(pair ? { blind: true } : { topic: TOPICS[r.topic].name, words: TOPICS[r.topic].words }),
+    turn: turn(r), lap: Math.floor(r.clues.length / r.order.length) + 1, laps: r.laps || 1, order: r.order, seen: r.seen, clues: r.clues, ready: r.ready || [], cards,
     voted: Object.keys(r.votes).map(Number), tied: r.tied, accused: r.accused, guesses: r.guesses, left: r.left,
   };
   if (g.phase === 'guess' || done) v.r.imp = r.imp;
-  if (done) Object.assign(v.r, { secret: r.secret, votes: r.votes, outcome: r.outcome, points: r.points });
+  if (done) Object.assign(v.r, { word: pair ? pair[r.secret] : TOPICS[r.topic].words[r.secret], decoy: pair ? pair[1 - r.secret] : null, votes: r.votes, outcome: r.outcome, points: r.points });
   return v;
 }
