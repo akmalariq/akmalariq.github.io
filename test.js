@@ -243,12 +243,12 @@ test('strangers: matched together, moved along by the clock, chat, reports', asy
 
   // Chat reaches everyone, once.
   assert.equal((await all[0].say('Halo semua!')).status, 200);
-  await sleep(100);
+  for (const p of all.slice(0, 5)) await p.until(() => p.chat.some(m => m.text === 'Halo semua!'), 'the message arrives');
   for (const p of all.slice(0, 5)) assert.equal(p.chat.filter(m => m.text === 'Halo semua!').length, 1);
   assert.match((await all[1].say('add ig: akungue')).error, /strangers/);
 
   // Nobody presses start.
-  await all[0].until(v => v.phase === 'reveal', 'the round starts by itself');
+  for (const p of all.slice(0, 5)) await p.until(v => v.r?.cards[p.me.id], 'the round starts by itself');
   const cards = all.slice(0, 5).map(p => p.v.r.cards[p.me.id]);
   assert.equal(cards.filter(c => c.imp).length, 1);
   // The intel and a warga get the same refusal for any word on the card, so it reveals nothing.
@@ -271,8 +271,8 @@ test('strangers: matched together, moved along by the clock, chat, reports', asy
   assert.ok(present({ players: others[0].v.players }).some(p => p.name === bad.me?.name), 'still there after two');
   const badName = bad.me.name;
   await others[2].act({ type: 'report', id: others[2].v.players.find(p => p.name === badName).id });
-  await sleep(100);
-  assert.equal(bad.me, undefined); assert.equal(bad.v.out, 'reported');
+  await bad.until(() => !bad.me, 'the reported phone is told');
+  assert.equal(bad.v.out, 'reported');
   assert.equal((await post('match', { token: bad.token })).status, 403);
   assert.ok(log.includes(`"player":"${badName}"`) && !log.includes(bad.token), 'the report is logged, without the phone’s token');
 
@@ -280,10 +280,10 @@ test('strangers: matched together, moved along by the clock, chat, reports', asy
   const watcher = others.find(p => p !== late && p.me);
   for (const p of others) p.keen = setInterval(() => {       // nobody goes idle
     if (!p.me || !p.v.r?.cards[p.me.id]) return;
-    const id = p.me.id, r = p.v.r;
-    if (p.v.phase === 'clues' && r.turn === id) p.act({ type: 'clue', id, word: 'hmm' });
-    if (p.v.phase === 'discuss' && !r.ready.includes(id)) p.act({ type: 'ready', id });
-    if (p.v.phase === 'vote' && !r.voted.includes(id)) p.act({ type: 'vote', id, for: r.order.find(i => i !== id && !p.v.players.find(q => q.id === i).gone) });
+    const id = p.me.id, r = p.v.r, go = a => p.act(a).catch(() => {});       // the server may be stopping
+    if (p.v.phase === 'clues' && r.turn === id) go({ type: 'clue', id, word: 'hmm' });
+    if (p.v.phase === 'discuss' && !r.ready.includes(id)) go({ type: 'ready', id });
+    if (p.v.phase === 'vote' && !r.voted.includes(id)) go({ type: 'vote', id, for: r.order.find(i => i !== id && !p.v.players.find(q => q.id === i).gone) });
   }, 60);
   t.after(() => others.forEach(p => clearInterval(p.keen)));
   await watcher.until(v => v.round === 2, 'the next round');
