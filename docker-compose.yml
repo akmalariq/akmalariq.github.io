@@ -1,5 +1,5 @@
 services:
-  pura-pura-tahu:
+  sopo-intel:
     build: .
     restart: unless-stopped
     ports:

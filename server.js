@@ -1,4 +1,4 @@
-// Pura-pura tahu server: static files plus rooms held in memory. No dependencies, Node 20+.
+// Sopo Intel server: static files plus rooms held in memory. No dependencies, Node 20+.
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { newGame, act, view } from './public/engine.js';
@@ -135,5 +135,5 @@ const server = createServer((req, res) => {
   res.writeHead(200, { ...HEADERS, 'content-type': f.type, 'cache-control': 'no-cache' });
   res.end(req.method === 'HEAD' ? undefined : f.body);
 });
-server.listen(PORT, process.env.HOST, () => console.log(`Pura-pura tahu on http://localhost:${PORT}`));
+server.listen(PORT, process.env.HOST, () => console.log(`Sopo Intel on http://localhost:${PORT}`));
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => process.exit(0));
