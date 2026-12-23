@@ -62,10 +62,11 @@ header .link{color:#ffe3d3}header>*{white-space:nowrap}
 /* word grid */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .grid>*{min-height:54px;display:grid;place-items:center;text-align:center;border:0;border-radius:9px;background:var(--card);padding:4px 2px;font-weight:700;font-size:13px;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
+.grid .long{font-size:11px;letter-spacing:-.02em}
 .grid .hit{background:var(--pop);color:var(--deep);font-weight:800}
 .grid .miss{opacity:.35;text-decoration:line-through}
 /* secret card */
-.card{border-radius:22px;padding:22px 16px;background:var(--main);color:#fff;display:grid;gap:14px;align-content:center;min-height:340px;text-align:center;user-select:none;-webkit-user-select:none}
+.card{border-radius:22px;padding:22px 10px;background:var(--main);color:#fff;display:grid;gap:14px;align-content:center;min-height:340px;text-align:center;user-select:none;-webkit-user-select:none}
 .card .grid>*{background:var(--main2)}.card .grid .hit{background:var(--pop)}
 .card.imp{background:var(--pop);color:var(--deep)}.card.imp .grid>*{background:#ffdd80;color:var(--deep)}
 .card svg{width:min(180px,56%);margin:auto}
@@ -74,7 +75,7 @@ header .link{color:#ffe3d3}header>*{white-space:nowrap}
 .note{background:var(--pop);color:var(--deep);font-weight:700;padding:10px 18px;text-align:center}
 .end{margin-top:auto;display:grid;gap:6px}
 ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
-@media(min-width:600px){.grid>*{font-size:15px;min-height:62px}}
+@media(min-width:600px){.grid>*,.grid .long{font-size:15px;min-height:62px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -141,8 +142,9 @@ const dot = p => `<span class="dot" style="--c:${COLORS[p.color]}" aria-hidden="
 const btn = (label, a, cls = '') => `<button class="btn ${cls}" data-a='${esc(JSON.stringify(a))}'>${label}</button>`;
 const ui = (label, u, cls = 'btn') => `<button class="${cls}" data-u="${u}">${label}</button>`;
 const grid = (o = {}) => `<div class="grid" lang="en">${V.r.words.map((w, i) => {
-  const cls = i === o.hit ? 'hit' : o.miss?.includes(i) ? 'miss' : '';
-  return o.tap ? `<button class="${cls}" ${cls ? 'disabled' : ''} data-a='{"type":"guess","word":${i}}'>${esc(w)}</button>` : `<div class="${cls}">${esc(w)}</div>`;
+  const state = i === o.hit ? 'hit' : o.miss?.includes(i) ? 'miss' : '';
+  const cls = state + (/[^\s-]{9}/.test(w) ? ' long' : '');
+  return o.tap ? `<button class="${cls}" ${state ? 'disabled' : ''} data-a='{"type":"guess","word":${i}}'>${esc(w)}</button>` : `<div class="${cls}">${esc(w)}</div>`;
 }).join('')}</div>`;
 const list = (ps, right = () => '', sub = () => '') => `<ul class="who">${ps.map(p => `<li class="${p.online ? '' : 'off'}">${dot(p)}<span class="n">${esc(p.name)}<small>${[sub(p), p.online ? '' : 'offline'].filter(Boolean).join(', ')}</small></span>${right(p)}</li>`).join('')}</ul>`;
 const waiting = ids => `<p class="soft">Waiting for ${ids.map(name).join(', ')}.</p>`;
