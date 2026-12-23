@@ -1,6 +1,6 @@
 # Sopo Intel
 
-A bluffing word game for 3 to 10 people: on one phone, in a private room, or in a public room with strangers and a chat. No dependencies, no database.
+A bluffing word game for 3 to 10 people: on one phone or in a private room. It can also run public rooms, where strangers play together with a chat. No dependencies, no database.
 
 ## Run
 
@@ -12,10 +12,11 @@ Run one copy only. Rooms live in memory, so a restart closes them. The proxy mus
 
 ## Public rooms
 
+**They are off by default.** To open them, uncomment `process.env.PUBLIC = 'on'` in `server.mjs` and restart. While they are off, the page doesn't offer them.
+
 - People are put in a waiting room of up to 10. It starts 20 seconds after the fifth person arrives, or after a minute with three or four.
 - There is no host. Every step has a clock (`WAIT` in `server.js`), and the two modes take turns.
 - Someone who misses two moves in a row, or whose phone is gone for 30 seconds, loses their seat.
-- **Switch them off:** set `process.env.PUBLIC = 'off'` in `server.mjs` and restart. Private rooms and one-phone play keep working.
 
 ### Safety
 

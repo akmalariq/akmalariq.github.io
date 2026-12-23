@@ -5,7 +5,7 @@ import { newGame, act, view, leave, expire, present, MIN, MAX } from './public/e
 import { nickname, tidy, refuse, says } from './chat.js';
 
 const PORT = process.env.PORT || 3000;
-const PUBLIC = process.env.PUBLIC !== 'off';     // rooms with strangers
+const PUBLIC = process.env.PUBLIC === 'on';      // rooms with strangers
 const PACE = Number(process.env.PACE) || 1;      // tests run the clocks faster
 const HOLD = 25_000;          // how long a poll waits for news
 const AWAY = 40_000;          // private rooms: a phone unseen this long shows as offline
@@ -24,6 +24,8 @@ const FILES = {
   '/': file('index.html', 'text/html; charset=utf-8'),
   '/engine.js': file('engine.js', 'text/javascript; charset=utf-8'),
 };
+// The page offers rooms with strangers only when they are switched on.
+if (PUBLIC) FILES['/'].body = String(FILES['/'].body).replace('<html lang="en">', '<html lang="en" data-public>');
 const HEADERS = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',

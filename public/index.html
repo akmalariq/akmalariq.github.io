@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Sopo Intel</title>
-<meta name="claude:search" content="A party word game for 3 to 10 people about bluffing and spotting the undercover intel. Everyone sees a secret word except one player, who pretends to know it; a second mode gives the intel a slightly different word without telling anyone. Players give one-word clues, vote and keep score, in English or Indonesian topics. Plays on one phone passed around; on its own site it also has private rooms and public rooms with chat. Red street scene with a bakso cart. Also called an impostor or social deduction game.">
-<meta name="description" content="A bluffing word game for 3 to 10 people, on one phone, several, or with strangers.">
+<meta name="claude:search" content="A party word game for 3 to 10 people about bluffing and spotting the undercover intel. Everyone sees a secret word except one player, who pretends to know it; a second mode gives the intel a slightly different word without telling anyone. Players give one-word clues, vote and keep score, in English or Indonesian topics. Plays on one phone passed around; on its own site it also has rooms for several phones. Red street scene with a bakso cart. Also called an impostor or social deduction game.">
+<meta name="description" content="A bluffing word game for 3 to 10 people, on one phone or several.">
 <meta name="theme-color" content="#a3231b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -146,6 +146,7 @@ if (!/^[a-f0-9]{32}$/.test(token)) {
   store.set('token', token);
 }
 
+const STRANGERS = 'public' in document.documentElement.dataset;   // set by the server when public rooms are on
 let mode = null;            // null, 'local' or 'room'
 let game = null;            // full state, one-phone play only
 let V = null;               // what this phone may see
@@ -233,7 +234,7 @@ const topics = () => V.host ? `<div role="group" aria-labelledby="ct" style="dis
 /* ---------- screens ---------- */
 const home = () => `<div class="home">${scene}<main><h1>Sopo Intel</h1><p>Everyone knows the secret word. One of you is an undercover intel, faking it. Sopo?</p>
   ${store.get('local') ? ui('Continue your game', 'resume') : ''}
-  ${ui('Play on one phone', 'local', store.get('local') ? 'btn alt' : 'btn')}<div class="pair">${ui('Start a room', 'host', 'btn alt')}${ui('Join a room', 'join', 'btn alt')}</div>${ui('Play with strangers', 'gate', 'btn alt')}
+  ${ui('Play on one phone', 'local', store.get('local') ? 'btn alt' : 'btn')}<div class="pair">${ui('Start a room', 'host', 'btn alt')}${ui('Join a room', 'join', 'btn alt')}</div>${STRANGERS ? ui('Play with strangers', 'gate', 'btn alt') : ''}
   <div>${ui('How to play', 'rules', 'link')}</div></main></div>`;
 
 const hostForm = () => `<main><h2>Start a room</h2><p class="soft">For friends on their own phones. You’ll get a code to share, and anyone without a phone can use yours.</p>
@@ -256,8 +257,8 @@ const rules = () => `<main><h2>How to play</h2><ol>
   <li>Take turns giving a one-word clue. Too obvious and the intel learns the word. Too vague and you look guilty.</li>
   <li>Argue about it, then vote. The dealer, who gives the first clue, breaks a tie.</li>
   <li>If the intel is caught, they get one guess at the word. With three players they get two.</li></ol>
-  <h2>Nobody knows mode</h2><p>Everyone gets a word, but the intel’s is slightly different and nobody is told who has it. Give two rounds of clues, or one with 7 or more players, then vote. If the intel is caught, there is no last guess.</p>
-  <h2>Playing with strangers</h2><p>Public rooms take turns between the two modes, and every step has a clock. Nobody can type a word that’s on the card, in a clue or in the chat.</p>
+  <h2>Nobody knows mode</h2><p>Everyone gets a word, but the intel’s is slightly different and nobody is told who has it. Give two rounds of clues, or one with 7 or more players, then vote. If the intel is caught, there is no last guess.</p>${STRANGERS ? `
+  <h2>Playing with strangers</h2><p>Public rooms take turns between the two modes, and every step has a clock. Nobody can type a word that’s on the card, in a clue or in the chat.</p>` : ''}
   <h2>Scoring</h2>${`<ul class="who">
   <li><span class="n">Intel escapes</span><span class="w">Intel +2</span></li>
   <li><span class="n">Caught, but guesses the word</span><span class="w">Intel +1</span></li>

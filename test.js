@@ -208,8 +208,21 @@ test('the chat filter', () => {
   assert.ok(!refuse(nickname([])));
 });
 
+test('rooms with strangers are closed, and not offered, unless switched on', async t => {
+  for (const [port, PUBLIC] of [[3996, ''], [3997, 'on']]) {
+    const s = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT: port, PUBLIC } }), at = `http://127.0.0.1:${port}`;
+    t.after(() => s.kill());
+    await new Promise(r => s.stdout.once('data', r));
+    const on = PUBLIC === 'on', body = JSON.stringify({ token: 'a'.repeat(32), name: 'Ana' });
+    assert.equal((await fetch(at + '/api/public').then(r => r.json())).open, on);
+    assert.equal((await fetch(at + '/api/match', { method: 'POST', body })).status, on ? 200 : 403);
+    assert.equal((await fetch(at + '/api/create', { method: 'POST', body })).status, 200, 'private rooms always work');
+    assert.equal((await fetch(at).then(r => r.text())).includes('<html lang="en" data-public>'), on);
+  }
+});
+
 test('strangers: matched together, moved along by the clock, chat, reports', async t => {
-  const port = 3998, s = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT: port, PACE: '0.05' } });
+  const port = 3998, s = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT: port, PACE: '0.05', PUBLIC: 'on' } });
   let log = '';
   s.stdout.on('data', d => { log += d; });
   t.after(() => s.kill());
