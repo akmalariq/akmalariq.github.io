@@ -136,7 +136,7 @@ test('open games survive anyone leaving, joining or doing nothing, at any moment
         const p = any(present(g)), id = p.id;
         const move = {
           reveal: { type: 'seen', id }, clues: { type: 'clue', id: view(g, p.client).r.turn, word: 'x' }, discuss: { type: 'ready', id },
-          vote: { type: 'vote', id, for: any(r.order) }, tie: { type: 'tie', for: any(r.tied) }, guess: { type: 'guess', word: Math.floor(Math.random() * 16) },
+          vote: { type: 'vote', id, for: any(r.order) }, tie: { type: 'tie', for: any(r.tied) }, guess: { type: 'guess', word: Math.random() < .5 ? r.secret : Math.floor(Math.random() * 16) },
         }[g.phase];
         // Only the right person's move may work. Anything else must be refused, not crash.
         try { act(g, p.client, move); } catch (e) { assert.equal(e.constructor, Error, e.stack); }
