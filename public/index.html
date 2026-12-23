@@ -1,140 +1,244 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Sopo Intel</title>
-<meta name="claude:search" content="A party word game for 3 to 10 people about bluffing and spotting the undercover intel. Everyone sees a secret word except one player, who pretends to know it; a second mode gives the intel a slightly different word without telling anyone. Players give one-word clues, vote and keep score, in English or Indonesian topics. Plays on one phone passed around; on its own site it also has rooms for several phones. Red street scene with a bakso cart. Also called an impostor or social deduction game.">
-<meta name="description" content="A bluffing word game for 3 to 10 people, on one phone or several.">
-<meta name="theme-color" content="#a3231b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Game kata buat 3 sampai 10 orang, dalam bahasa Indonesia santai. Semua pemain tahu satu kata rahasia kecuali intelnya, yang harus pura-pura tahu. Pemain kasih petunjuk satu kata, saling curiga, lalu voting. Topiknya soal Jakarta, budaya pop, meme, horor lokal, sejarah, dan daerah. Bisa dimainkan di satu HP. Tampilannya spanduk pecel lele malam hari dengan lele berkacamata hitam. Mirip impostor atau social deduction game.">
+<meta name="description" content="Ada intel nyamar di tongkrongan lo. Game kata buat 3–10 orang, di satu HP atau HP masing-masing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sopo Intel">
+<meta property="og:description" content="Ada intel nyamar di tongkrongan lo. Sopo?">
+<meta property="og:image" content="https://sopointel.akmalariq.dev/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sopointel.akmalariq.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2a2c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="fonts/lettering.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f8f4ea,#211311);--ink:light-dark(#14130f,#f3f1e8);--soft:light-dark(#625a50,#c9b3a9);--card:light-dark(#fff,#35211d);--line:light-dark(#ddd5c4,#553a34);--main:#a3231b;--main2:#bd3528;--pop:#ffc93c;--deep:#2b0f05}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+@font-face{font-family:Sopo;src:url(fonts/lettering.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jakarta;src:url(fonts/jakarta.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{color-scheme:dark;--page:min(100vw,520px);--night:#0b2a2c;--deep:#082022;--pane:#123f3e;--pane2:#1e5853;--text:#fff3d9;--soft:#a9cfc4;--glow:#ffc765;--ink:#2b130b;--chili:#ff6b45;--teal:#1c7471;--w:1.3s}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font:600 clamp(34px,9vw,48px)/1.05 "EB Garamond",Georgia,serif;margin:0;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
-h2{font-size:clamp(30px,8vw,40px)}h2.big{font-size:clamp(42px,12vw,60px)}
+body{margin:0;background:var(--night);color:var(--text);font:500 16px/1.5 Jakarta,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{font:400 30px/1.05 Sopo,Impact,sans-serif;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:clamp(33px,9.2vw,44px)}h3{font-size:25px}
 p{margin:0;text-wrap:pretty}
-button,input,select{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
-#app{min-height:100%;display:flex;flex-direction:column}
-main{flex:1;width:100%;max-width:600px;margin:0 auto;padding:22px 18px 32px;display:flex;flex-direction:column;gap:18px}
-.soft{color:var(--soft)}
-.btn{min-height:52px;width:100%;border:0;border-radius:14px;padding:12px 18px;font-weight:800;background:var(--pop);color:var(--deep)}
-.btn:active{transform:scale(.98)}
-.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-.btn:disabled{opacity:.45;cursor:default}
-.link{min-height:44px;background:none;border:0;padding:0 4px;color:var(--soft);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-input,select{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px;font-size:17px}
-form{display:flex;gap:10px}form .btn{width:auto;flex:none}
-form.col{flex-direction:column}form.col .btn{width:100%}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.soft{color:var(--soft)}div>h2+p{margin-top:7px}
+#app{min-height:100%;overflow-x:clip;display:flex;flex-direction:column;background:radial-gradient(130% 420px at 50% 0,#1d625a,#0b2a2c00 100%)}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:40px 18px 0;display:flex;flex-direction:column;gap:18px}
+.foot{position:sticky;bottom:0;z-index:2;margin:auto -18px 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center;background:linear-gradient(#0b2a2c00,var(--night) 34%);text-align:center}
+.mid{margin:auto 0;display:grid;gap:14px;justify-items:center;text-align:center}
+/* controls */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:10px 18px 15px;border:0;border-radius:16px;background:var(--chili);color:var(--ink);font:400 24px/1.05 Sopo,Impact,sans-serif;box-shadow:inset 0 -6px 0 #d94d2a,0 4px 0 #651f10;transition:transform .08s,box-shadow .08s}
+.btn.alt{background:var(--pane2);color:var(--text);box-shadow:inset 0 -6px 0 #174844,0 4px 0 #061a1c}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 #0003,0 0 0 #0000}
+.btn:disabled{background:var(--pane);color:var(--soft);box-shadow:none;cursor:default;transform:none}
+.link{min-height:44px;border:0;background:none;padding:0 8px;color:var(--soft);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.ic{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.icon{width:46px;height:46px;border:0;border-radius:50%;background:none;display:grid;place-items:center}
+input{width:100%;min-height:56px;border:2px solid var(--pane2);border-radius:14px;background:var(--deep);padding:10px 16px;font-size:18px;font-weight:700}
+input::placeholder{color:#7fa79d;font-weight:500}input:focus{outline:0;border-color:var(--glow)}
+form{display:flex;gap:10px}form .btn{width:auto;flex:none}form.col{flex-direction:column;gap:16px}form.col .btn{width:100%}
 label{display:grid;gap:6px;font-weight:700}
-/* top bar */
-header{background:var(--main);color:#fff;padding:max(10px,env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-header b{font:600 24px/1 "EB Garamond",Georgia,serif}
-header .link{color:#ffe3d3}header>*{white-space:nowrap}
+/* top bar, with a string of lights under it */
+header{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(4px + env(safe-area-inset-top)) 8px 0}
+header b{font:400 23px/1 Sopo,Impact,sans-serif}header>:last-child{justify-self:end;display:flex}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40'%3E%3CradialGradient id='h'%3E%3Cstop stop-color='%23ffd27a' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23ffc45a' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpath d='M0 3Q70 24 140 3' fill='none' stroke='%23062022' stroke-width='2'/%3E%3Cg fill='url(%23h)'%3E%3Ccircle cx='28' cy='12' r='17'/%3E%3Ccircle cx='70' cy='18' r='17'/%3E%3Ccircle cx='112' cy='12' r='17'/%3E%3C/g%3E%3Cg fill='%23fff0bd'%3E%3Ccircle cx='28' cy='12' r='4'/%3E%3Ccircle cx='70' cy='18' r='4'/%3E%3Ccircle cx='112' cy='12' r='4'/%3E%3C/g%3E%3C/svg%3E") 50% 0 repeat-x;animation:flicker 7s infinite}
 /* home */
-.home{flex:1;background:var(--main);color:#fff;display:flex;flex-direction:column}
-.home svg{display:block;width:100%;height:clamp(230px,43vh,400px)}
-.home main{flex:1;padding-top:8px;gap:12px}
-.home h1{font-size:clamp(44px,13.5vw,68px)}
-.home p{color:#ffe3d3;max-width:34ch}
-.home .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #df7a68}
-.home .link{color:#ffe3d3}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-/* players */
-.who{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.who li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:8px 12px;min-height:54px}
-.who .n{flex:1;font-weight:800;overflow-wrap:anywhere}
-.who .n small{display:block;font-weight:500;font-size:14px;color:var(--soft)}
-.who .w{font:600 24px/1.1 "EB Garamond",Georgia,serif;text-align:right;overflow-wrap:anywhere}
-.dot{flex:none;width:34px;height:34px;border-radius:50% 50% 50% 8px;display:grid;place-items:center;font-weight:800;color:#14130f;background:var(--c)}
-.off{opacity:.5}
-.pick{display:grid;gap:10px}
-.pick button{display:flex;align-items:center;gap:12px;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px 14px;font-weight:800;text-align:left}
-/* categories */
-.cats{display:flex;flex-wrap:wrap;gap:8px}
-.cats button{min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);font-weight:700}
-.cats [aria-pressed=true]{background:var(--main2);border-color:var(--main2);color:#fff}
-/* word grid */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.grid>*{min-height:54px;display:grid;place-items:center;text-align:center;border:0;border-radius:9px;background:var(--card);padding:4px 2px;font-weight:700;font-size:13px;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
-.grid .long{font-size:11px;letter-spacing:-.02em}
-.grid .hit{background:var(--pop);color:var(--deep);font-weight:800}
+.home{background:var(--night);flex:1;display:flex;flex-direction:column;position:relative}
+.home>.icon{background:#062022a6;position:absolute;z-index:4;right:8px;top:calc(4px + env(safe-area-inset-top))}
+.hero{position:relative;height:56vh;height:clamp(290px,56svh,560px);overflow:hidden;cursor:pointer;border:0;padding:0;background:none;display:block;width:100%}
+.scene{display:block;width:100%;height:100%;overflow:visible}
+.home main{flex:none;padding-top:6px;gap:14px;position:relative}
+.home .foot{position:static;background:none;padding-top:0}
+.home .lead{font-size:18px;font-weight:700;line-height:1.4;text-align:center;text-wrap:balance}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pair .btn{font-size:clamp(20px,6.2vw,24px);padding-inline:8px}
+.bubble{position:absolute;left:50%;top:72%;translate:-50%;background:#fff8e6;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 16px;font:400 24px/1.1 Sopo,Impact,sans-serif;white-space:nowrap;animation:pop .3s both}
+.bubble::before{content:"";position:absolute;left:44%;top:-11px;width:18px;height:18px;rotate:45deg;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(#0b2a2c00,var(--night));pointer-events:none}
+/* a friend's link: the lele looks over the form */
+.host{height:min(200px,26svh);overflow:hidden;border-bottom:4px solid var(--ink);background:radial-gradient(closest-side,#ffcf7a66,#ffcf7a00);margin-bottom:4px}.host svg{display:block;height:100%;margin:0 auto;overflow:visible}
+/* characters */
+.av{display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:50%;background:var(--c)}
+.av svg{display:block;width:100%;height:100%;overflow:visible}
+.off{opacity:.45}
+.empty i{width:62px;height:62px;border-radius:50%;border:3px dashed var(--pane2);display:grid;place-items:center;font:400 26px/1 Sopo,Impact,sans-serif;color:var(--pane2)}.empty span{font-weight:600}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:16px 6px}
+.seat{border:0;background:none;padding:0;display:grid;justify-items:center;gap:6px;font-weight:800;font-size:13px;line-height:1.2;text-align:center;overflow-wrap:anywhere;animation:pop .42s both}
+.seat small{font-weight:700;color:var(--glow)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{border:0;border-radius:14px;background:var(--pane);padding:12px 14px;text-align:left;display:grid;gap:2px;align-content:start}
+.opt small{color:var(--soft);font-weight:700;font-size:14px}.opt b{font:400 21px/1.1 Sopo,Impact,sans-serif}
+/* the painted cloth: codes, topics and secret cards */
+.cloth{position:relative;width:100%;color:var(--ink);background:radial-gradient(90% 90% at 50% 18%,#fff6da,#ffe3a1 55%,#f8b95c);border:3px solid var(--ink);border-radius:4px;padding:26px 28px 24px;text-align:center;box-shadow:0 0 70px #ffb54a42;display:grid;gap:12px;justify-items:center;align-content:center}
+.cloth::before{content:"";position:absolute;inset:8px;border:3px solid var(--teal);border-radius:2px;pointer-events:none}
+.cloth::after{content:"";position:absolute;left:-9px;right:-9px;top:-11px;height:15px;border:3px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,#0000 24%,var(--ink) 24% 24.7%,#0000 24.7% 71%,var(--ink) 71% 71.7%,#0000 71.7%),#d19c55}
+.cloth p,.cloth small{font-weight:700;font-size:15px;line-height:1.35}
+.paint{font:400 48px/.98 Sopo,Impact,sans-serif;color:#ff5f3a;text-wrap:balance;letter-spacing:1px;text-shadow:3px 0 var(--ink),-3px 0 var(--ink),0 3px var(--ink),0 -3px var(--ink),2px 2px var(--ink),-2px 2px var(--ink),2px -2px var(--ink),-2px -2px var(--ink),3px 6px var(--teal),6px 4px var(--teal),5px 7px var(--teal)}
+.word{font-size:min(64px,calc((var(--page) - 104px)/var(--n)))}
+.code .paint{font-size:66px;letter-spacing:10px;margin-right:-10px}
+.card{padding:26px 16px 20px;animation:swing 5s 1s infinite alternate ease-in-out;transform-origin:50% 0}.card::before{inset:6px;border-width:2px}
+.card .word{padding:0 8px;font-size:min(62px,calc((var(--page) - 104px)/var(--n)))}
+.card.shut{min-height:min(400px,52svh);font:inherit;cursor:pointer}
+.card.shut b{font:400 27px/1 Sopo,Impact,sans-serif}.card.shut .paint{font-size:130px}
+.lift{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}.lift i{position:absolute;inset:0;display:grid;place-items:center;font-size:130px;font-style:normal;background:radial-gradient(90% 90% at 50% 18%,#fff6da,#ffe3a1 55%,#f8b95c);border-bottom:3px solid var(--ink);animation:lift .55s .05s both cubic-bezier(.6,0,.3,1)}
+.drop{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:0 20px;pointer-events:none;background:#062022d9;animation:veil 1.5s both}.drop .cloth{max-width:440px;padding:38px 20px 40px;animation:unroll 1.5s both}.drop .paint{font-size:min(60px,calc((min(100vw,480px) - 92px)/var(--n)))}
+.picks{display:grid;gap:25px;padding-top:8px}
+.pickme{font:inherit;min-height:104px;padding:18px 24px 16px;gap:8px;cursor:pointer;animation:toss .5s calc(var(--i)*.09s) both cubic-bezier(.2,1.3,.4,1);transition:scale .15s,filter .15s}
+.pickme .paint{font-size:min(38px,calc((var(--page) - 92px)/var(--n)))}
+.pickme:active{scale:.97}.pickme[aria-pressed=true]{box-shadow:0 0 0 5px var(--glow),0 0 70px #ffb54a90}
+.voters{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:0}.voters .av{animation:stamp .3s both}
+/* sixteen words, like windows at night */
+.grid{--tile:calc((var(--page) - 54px)/4 - 6px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.grid>*{min-height:52px;display:grid;place-items:center;text-align:center;border:0;border-radius:8px;background:var(--pane);padding:4px 2px;font-weight:700;font-size:min(13px,calc(var(--tile)/var(--n)));line-height:1.14}
+.grid .hit{background:radial-gradient(#fff3c9,var(--glow));color:var(--ink);box-shadow:0 0 20px #ffc76577}
 .grid .miss{opacity:.35;text-decoration:line-through}
-/* secret card */
-.card{border-radius:22px;padding:22px 10px;background:var(--main);color:#fff;display:grid;gap:14px;align-content:center;min-height:340px;text-align:center;user-select:none;-webkit-user-select:none}
-.card .grid>*{background:var(--main2)}.card .grid .hit{background:var(--pop)}
-.card.imp{background:var(--pop);color:var(--deep)}.card.imp .grid>*{background:#ffdd80;color:var(--deep)}
-.card svg{width:min(180px,56%);margin:auto}
-.code{font:600 64px/1 "EB Garamond",Georgia,serif;letter-spacing:.12em;margin-right:-.12em}
-.share{background:var(--main);color:#fff;border-radius:22px;padding:20px 16px;display:grid;gap:12px;justify-items:center;text-align:center}
-.note{background:var(--pop);color:var(--deep);font-weight:700;padding:10px 18px;text-align:center}
-.end{margin-top:auto;display:grid;gap:6px}
-ol,ul.plain{margin:0;padding-left:1.3em;display:grid;gap:8px}
-#say{position:fixed;left:0;right:0;bottom:0;z-index:5}
+.grid button{background:var(--pane2);box-shadow:0 3px 0 #061a1c}.grid button:active{translate:0 3px;box-shadow:none}
+.cloth .grid{--tile:calc((var(--page) - 92px)/4 - 9px)}.cloth .grid>*{background:#fff8e2;min-height:46px;box-shadow:inset 0 0 0 1.500px #2b130b30}.cloth .grid .hit{background:var(--chili);box-shadow:inset 0 0 0 2.500px var(--ink)}
+/* who said what */
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{display:flex;align-items:center;gap:9px;min-height:64px;padding:8px 9px;border:0;border-radius:14px;background:var(--pane);text-align:left;font-weight:700;font-size:13px;line-height:1.2;color:var(--soft);overflow-wrap:anywhere;transition:background .2s}
+.tile b{display:block;font:400 21px/1.05 Sopo,Impact,sans-serif;color:var(--text);margin-top:2px}
+.tile.now{background:var(--pane2);box-shadow:0 0 0 2.500px var(--glow)}.tile.next{opacity:.45}
+.tile .said{animation:pop .35s both}
+.tile .dots{display:flex;gap:5px;padding:7px 0 4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--glow);animation:hop .9s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.big{gap:12px 10px}.big>:last-child:nth-child(odd){grid-column:1/-1}.big .tile{flex-direction:column;text-align:center;padding:14px 8px 12px}.big .av{--s:74px!important}
+button.tile{background:var(--pane2);box-shadow:0 4px 0 #061a1c}button.tile:active{translate:0 4px;box-shadow:none}
+.turn{display:flex;align-items:center;gap:14px;animation:pop .4s both}
+.again{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--soft);font-weight:700}
+.mini{display:flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:22px;background:var(--pane);padding:4px 14px 4px 5px;font-weight:700;font-size:14px;color:var(--text)}
+/* the unmasking */
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:6px;padding:16px 0 10px;min-height:190px}
+.stage::before{content:"";position:absolute;left:50%;bottom:-4px;width:310px;height:230px;translate:-50%;background:radial-gradient(closest-side,#ffcf7a5c,#ffcf7a00);animation:sweep var(--w) both ease-in-out}
+.stage .who{position:relative;display:grid;justify-items:center;gap:8px;font-weight:800}
+.stage .suspect .av{animation:shiver .16s 8 alternate}
+.stage .disguise{animation:drop .55s var(--w) both cubic-bezier(.3,1.7,.5,1)}
+.stage .late{animation:slip .5s calc(var(--w) + .3s) both cubic-bezier(.2,1.4,.4,1)}
+.stage .late .disguise{animation-delay:calc(var(--w) + .75s)}
+.stamp{position:absolute;top:34%;rotate:-13deg;padding:3px 12px 5px;border:4px solid currentColor;border-radius:8px;background:#fff8e6;color:#d8321c;font:400 25px/1 Sopo,Impact,sans-serif;white-space:nowrap;animation:stamp .3s calc(var(--w) + .1s) both}
+.after{text-align:center;display:grid;gap:8px;justify-items:center}
+main>.after.after,main>.wait.wait{animation:rise .4s calc(var(--w) + .35s) both}
+.quick{--w:0s}
+.champ{padding-top:44px}.champ .voters{gap:4px 14px}.champ .voters>span{position:relative}.champ .voters .av{animation:none}.crown{position:absolute;z-index:1;left:50%;bottom:86%;width:46%;translate:-50%;animation:drop .5s calc(var(--w) + 1.1s) both cubic-bezier(.3,1.7,.5,1)}.champ .paint{font-size:min(52px,calc((var(--page) - 104px)/var(--n)))}
+.scores{display:grid;gap:8px}
+.score{display:flex;align-items:center;gap:11px;background:var(--pane);border-radius:14px;padding:8px 12px 8px 8px;font-weight:800}
+.score span:nth-child(2){flex:1;line-height:1.2;overflow-wrap:anywhere}.score small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.score em{font:400 22px/1 Sopo,Impact,sans-serif;color:var(--glow);animation:pop .4s calc(var(--w) + .7s) both}
+.pips{display:flex;gap:4px}.pips i{width:13px;height:13px;border-radius:50%;background:#0a2627}.pips .on{background:var(--glow)}.pips .new{animation:pip .5s calc(var(--w) + .7s) both}
+.confetti{position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-24px;left:var(--x);width:11px;height:17px;border-radius:3px;background:var(--c);animation:fall var(--t) var(--d) both cubic-bezier(.3,.2,.7,1)}
+/* rules */
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;background:var(--pane);border-radius:16px;padding:14px}
+.step>:first-child{justify-self:center;position:relative}
+.lamps{display:grid;grid-template-columns:repeat(3,18px);gap:4px}.lamps i{height:18px;border-radius:4px;background:#0a2627}.lamps .on{background:var(--glow);box-shadow:0 0 14px #ffc765}
+.says{position:absolute;left:16px;top:-15px;background:#fff8e6;color:var(--ink);border-radius:9px;padding:2px 9px 3px;font:400 17px/1.1 Sopo,Impact,sans-serif}
+table{width:100%;border-collapse:collapse}td{padding:11px 0;border-top:2px solid var(--pane)}td:last-child{font:400 20px/1.1 Sopo,Impact,sans-serif;text-align:right;white-space:nowrap;color:var(--glow)}
+/* sheets and notices */
+dialog{border:0;border-radius:24px 24px 0 0;margin:auto auto 0;width:min(100%,520px);max-width:none;max-height:88vh;max-height:88svh;overflow-y:auto;padding:24px 18px calc(20px + env(safe-area-inset-bottom));background:#11393a;color:var(--text)}
+dialog[open]{display:grid;gap:14px;animation:up .3s both cubic-bezier(.2,1.1,.3,1)}dialog::backdrop{background:#041314cc}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:8px 16px;border:0;border-radius:23px;background:var(--pane2);font-weight:700}
+.chips [aria-pressed=true],.modes [aria-pressed=true]{background:var(--glow);color:var(--ink)}
+.modes{display:grid;gap:10px}
+.modes button{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:0;border-radius:16px;background:var(--pane2);padding:14px;font-size:15px;line-height:1.4}
+.modes b{display:block;font:400 23px/1.1 Sopo,Impact,sans-serif}
+.who-sheet{display:grid;justify-items:center;gap:10px}.who-sheet .av{animation:pop .35s both}
+#say{position:fixed;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));z-index:8;display:grid;justify-items:center;padding:0 18px;pointer-events:none}
+.note{background:#fff8e6;color:var(--ink);font-weight:800;padding:11px 18px;border-radius:14px;text-align:center;box-shadow:0 8px 30px #0007;animation:pop .3s both}.bad{animation:no .13s 3}
+.bar{background:var(--glow);color:var(--ink);font-weight:800;padding:8px 18px;text-align:center}
 /* public rooms: the game on top, the chat below, both inside the visible screen */
 .live{position:fixed;inset:0 0 auto;height:var(--h,100dvh);transform:translateY(var(--top,0));display:flex;flex-direction:column;overflow:hidden}
 .live #app{flex:none;min-height:0;max-height:62%}
-.live[data-phase=reveal] #app{max-height:84%}
+.live[data-phase=reveal] #app,.live[data-phase=pick] #app{max-height:84%}
 /* keyboard open: chatting keeps your word and the headline, giving a clue takes the whole screen */
-.typing:has(#msg:focus) main>:is(.grid,.two,.tags,.btn,.card,p:not(.strip)){display:none}
+.typing:has(#msg:focus) main>:is(.grid,.board,.seats,.scores,.stage,.btn,.cloth,p:not(.strip)){display:none}
 .typing:has(#word:focus) #app{max-height:none}.typing:has(#word:focus) #chat{display:none}
-.live main{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;gap:10px}.live main>*{flex:none}
-.live header{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}
-.live h2{font-size:26px}.live h2.big{font-size:40px}
-.live .btn{min-height:46px;padding-block:8px}
-.live .card{min-height:0;padding:14px 10px;gap:8px;border-radius:16px}.live .card svg{width:64px!important}
-.live .grid>*{min-height:38px}
-.live #say{bottom:auto;top:calc(52px + env(safe-area-inset-top))}
-.clock{font-weight:800;font-variant-numeric:tabular-nums;background:#7d1610;border-radius:20px;padding:4px 14px}.clock:empty{display:none}
-.clock.hot{background:var(--pop);color:var(--deep)}
-.strip{background:var(--main);color:#fff;border-radius:12px;padding:8px 14px}.strip.spy{background:var(--pop);color:var(--deep)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{display:flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:22px;background:var(--card);padding:4px 14px 4px 6px;font-weight:700;font-size:15px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.two>*{display:flex;align-items:center;gap:8px;min-height:50px;border:2px solid transparent;border-radius:12px;background:var(--card);padding:4px 8px;font-weight:700;font-size:14px;line-height:1.2;text-align:left;overflow-wrap:anywhere}
-.two button{border-color:var(--line)}
-.two small{display:block;font:600 18px/1.1 "EB Garamond",Georgia,serif}
-.tag .dot,.two .dot{width:28px;height:28px;font-size:14px}
-#chat{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--card);border-top:2px solid var(--line)}#chat[hidden]{display:none}
-#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding:10px 16px}
-#log>:first-child{margin-top:auto}
-#log p{font-size:15px;line-height:1.4;overflow-wrap:anywhere}#log [hidden]{display:none}
+.live header::after{display:none}
+.live main{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 12px;gap:10px}.live main>*{flex:none}
+.live h2{font-size:27px}.live .btn{min-height:50px;font-size:21px;padding:8px 16px 12px}
+.live .grid>*{min-height:38px}.live .card{padding:18px 12px 14px;gap:8px;animation:none}.live .word{font-size:min(46px,calc((var(--page) - 92px)/var(--n)))}.live .card .av{--s:52px!important}
+.live .tile{min-height:52px;padding:5px 8px}.live .seats{gap:8px 4px}.live .picks{gap:18px}.live .pickme{min-height:74px;padding:14px 18px}.live .pickme .paint{font-size:26px}
+.live .stage{min-height:120px;padding:4px 0}.live .stage::before{height:124px;width:260px;bottom:0}.live .stage .av{--s:84px!important}
+.live #say{bottom:auto;top:calc(56px + env(safe-area-inset-top))}
+.clock{font:400 21px/1 Sopo,Impact,sans-serif;background:var(--deep);border-radius:20px;padding:6px 14px 8px;font-variant-numeric:tabular-nums}.clock:empty{display:none}
+.clock.hot{background:var(--chili);color:var(--ink);animation:beat 1s infinite}
+.strip{background:var(--glow);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:700}.strip b{font:400 21px/1 Sopo,Impact,sans-serif}
+#chat{flex:1;min-height:0;display:flex;flex-direction:column;background:#0e3334}#chat[hidden]{display:none}
+#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:7px;padding:10px 16px}
+#log>:first-child{margin-top:auto}#log [hidden]{display:none}
+#log p{font-size:15px;line-height:1.4;overflow-wrap:anywhere;animation:rise .2s both}
 #log .sys{color:var(--soft);font-size:14px;text-align:center}
-#log .clue{background:light-dark(#fff0c2,#54401a);border-radius:12px;padding:4px 12px}#log .clue b{font:600 22px/1.1 "EB Garamond",Georgia,serif}
+#log .clue{background:var(--pane2);border-radius:12px;padding:5px 12px}#log .clue b{font:400 22px/1.1 Sopo,Impact,sans-serif;color:var(--glow)}
+#log .av{vertical-align:-6px;margin-right:6px}
 .nm{border:0;background:none;padding:0;font-weight:800}
-.d{display:inline-block;width:12px;height:12px;border-radius:50% 50% 50% 3px;background:var(--c);margin-right:6px}
 #quick{display:flex;gap:8px;overflow-x:auto;padding:4px 16px}#quick:empty{display:none}
-#quick button{flex:none;min-height:40px;border:2px solid var(--line);border-radius:20px;background:none;padding:4px 14px;font-weight:700;font-size:14px}
-#chat form{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px}#chat input,#chat form .btn{min-height:46px}
-dialog{border:0;border-radius:22px 22px 0 0;margin:auto auto 0;width:min(100%,480px);max-width:none;padding:22px 18px calc(22px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink)}
-dialog[open]{display:grid;gap:10px}dialog::backdrop{background:#0009}
-@media(min-width:860px){.live{flex-direction:row}.live #app{flex:1;max-height:none!important}.live #chat{flex:0 0 380px;border-top:0;border-left:2px solid var(--line)}}
-@media(min-width:600px){.grid>*,.grid .long{font-size:15px;min-height:62px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#quick button{flex:none;min-height:42px;border:0;border-radius:21px;background:var(--pane2);padding:4px 16px;font-weight:700;font-size:14px}
+#chat form{padding:8px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}#chat input{min-height:50px}#chat form .btn{min-height:50px;font-size:20px}
+@media(min-width:860px){.live{flex-direction:row}.live #app{flex:1;max-height:none!important}.live #chat{flex:0 0 380px}}
+@media(max-height:700px){.hero{height:51svh}.card{padding-top:20px;gap:9px}.card .av{--s:62px!important}.cloth .grid>*{min-height:41px}}
+/* movement */
+main>*{animation:rise .36s both}main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(4){animation-delay:.15s}main>:nth-child(n+5){animation-delay:.2s}
+.eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.200s var(--n,0s) infinite}
+.bob svg{animation:bob 1.500s infinite ease-in-out}
+.bulb{animation:flicker 7s infinite}.hang{transform-origin:200px 34px;animation:swing 6s infinite alternate ease-in-out}
+.wk{transform-box:fill-box;transform-origin:92% 62%;animation:whisk 2.600s infinite alternate ease-in-out}.led{animation:led 1.400s infinite steps(1)}
+.arm{transform-origin:260px 290px;animation:arm 3.400s infinite alternate ease-in-out}
+.shades{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.poked .shades{transform:translateY(31px) rotate(-3deg)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.55)}60%{transform:scale(1.08)}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes bob{50%{transform:translateY(-7%) rotate(-3deg)}}
+@keyframes flicker{0%,41%,44%,72%,100%{opacity:1}42.500%{opacity:.62}73.500%{opacity:.8}}
+@keyframes swing{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+@keyframes whisk{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}
+@keyframes arm{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes led{0%,55%{opacity:1}56%,100%{opacity:.25}}
+@keyframes lift{to{transform:translateY(-102%)}}
+@keyframes veil{0%,100%{opacity:0}14%,84%{opacity:1}}
+@keyframes unroll{0%{transform:translateY(-70vh) rotate(-5deg)}22%{transform:translateY(12px) rotate(1.500deg)}32%,80%{transform:none}100%{transform:translateY(-70vh)}}
+@keyframes toss{from{opacity:0;transform:translateY(90px) rotate(calc((var(--i) - 1)*9deg))}}
+@keyframes stamp{from{opacity:0;transform:scale(2.200)}}
+@keyframes shiver{from{transform:translateX(-3px) rotate(-2deg)}to{transform:translateX(3px) rotate(2deg)}}
+@keyframes sweep{0%{transform:translateX(-90px)}35%{transform:translateX(90px)}65%{transform:translateX(-50px)}100%{transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-62px) rotate(-16deg)}}
+@keyframes slip{from{opacity:0;transform:translateX(70px) rotate(12deg)}}
+@keyframes pip{from{transform:scale(0)}60%{transform:scale(1.500)}}
+@keyframes hop{40%{transform:translateY(-6px)}80%{transform:none}}
+@keyframes fall{to{transform:translate(var(--dx),108vh) rotate(var(--r))}}
+@keyframes beat{50%{transform:scale(1.080)}}
+@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){:root{--w:0s}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <section id="chat" aria-label="Chat" hidden>
-  <div id="log" role="log" tabindex="0" aria-label="Messages"></div>
+  <div id="log" role="log" tabindex="0" aria-label="Pesan"></div>
   <div id="quick"></div>
-  <form data-f="chat"><input id="msg" maxlength="140" autocomplete="off" enterkeyhint="send" aria-label="Message" placeholder="Say something"><button class="btn">Send</button></form>
+  <form data-f="chat"><input id="msg" maxlength="140" autocomplete="off" enterkeyhint="send" aria-label="Pesan" placeholder="Tulis sesuatu"><button class="btn">Kirim</button></form>
 </section>
 <dialog id="sheet"></dialog>
 <div id="say" role="status" aria-live="polite"></div>
 
 <script type="module">
-import { newGame, act, view, MIN, MAX, TARGET, CATS } from './engine.js';
+import { newGame, resume, act, view, MIN, MAX, TARGET, CATS } from './engine.js';
+import { scene, lele, face, COLORS, FACES, IC, CROWN } from './art.js';
+import { sound, sfx } from './sfx.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const COLORS = ['#ff9a75', '#ffd166', '#8fd3ff', '#b7e08a', '#f7a8d0', '#c9b6ff', '#7fe0cf', '#e5c9a0', '#dbe86a', '#b9c0c9'];
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('sopointel-' + k)); } catch { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem('sopointel-' + k) : localStorage.setItem('sopointel-' + k, JSON.stringify(v)); } catch {} },
@@ -145,13 +249,18 @@ if (!/^[a-f0-9]{32}$/.test(token)) {
   token = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
   store.set('token', token);
 }
+sound.set(store.get('sound') !== false);
 
 const STRANGERS = 'public' in document.documentElement.dataset;   // set by the server when public rooms are on
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SUSPENSE = CALM ? 0 : 1300;   // matches --w in the styles
+const invited = location.hash.slice(1).toUpperCase().match(/^[A-Z]{4}$/)?.[0];   // came in through a friend's link
 let mode = null;            // null, 'local' or 'room'
 let game = null;            // full state, one-phone play only
 let V = null;               // what this phone may see
 let code = null;
 let page = 'home';          // home, host, join, gate (public rooms), rules
+let sheet = null;           // open panel: mode, topik, seat:3 or who:3
 let holder = null;          // who has confirmed they are holding the phone
 let peek = null;            // player whose card is open
 let lost = false;
@@ -159,255 +268,254 @@ let run = 0;                // stops old poll loops
 let crowd = null;           // how many people are in public rooms
 let ends = 0;               // when the clock on this step runs out
 let heard = 0;              // last chat message received
+let since = 0;              // when this step began
 const muted = new Set();
-
-/* ---------- drawing ---------- */
-// Head and shoulders. The origin is the top left of a 120 by 150 box.
-const person = (x, y, k, shirt, dark, inner, skin = '#c98a5b', shade = '#a96d42') => `<g transform="translate(${x} ${y}) scale(${k})">
-  <path d="M2 150c0-34 20-46 42-48h32c22 2 42 14 42 48z" fill="${shirt}"/><path d="M84 103c20 4 34 18 34 47H92z" fill="${dark}"/>
-  <path d="M46 84h28v22c-8 12-20 12-28 0z" fill="${shade}"/><circle cx="24" cy="58" r="9" fill="${shade}"/><circle cx="96" cy="58" r="9" fill="${shade}"/>
-  <path d="M26 44c0-44 68-44 68 0v18c0 40-68 40-68 0z" fill="${skin}"/>${inner}</g>`;
-const eyes = dx => [46, 74].map(x => `<circle cx="${x}" cy="54" r="9" fill="#fff"/><circle cx="${x + dx}" cy="55" r="4.5" fill="#2b0f05"/>`).join('');
-const line = (d, w = 4, c = '#2b0f05') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const HAIR = {
-  peci: '<path d="M24 38l5-34c18-7 44-7 62 0l5 34c-22-8-50-8-72 0z" fill="#241a18"/><path d="M29 4c18-7 44-7 62 0-18 6-44 6-62 0z" fill="#40302c"/>',
-  bun: '<circle cx="60" cy="-6" r="15" fill="#2a1713"/><path d="M20 58C8 0 112 0 100 58c-4-20-14-30-30-32-20 2-42 2-50 32z" fill="#2a1713"/>',
-  jilbab: '<path fill-rule="evenodd" d="M60-4c46 0 52 40 50 76 2 26 8 34 8 50H2c0-16 6-24 8-50C8 36 14-4 60-4zM60 20c-24 0-32 16-32 36 0 24 14 36 32 36s32-12 32-36c0-20-8-36-32-36z" fill="#2f8f8a"/>',
-};
-const warga = (x, y, k, hair, shirt, dark, dx, mouth) => person(x, y, k, shirt, dark, `${eyes(dx)}${line('M37 40l16 3M67 43l16-3')}${line(mouth)}${HAIR[hair]}`);
-const intel = (x, y, k) => person(x, y, k, '#2b2523', '#171210', `
-  <path d="M44 103l16 24 16-24 6 6-14 41H52L38 109z" fill="#f4efe2"/>${line('M60 127v23', 3, '#8d8478')}
-  <path d="M22 36C24-6 96-6 98 36z" fill="#3c5a3a"/><path d="M58 28c26-4 50 0 58 12-20 2-40 2-60-2z" fill="#26401f"/>
-  <path d="M30 46h28c2 16-4 20-13 20s-15-4-15-20zM62 46h28c0 16-6 20-15 20s-15-4-13-20z" fill="#120d0c"/>${line('M24 47h72', 4, '#120d0c')}${line('M37 51l6 0M69 51l6 0', 3, '#8a96a0')}
-  <path d="M60 72c-8-6-22-4-28 6 10 4 22 2 28-2 6 4 18 6 28 2-6-10-20-12-28-6z" fill="#1c1210"/>
-  <path d="M100 78V20" stroke="#120d0c" stroke-width="5" stroke-linecap="round"/><rect x="90" y="72" width="26" height="50" rx="5" fill="#120d0c"/><path d="M96 82h14M96 88h14M96 94h14" stroke="#6c6460" stroke-width="3"/><circle cx="103" cy="106" r="4" fill="#ff5a3c"/>
-  <path d="M84 150c-4-20 0-34 12-38 12-3 22 0 22 8-2 8-10 6-12 12l2 18z" fill="#c98a5b"/>${line('M96 116h16M97 124h12', 3, '#a96d42')}`);
-const scene = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A bakso seller in sunglasses whispers into a walkie-talkie behind his cart while the neighbours stare at him">
-  <rect x="-400" width="1200" height="300" fill="#8c1c16"/><circle cx="200" cy="96" r="170" fill="#a3231b"/><circle cx="200" cy="96" r="118" fill="#c23c2b"/>
-  <path d="M-400 120h110V84h70v60h90V96h80v50h70v154h-420zM800 124H690V80h-80v60h-90v-34h-80v46h-60v148h420z" fill="#741510"/>
-  <path d="M-270 104h16v16h-16zM-90 116h16v16h-16zM30 0zM640 100h16v16h-16zM470 122h16v16h-16z" fill="#ffc93c"/>
-  <path d="M-400 262H800V300H-400z" fill="#a3231b"/><path d="M-400 258H800v8H-400z" fill="#5f100b"/>
-  <path d="M98 60h8v150h-8zM294 60h8v150h-8z" fill="#5b3420"/>
-  ${intel(134, 62, 1.1)}
-  <path d="M84 66l18-40h196l18 40z" fill="#ffc93c"/><path d="M123 66l12-40h28l-6 40zM189 66V26h24l3 40zM252 66l-12-40h28l14 40z" fill="#fff6df"/><path d="M84 66h232v8c-10 10-22 10-33 0-11 10-22 10-33 0-11 10-22 10-34 0-11 10-22 10-33 0-11 10-22 10-33 0-11 10-22 10-33 0-11 10-22 10-33 0z" fill="#e09f1c"/>
-  <path d="M86 196h228v66H86z" fill="#2f7fa8"/><path d="M86 196h228v10H86z" fill="#7cc4e0"/><path d="M292 206h22v56h-22z" fill="#205f82"/>
-  <text x="188" y="246" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="34" fill="#fff6df">BAKSO</text>
-  <path d="M96 172h46v24H96z" fill="#cfd6d8"/><path d="M128 172h14v24h-14z" fill="#9aa5a9"/><ellipse cx="119" cy="172" rx="25" ry="6" fill="#eef2f2"/>
-  ${line('M108 160c-6-8 6-12 0-20M128 160c-6-8 6-12 0-20', 4, '#f0b9a8')}
-  <circle cx="122" cy="266" r="19" fill="#241a18"/><circle cx="122" cy="266" r="8" fill="#9aa5a9"/><circle cx="278" cy="266" r="19" fill="#241a18"/><circle cx="278" cy="266" r="8" fill="#9aa5a9"/>
-  ${warga(-8, 150, 1, 'peci', '#f4efe2', '#d8cdb4', 5, 'M50 78h18')}${warga(292, 150, 1, 'jilbab', '#2f8f8a', '#22706c', -5, 'M52 80q8-7 16 0')}
-  ${warga(-150, 160, .95, 'bun', '#ffc93c', '#e09f1c', 5, 'M52 78h14')}${warga(436, 160, .95, 'peci', '#7cc4e0', '#4d9dbd', -5, 'M52 78h14')}</svg>`;
-const mark = `<svg viewBox="-4 -24 128 174" aria-hidden="true">${warga(0, 0, 1, 'bun', '#ffc93c', '#e09f1c', 0, 'M48 74q12 10 24 0')}</svg>`;
-const spy = `<svg viewBox="-4 0 128 150" aria-hidden="true" style="width:104px">${intel(0, 0, 1)}</svg>`;
 
 /* ---------- helpers ---------- */
 const P = id => V.players.find(p => p.id === id);
 const mine = () => V.players.filter(p => p.mine);
-const name = id => esc(P(id)?.name ?? 'Someone');
-const dot = p => `<span class="dot" style="--c:${COLORS[p.color]}" aria-hidden="true">${esc([...p.name][0].toUpperCase())}</span>`;
+const here = () => V.players.filter(p => !p.gone);
+const solo = () => mine().length === here().length;             // everyone is around this phone
+const name = id => esc(P(id)?.name ?? 'Seseorang');
+const list = a => a.join(', ').replace(/, ([^,]*)$/, a.length > 2 ? ', dan $1' : ' dan $1');
+const names = ids => list(ids.map(name));
+const av = (p, size, o) => face(p.color, size, o);
 const btn = (label, a, cls = '') => `<button class="btn ${cls}" data-a='${esc(JSON.stringify(a))}'>${label}</button>`;
 const ui = (label, u, cls = 'btn') => `<button class="${cls}" data-u="${u}">${label}</button>`;
-const grid = (o = {}) => `<div class="grid" lang="en">${V.r.words.map((w, i) => {
-  const state = i === o.hit ? 'hit' : o.miss?.includes(i) ? 'miss' : '';
-  const cls = state + (/[^\s-]{9}/.test(w) ? ' long' : '');
-  return o.tap ? `<button class="${cls}" ${state ? 'disabled' : ''} data-a='{"type":"guess","word":${i}}'>${esc(w)}</button>` : `<div class="${cls}">${esc(w)}</div>`;
+const foot = (h, cls = '') => `<div class="foot ${cls}">${h}</div>`;
+// How wide the longest part of a word is, in ems, so long ones can be set smaller instead of breaking.
+const ruler = document.createElement('canvas').getContext('2d');
+const wide = (w, font) => { ruler.font = font.replace('$', '100px'); return Math.max(...w.match(/[^ -]+-?/g).map(t => ruler.measureText(t).width)) / 100; };
+const paint = (w, cls = 'word') => `<b class="paint ${cls}" style="--n:${Math.max(1.6, wide(w, '$ Sopo') + .02 * w.length).toFixed(2)}">${esc(w)}</b>`;
+const waiting = ids => `<p class="soft">Nunggu ${names(ids)}.</p>`;
+const grid = (o = {}) => `<div class="grid ${o.tap != null ? 'wait' : ''}">${V.r.words.map((w, i) => {
+  const state = i === o.hit ? 'hit' : o.miss?.includes(i) ? 'miss' : '', at = `class="${state}" style="--n:${wide(w, '700 $ Jakarta').toFixed(2)}"`;
+  return o.tap ? `<button ${at} ${state ? 'disabled' : ''} data-a='{"type":"guess","word":${i}}'>${esc(w)}</button>` : `<div ${at}>${esc(w)}</div>`;
 }).join('')}</div>`;
-const list = (ps, right = () => '', sub = () => '') => `<ul class="who">${ps.map(p => `<li class="${p.online ? '' : 'off'}">${dot(p)}<span class="n">${esc(p.name)}<small>${[sub(p), p.online ? '' : 'offline'].filter(Boolean).join(', ')}</small></span>${right(p)}</li>`).join('')}</ul>`;
-const waiting = ids => `<p class="soft">Waiting for ${ids.map(name).join(', ')}.</p>`;
-const pass = (id, why) => `<h2>Pass the phone to ${name(id)}</h2><p class="soft">${why}</p><div class="card">${mark}</div>${ui(`I’m ${name(id)}`, 'hold:' + id)}`;
-const face = id => {
-  const c = V.r.cards[id];
-  if (c.word) return `<div class="card"><p>${esc(P(id).name)}, your word is</p><h2 class="big">${esc(c.word)}</h2><p>One person has a slightly different word. It could be you.</p></div>`;
-  return c.imp
-    ? `<div class="card imp">${spy}<h2>You are the intel</h2><p>The word is one of these. Blend in with the warga and act like you know it.</p>${grid()}</div>`
-    : `<div class="card"><p>${esc(V.r.topic)}. The secret word is</p><h2>${esc(V.r.words[c.secret])}</h2>${grid({ hit: c.secret })}</div>`;
-};
-
-const MODES = { classic: ['The intel knows', 'Everyone sees the word except the intel, who has to bluff.'], blind: ['Nobody knows', 'Everyone gets a word. The intel’s is slightly different, and even the intel isn’t told.'] };
-const setup = () => V.host ? `<div role="group" aria-labelledby="mt" style="display:grid;gap:8px"><b id="mt">Mode</b><div class="cats">${Object.entries(MODES).map(([k, [t]]) => `<button id="mode-${k}" aria-pressed="${V.mode === k}" data-a='{"type":"mode","mode":"${k}"}'>${t}</button>`).join('')}</div><p class="soft">${MODES[V.mode][1]}</p></div>${topics()}`
-  : `<p class="soft">Mode: ${MODES[V.mode][0]}. ${MODES[V.mode][1]}</p>${topics()}`;
-const topics = () => V.host ? `<div role="group" aria-labelledby="ct" style="display:grid;gap:8px"><b id="ct">Topics to draw from</b><div class="cats">
-  ${[['all', 'Surprise me'], ...Object.entries(CATS)].map(([k, t]) => `<button id="cat-${k}" aria-pressed="${k === 'all' ? !V.cats.length : V.cats.includes(k)}" data-a='{"type":"cat","cat":"${k}"}'>${t}</button>`).join('')}</div>
-  <select id="pack" aria-label="Topic language">${[['both', 'English and Indonesian'], ['en', 'English only'], ['id', 'Indonesian only']].map(([k, t]) => `<option value="${k}" ${V.pack === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`
-  : `<p class="soft">Topics: ${V.cats.length ? V.cats.map(c => CATS[c]).join(', ') : 'all categories'}</p>`;
-
-/* ---------- screens ---------- */
-const home = () => `<div class="home">${scene}<main><h1>Sopo Intel</h1><p>Everyone knows the secret word. One of you is an undercover intel, faking it. Sopo?</p>
-  ${store.get('local') ? ui('Continue your game', 'resume') : ''}
-  ${ui('Play on one phone', 'local', store.get('local') ? 'btn alt' : 'btn')}<div class="pair">${ui('Start a room', 'host', 'btn alt')}${ui('Join a room', 'join', 'btn alt')}</div>${STRANGERS ? ui('Play with strangers', 'gate', 'btn alt') : ''}
-  <div>${ui('How to play', 'rules', 'link')}</div></main></div>`;
-
-const hostForm = () => `<main><h2>Start a room</h2><p class="soft">For friends on their own phones. You’ll get a code to share, and anyone without a phone can use yours.</p>
-  <form class="col" data-f="host"><label>Your name<input id="hname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Open the room</button></form></main>`;
-
-const joinForm = () => `<main><h2>Join a room</h2><form class="col" data-f="join">
-  <label>Room code<input id="jcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" value="${esc(code || '')}"></label>
-  <label>Your name<input id="jname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Join</button></form></main>`;
-
-const gate = () => `<main><h2>Play with strangers</h2>
-  <p>You’ll join a room of up to ${MAX} people and talk in the chat.${!crowd ? '' : !crowd.open ? ' <b>Public rooms are closed right now.</b>' : crowd.people ? ` ${crowd.people} ${crowd.people === 1 ? 'person is' : 'people are'} in public rooms now.` : ' Nobody is in one right now, so you’d be the first.'}</p>
-  <ul class="plain">
-    <li>You get a random nickname. Don’t share your real name, number or accounts.</li>
-    <li>Tap a name to mute or report someone. If enough of the room reports them, they’re removed.</li>
-    <li>When someone is reported, their recent messages are saved so they can be checked.</li></ul>
-  <div class="end">${ui('I’m 18 or older, find me a game', 'match')}<p class="soft">Under 18? Play with friends instead, on one phone or in a private room.</p></div></main>`;
-
-const rules = () => `<main><h2>How to play</h2><ol>
-  <li>Everyone looks at their own card. All cards show the same 16 words. One word is marked, except on the intel’s card.</li>
-  <li>Take turns giving a one-word clue. Too obvious and the intel learns the word. Too vague and you look guilty.</li>
-  <li>Argue about it, then vote. The dealer, who gives the first clue, breaks a tie.</li>
-  <li>If the intel is caught, they get one guess at the word. With three players they get two.</li></ol>
-  <h2>Nobody knows mode</h2><p>Everyone gets a word, but the intel’s is slightly different and nobody is told who has it. Give two rounds of clues, or one with 7 or more players, then vote. If the intel is caught, there is no last guess.</p>${STRANGERS ? `
-  <h2>Playing with strangers</h2><p>Public rooms take turns between the two modes, and every step has a clock. Nobody can type a word that’s on the card, in a clue or in the chat.</p>` : ''}
-  <h2>Scoring</h2>${`<ul class="who">
-  <li><span class="n">Intel escapes</span><span class="w">Intel +2</span></li>
-  <li><span class="n">Caught, but guesses the word</span><span class="w">Intel +1</span></li>
-  <li><span class="n">Caught and guesses wrong</span><span class="w">Others +2</span></li></ul>`}
-  <p class="soft">First to ${TARGET} wins. With 7 or more players, the words are hidden after the last clue.</p>${ui('Back', 'back')}</main>`;
-
-const screens = {
-  lobby() {
-    const n = V.players.length;
-    return `${mode === 'room' ? `<div class="share"><p>Room code</p><div class="code">${V.code}</div>${ui('Copy invite link', 'share')}</div>` : '<h2>Who’s playing?</h2>'}
-      ${n ? list(V.players, p => p.mine || V.host ? `<button class="link" data-a='{"type":"remove","id":${p.id}}' aria-label="Remove ${esc(p.name)}">Remove</button>` : '', p => [mode === 'room' && p.mine ? 'this phone' : '', p.score ? p.score + ' points' : ''].filter(Boolean).join(', ')) : ''}
-      ${n < MAX ? `<form id="f-add" data-f="add"><input id="pname" maxlength="14" autocomplete="off" aria-label="Player name" placeholder="${mode === 'room' ? 'Shares this phone' : 'Player name'}"><button class="btn alt">Add</button></form>` : ''}
-      ${setup()}
-      <div class="end">${V.host ? `<button class="btn" data-a='{"type":"start"}' ${n < MIN ? 'disabled' : ''}>${n < MIN ? `Add ${MIN - n} more to start` : 'Deal the cards'}</button>` : '<p class="soft">The host starts the game when everyone is in.</p>'}</div>`;
-  },
-  reveal() {
-    const todo = mine().find(p => V.r.cards[p.id] && !V.r.seen.includes(p.id));
-    if (!todo) return `<h2>Keep a straight face</h2>${waiting(V.r.order.filter(i => !V.r.seen.includes(i)))}${again()}`;
-    if (mine().length > 1 && holder !== todo.id) return pass(todo.id, 'Everyone else, look away.');
-    return peek === todo.id
-      ? `${face(todo.id)}${btn('Hide it, I’m ready', { type: 'seen', id: todo.id })}`
-      : `<h2>${esc(todo.name)}, here’s your card</h2><p class="soft">Make sure nobody can see your screen.</p><div class="card">${mark}</div>${ui('Show my card', 'peek:' + todo.id)}`;
-  },
-  clues() {
-    const id = V.r.turn, me = P(id)?.mine;
-    return `<div><p class="soft">${!V.r.blind ? esc(V.r.topic) : V.r.laps > 1 ? `Clue round ${V.r.lap} of ${V.r.laps}` : 'One clue each'}</p><h2>${me ? `${name(id)}, give one word` : `${name(id)} is thinking`}</h2></div>
-      ${me ? `<form id="f-clue" data-f="clue" data-id="${id}"><input id="word" maxlength="24" autocomplete="off" aria-label="Your clue" placeholder="Your clue"><button class="btn">Send</button></form>${btn('I said it out loud', { type: 'clue', id, aloud: true }, 'alt')}` : ''}
-      ${clues()}${V.r.blind ? '' : grid()}${again()}`;
-  },
-  discuss() {
-    return `<h2>Who’s bluffing?</h2><p class="soft">${V.r.blind ? 'Did your word match the others? If not, you may be the intel. Keep it to yourself.' : 'Ask people to defend their clue. Vote when you’ve heard enough.'}</p>${clues()}${words()}${again()}
-      <div class="end">${V.host ? btn('Start the vote', { type: 'vote-open' }) : '<p class="soft">The host opens the vote.</p>'}</div>`;
-  },
-  vote() {
-    const todo = mine().find(p => V.r.cards[p.id] && !V.r.voted.includes(p.id));
-    if (!todo) return `<h2>Vote sent</h2>${waiting(V.r.order.filter(i => !V.r.voted.includes(i)))}${clues()}`;
-    if (mine().length > 1 && holder !== todo.id) return pass(todo.id, 'Votes stay secret until everyone has voted.');
-    return `<h2>${esc(todo.name)}, who is the intel?</h2><div class="pick">${V.r.order.filter(i => i !== todo.id).map(i => `<button data-a='${esc(JSON.stringify({ type: 'vote', id: todo.id, for: i }))}'>${dot(P(i))}<span>${name(i)}${clueOf(i) ? `<br><span class="soft">${esc(clueOf(i))}</span>` : ''}</span></button>`).join('')}</div>`;
-  },
-  tie() {
-    const d = V.r.order[0];
-    return `<h2>It’s a tie</h2><p class="soft">${name(d)} gave the first clue, so ${name(d)} decides.</p>${P(d)?.mine ? `<div class="pick">${V.r.tied.map(i => `<button data-a='{"type":"tie","for":${i}}'>${dot(P(i))}${name(i)}</button>`).join('')}</div>` : list(V.r.tied.map(P))}`;
-  },
-  guess() {
-    const c = V.r.imp, me = P(c)?.mine;
-    return `<h2>Caught! ${name(c)} is the intel</h2><p class="soft">${me ? `${name(c)}, tap the secret word to steal a point. ${V.r.left === 2 ? 'You have two guesses.' : V.r.guesses.length ? 'Wrong. One guess left.' : 'You have one guess.'} Everyone else, say nothing.` : `${name(c)} is guessing the word. Say nothing.`}</p>${grid({ tap: me, miss: V.r.guesses })}${clues()}`;
-  },
-  result() {
-    const r = V.r, over = V.phase === 'over';
-    return `<h2>${headline()}</h2><p>${story()}</p>
-      <div class="card ${r.outcome === 'caught' ? '' : 'imp'}" style="min-height:0"><p>The word was</p><h2>${esc(r.word)}</h2>${r.decoy ? `<p>${name(r.imp)} had <b>${esc(r.decoy)}</b></p>` : ''}</div>
-      ${list(ranked(), p => `<span class="w">${p.score}${r.points[p.id] ? ` (+${r.points[p.id]})` : ''}</span>`, p => r.votes[p.id] ? `voted for ${name(r.votes[p.id])}` : 'joining next round')}
-      ${over ? '' : setup()}
-      <div class="end">${V.host ? (over ? btn('Play again', { type: 'again' }) : btn('Next round', { type: 'start' }) + `<button class="link" data-a='{"type":"lobby"}'>Change players</button>`) : '<p class="soft">The host starts the next round.</p>'}</div>`;
-  },
-};
-screens.over = screens.result;
-const ranked = () => V.players.filter(p => !p.gone).sort((a, b) => b.score - a.score);
-const headline = () => {
-  if (V.phase !== 'over') return { escaped: 'The intel got away', stolen: 'The intel cracked the word', caught: 'The intel is caught', void: 'Round called off' }[V.r.outcome];
-  const best = ranked().filter((p, _, all) => p.score === all[0].score);
-  return `${best.map(p => esc(p.name)).join(' and ')} ${best.length > 1 ? 'win' : 'wins'} the game`;
-};
-const story = () => {
-  const r = V.r, spy = name(r.imp);
-  return {
-    escaped: `${r.accused ? `${name(r.accused)} was innocent.` : 'Nobody agreed on a suspect.'} ${spy} was the intel and scores 2.`,
-    stolen: `You caught ${spy}, but the intel named the word and scores 1.`,
-    caught: `${spy} was the intel${r.blind ? '' : ' and guessed wrong'}. Everyone else scores 2.`,
-    void: `${spy} was the intel. ${P(r.imp).gone ? 'They left' : 'Too many people left'}, so nobody scores.`,
-  }[r.outcome];
-};
 const clueOf = id => V.r.clues.filter(c => c.id === id && c.word).map(c => c.word).join(', ');
-const clues = () => V.r.clues.length ? list(V.r.order.filter(i => V.r.clues.some(c => c.id === i)).map(P), p => `<span class="${clueOf(p.id) ? 'w' : 'soft'}">${esc(clueOf(p.id) || 'said aloud')}</span>`) : '';
-const words = () => V.r.blind ? '' : V.r.order.length >= 7 ? '<p class="soft">With 7 or more players, the words stay hidden now.</p>' : grid();
+
+const MODES = {
+  classic: ['Intel sadar', 'Semua lihat kata yang sama, kecuali intel. Dia tahu dirinya intel, dan harus ngarang.'],
+  blind: ['Intel nggak sadar', 'Semua dapat kata, tapi punya satu orang beda tipis. Intelnya sendiri nggak tahu.'],
+};
+const topicLabel = () => !V.cats.length ? 'Campur semua' : V.cats.length === 1 ? CATS[V.cats[0]] : `${V.cats.length} kategori`;
+const setup = () => V.host
+  ? `<div class="opts">${[['mode', 'Mode', MODES[V.mode][0]], ['topik', 'Topik', topicLabel()]].map(([k, t, v]) => `<button class="opt" data-u="sheet:${k}"><small>${t}</small><b>${esc(v)}</b></button>`).join('')}</div>`
+  : `<p class="soft">Mode: ${MODES[V.mode][0]}. Topik: ${esc(topicLabel())}.</p>`;
+
+const sheets = {
+  mode: () => `<h2>Mode</h2><div class="modes">${Object.entries(MODES).map(([k, [t, d]]) => `<button id="m-${k}" aria-pressed="${V.mode === k}" data-a='{"type":"mode","mode":"${k}"}'>${face(k === 'blind' ? 5 : 0, 62, { spy: k === 'classic' })}<span><b>${t}</b>${d}</span></button>`).join('')}</div>${ui('Oke', 'shut')}`,
+  topik: () => `<h2>Topik</h2><div class="chips">${[['all', 'Campur semua'], ...Object.entries(CATS)].map(([k, t]) => `<button id="c-${k}" aria-pressed="${k === 'all' ? !V.cats.length : V.cats.includes(k)}" data-a='{"type":"cat","cat":"${k}"}'>${esc(t)}</button>`).join('')}</div>
+    <h3>Siapa yang milih tiap ronde?</h3><div class="chips">${[['vote', 'Voting bareng'], ['random', 'Acak aja']].map(([k, t]) => `<button id="b-${k}" aria-pressed="${V.choose === k}" data-a='{"type":"choose","by":"${k}"}'>${t}</button>`).join('')}</div>${ui('Oke', 'shut')}`,
+  seat(id) {
+    const p = P(id);
+    return p && V.phase === 'lobby' && `<div class="who-sheet" id="w-${id}-${p.color}">${av(p, 124, { cls: 'bob' })}<h2>${esc(p.name)}</h2><p class="soft">Main sebagai ${FACES[p.color]}</p></div>
+      ${btn('Ganti karakter', { type: 'skin', id }, 'alt')}${btn('Keluarin dari game', { type: 'remove', id }, 'alt')}${ui('Oke', 'shut')}`;
+  },
+  card: id => V.r?.cards[id] && card(id) + ui('Tutup kartu', 'shut'),
+  exit: () => `<h2>Mau udahan?</h2><p class="soft">${mode === 'local' ? 'Game ini kesimpen, jadi bisa dilanjutin nanti dari halaman depan.' : V.open ? 'Kursi lo bakal dikosongin.' : `Kursi lo tetap ada. Balik lagi pakai kode ${V.code}.`}</p>
+    ${ui('Lanjut main', 'shut')}${V.host && !V.r?.outcome ? btn('Batalin ronde ini', { type: 'lobby' }, 'alt') : ''}${ui('Keluar', 'quit', 'btn alt')}`,
+  who(id) {
+    const p = P(id);
+    return p && !p.gone && `<div class="who-sheet">${av(p, 100)}<h2>${esc(p.name)}</h2></div>${ui(muted.has(id) ? 'Buka mute' : 'Mute', 'mute:' + id, 'btn alt')}${ui('Laporin dan mute', 'report:' + id, 'btn alt')}${ui('Batal', 'shut', 'link')}`;
+  },
+};
+
+/* ---------- pages ---------- */
+const unfinished = () => store.get('local')?.players?.length;
+const home = () => `<div class="home">${speaker()}<button class="hero" data-u="poke" aria-label="Sapa lelenya">${scene}</button><main id="s-home"><h1 class="sr">Sopo Intel</h1>
+  <p class="lead">Ada intel nyamar di tongkrongan lo. Semua tahu kata rahasianya, kecuali dia.</p>
+  ${unfinished() ? ui('Lanjutin game tadi', 'resume') : ''}
+  ${ui('Main di satu HP', 'local', unfinished() ? 'btn alt' : 'btn')}<div class="pair">${ui('Bikin room', 'host', 'btn alt')}${ui('Gabung room', 'join', 'btn alt')}</div>${STRANGERS ? ui('Main sama orang asing', 'gate', 'btn alt') : ''}
+  ${foot(ui('Cara main', 'rules', 'link'))}</main></div>`;
+
+const hostForm = () => `<main id="s-host"><h2>Bikin room</h2><p class="soft">Buat main di HP masing-masing. Lo dapat kode buat dibagiin. Yang nggak bawa HP bisa numpang di HP lo.</p>
+  <form id="f-host" class="col" data-f="host"><label>Nama lo<input id="hname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Buka room</button></form></main>`;
+
+// Someone following a friend's link may never have heard of the game, and already has the code.
+const joinForm = () => {
+  const guest = code && code === invited;
+  return `<main id="s-join">${guest ? `<div class="host">${lele}</div><div><h2>Lo diajak main!</h2><p class="soft">Semua tahu kata rahasianya, kecuali satu orang: intelnya. Isi nama lo buat masuk ke room ${code}.</p></div>` : '<h2>Gabung room</h2>'}
+  <form id="f-join" class="col" data-f="join">${guest ? `<input type="hidden" id="jcode" value="${code}">` : `<label>Kode room<input id="jcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" value="${esc(code || '')}"></label>`}
+  <label>Nama lo<input id="jname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Masuk</button></form></main>`;
+};
+
+const gate = () => `<main id="s-gate"><h2>Main sama orang asing</h2>
+  <p>Lo masuk room isi maksimal ${MAX} orang dan ngobrol lewat chat.${!crowd ? '' : !crowd.open ? ' <b>Room publik lagi ditutup.</b>' : crowd.people ? ` Sekarang ada ${crowd.people} orang di room publik.` : ' Sekarang belum ada siapa-siapa, jadi lo yang pertama.'}</p>
+  <div class="steps"><div class="step">${face(3, 56)}<p>Lo dapat nama samaran. Jangan sebar nama asli, nomor, atau akun lo.</p></div>
+  <div class="step">${face(8, 56)}<p>Tap nama orang buat mute atau laporin. Kalau cukup banyak yang ngelaporin, dia dikeluarin.</p></div>
+  <div class="step">${face(5, 56)}<p>Kalau ada yang dilaporin, pesan terakhirnya disimpan buat dicek.</p></div></div>
+  ${foot(`${ui('Umur gue 18 ke atas, cariin room', 'match')}<p class="soft">Belum 18? Main sama temen aja, di satu HP atau room pribadi.</p>`)}</main>`;
+
+const rules = () => `<main id="s-rules"><h2>Cara main</h2><div class="steps">
+  <div class="step"><div class="lamps"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><p>Semua dapat 16 kata yang sama. Satu kata ditandai, kecuali di kartu intel.</p></div>
+  <div class="step"><div>${face(1, 58)}<span class="says">kwek</span></div><p>Gantian kasih satu kata petunjuk. Terlalu jelas, intel jadi tahu. Terlalu ngambang, lo yang dicurigai.</p></div>
+  <div class="step"><div>${face(8, 58)}</div><p>Debat, terus voting. Kalau seri, yang kasih petunjuk pertama yang nentuin.</p></div>
+  <div class="step"><div>${face(5, 58, { spy: true })}</div><p>Intel yang ketahuan boleh nebak katanya sekali. Kalau mainnya bertiga, dua kali.</p></div></div>
+  <h3>Mode intel nggak sadar</h3><p>Semua dapat kata, tapi punya satu orang beda tipis dan nggak ada yang dikasih tahu. Petunjuknya dua putaran, atau satu kalau pemainnya tujuh ke atas. Di mode ini intel nggak dapat tebakan terakhir.</p>
+  ${STRANGERS ? '<h3>Main sama orang asing</h3><p>Dua mode itu gantian, dan semuanya pakai waktu. Nggak ada yang bisa ngetik kata yang ada di kartu, baik di petunjuk maupun chat.</p>' : ''}
+  <h3>Poin</h3><table><tr><td>Intel lolos<td>Intel +2<tr><td>Ketahuan, tapi tebakannya benar<td>Intel +1<tr><td>Ketahuan dan salah tebak<td>Yang lain +2</table>
+  <p class="soft">Duluan sampai ${TARGET} poin, menang. Kalau pemainnya tujuh ke atas, daftar katanya ditutup setelah petunjuk terakhir.</p>${foot(ui('Oke, paham', 'back'))}</main>`;
+
+/* ---------- pieces of a round ---------- */
+const seat = p => {
+  const can = V.host || p.mine, inner = `${av(p, 62)}<span>${esc(p.name)}</span>${p.score ? `<small>${p.score} poin</small>` : ''}`;
+  return can ? `<button class="seat ${p.online ? '' : 'off'}" id="p-${p.id}-${p.color}" data-u="sheet:seat:${p.id}" aria-label="${esc(p.name)}, atur pemain">${inner}</button>` : `<div class="seat ${p.online ? '' : 'off'}" id="p-${p.id}-${p.color}">${inner}</div>`;
+};
+// Same cloth, same lettering, same sound for everyone, so only reading a card tells you whose it is.
+const card = id => {
+  const c = V.r.cards[id], p = P(id), w = c.imp ? 'Lo intelnya!' : c.word ?? V.r.words[c.secret];
+  return `<section class="cloth card" id="card-${id}"><div class="lift"><i class="paint">?</i></div>${av(p, 78, { spy: c.imp })}<p>${c.imp ? `Topiknya ${esc(V.r.topic)}` : `${esc(V.r.topic)}, kata rahasianya`}</p>${paint(w)}
+    ${c.word ? '' : grid({ hit: c.secret })}<p>${c.word ? 'Kata satu orang beda tipis sama yang lain. Bisa jadi itu lo.' : c.imp ? 'Katanya salah satu dari ini. Nyamar, jangan ketahuan.' : 'Kasih petunjuk yang nggak terlalu jelas.'}</p></section>`;
+};
+const pass = (id, why) => `<div class="mid">${av(P(id), 168, { cls: 'bob' })}<h2>Kasih HP-nya ke ${name(id)}</h2><p class="soft">${why}</p></div>${foot(ui(`Gue ${name(id)}`, 'hold:' + id))}`;
+// Everyone in turn order: what they said, who is up, who is still to come.
+const board = () => {
+  const total = V.r.order.length * V.r.laps, up = V.phase === 'clues' && V.r.clues.length < total && V.r.turn;
+  return `<div class="board">${V.r.order.map(i => {
+    const p = P(i), done = V.r.clues.some(c => c.id === i), now = up === i, said = clueOf(i) || (done ? 'udah disebut' : '');
+    return `<div class="tile ${now ? 'now' : done ? '' : 'next'} ${p.gone ? 'off' : ''}" id="b-${i}">${av(p, 44, { cls: now ? 'bob' : '' })}<span>${esc(p.name)}${said ? `<b class="said" id="q-${i}-${V.r.clues.filter(c => c.id === i).length}">${esc(said)}</b>` : now ? '<b class="dots"><i></i><i></i><i></i></b>' : ''}</span></div>`;
+  }).join('')}</div>`;
+};
+const suspects = (ids, a) => `<div class="board ${ids.length > 6 || V.open ? '' : 'big'}">${ids.map(i => `<button class="tile" data-a='${esc(JSON.stringify(a(i)))}'>${av(P(i), 46)}<span>${name(i)}<b>${esc(clueOf(i) || '…')}</b></span></button>`).join('')}</div>`;
+const words = () => V.r.blind ? '' : V.r.order.length >= 7 ? '<p class="soft">Kalau bertujuh atau lebih, daftar katanya ditutup.</p>' : grid();
 // A second look at your own card, for players who forgot.
 const again = () => {
   const ps = mine().filter(p => V.r.cards[p.id] && V.r.seen.includes(p.id));
-  if (!ps.length) return '';
-  const open = ps.find(p => p.id === peek);
-  return open ? face(open.id) + ui('Hide card', 'unpeek', 'btn alt')
-    : `<div>${ps.map(p => ui(ps.length > 1 ? `${esc(p.name)}’s card` : 'Check my card again', 'peek:' + p.id, 'link')).join(' ')}</div>`;
+  return ps.length ? `<div class="again"><span>Lupa katanya?</span>${ps.map(p => `<button class="mini" data-u="sheet:card:${p.id}">${av(p, 34)}${esc(p.name)}</button>`).join('')}</div>` : '';
 };
+const clueForm = id => `<form id="f-clue" data-f="clue" data-id="${id}"><input id="word" maxlength="24" autocomplete="off" enterkeyhint="send" aria-label="Petunjuk lo" placeholder="Satu kata aja"><button class="btn">Kirim</button></form>`;
+
+const straight = () => V.r.outcome === 'escaped' || (V.r.outcome === 'caught' && V.r.blind);   // decided by the vote alone
+const stage = () => {
+  const r = V.r, spy = P(r.imp), who = r.outcome === 'escaped' && r.accused && P(r.accused);
+  return `<div class="stage" id="g-${V.round}-${r.outcome}">${who ? `<div class="who suspect">${av(who, 104)}<span class="stamp">Bukan!</span>${esc(who.name)}</div>` : ''}
+    <div class="who ${who ? 'late' : 'suspect'}">${av(spy, who ? 124 : 140, { spy: true })}${esc(spy.name)}</div></div>`;
+};
+const ranked = () => here().sort((a, b) => b.score - a.score);
+const headline = () => ({ escaped: 'Intelnya lolos!', stolen: 'Ketahuan, tapi jago nebak', caught: 'Intel tertangkap!', void: 'Ronde batal' })[V.r.outcome];
+const champs = () => ranked().filter((p, _, all) => p.score === all[0].score);
+const story = () => {
+  const r = V.r, spy = name(r.imp);
+  return {
+    escaped: `${r.accused ? `${name(r.accused)} nggak bersalah.` : 'Suaranya nggak bulat.'} ${spy} intelnya, dan dapat 2 poin.`,
+    stolen: `${spy} ketahuan, tapi berhasil nebak katanya dan dapat 1 poin.`,
+    caught: `${spy} intelnya${r.blind ? '' : ', dan salah nebak'}. Yang lain dapat 2 poin.`,
+    void: `${spy} intelnya. ${P(r.imp).gone ? 'Dia cabut duluan' : 'Kebanyakan yang cabut'}, jadi nggak ada yang dapat poin.`,
+  }[r.outcome];
+};
+const scores = () => `<div class="scores">${ranked().map(p => {
+  const got = V.r.points[p.id] || 0, vote = V.r.votes[p.id];
+  return `<div class="score" id="r-${p.id}">${av(p, 42)}<span>${esc(p.name)}<small>${vote ? `nuduh ${name(vote)}` : V.r.order.includes(p.id) ? 'nggak milih' : 'ikut ronde berikutnya'}</small></span>${got ? `<em>+${got}</em>` : ''}<span class="pips" aria-label="${p.score} poin">${Array.from({ length: TARGET }, (_, i) => `<i class="${i < p.score ? 'on' : ''} ${i < p.score && i >= p.score - got ? 'new' : ''}"></i>`).join('')}</span></div>`;
+}).join('')}</div>`;
+const answer = () => `<section class="cloth"><p>Katanya</p>${paint(V.r.word)}${V.r.decoy ? `<p>Punya ${name(V.r.imp)}: ${esc(V.r.decoy)}</p>` : ''}</section>`;
+
+/* ---------- a round among friends ---------- */
+const screens = {
+  lobby() {
+    const n = V.players.length;
+    return `${mode === 'room' ? `<section class="cloth code"><p>Kode room</p><b class="paint">${V.code}</b></section>${ui(`${IC.share}Ajak temen`, 'share', 'btn alt')}` : ''}
+      <h2>Siapa aja yang main?</h2><div class="seats">${V.players.map(seat).join('')}${Array.from({ length: Math.max(0, MIN - n) }, (_, i) => `<div class="seat empty" id="e-${i}"><i>?</i><span class="soft">Kosong</span></div>`).join('')}</div>
+      ${n < MAX ? `<form id="f-add" data-f="add"><input id="pname" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Nama pemain" placeholder="${mode === 'room' ? 'Numpang di HP ini' : 'Nama pemain'}"><button class="btn alt">Tambah</button></form>` : ''}
+      ${n ? setup() : ''}${foot(V.host ? `<button class="btn" data-a='{"type":"start"}' ${n < MIN ? 'disabled' : ''}>${n < MIN ? `Kurang ${MIN - n} orang lagi` : 'Mulai'}</button>` : '<p class="soft">Tunggu host mulai gamenya.</p>')}`;
+  },
+  pick() {
+    const all = here(), votes = V.pick.votes, own = mine().map(p => votes[p.id])[0], left = all.filter(p => votes[p.id] == null);
+    return `<div><h2>Main topik apa?</h2><p class="soft">${solo() ? 'Rembukan dulu, terus tap satu.' : 'Tap satu. Suara terbanyak menang.'}</p></div>
+      <div class="picks">${V.pick.options.map((o, i) => `<button class="cloth pickme" id="o-${i}" style="--i:${i}" aria-pressed="${own === i}" data-a='{"type":"pick","n":${i}}'>${o.cat ? `<small>${esc(o.cat)}</small>` : ''}${paint(o.name, '')}<span class="voters">${all.filter(p => votes[p.id] === i).map(p => av(p, 30, { cls: 'v' })).join('')}</span></button>`).join('')}</div>
+      ${solo() ? '' : foot(`<p class="soft">${left.length ? `Tinggal ${left.length} suara lagi.` : 'Semua udah milih.'}</p>${V.host ? btn('Nggak usah nunggu', { type: 'pick-close' }, 'alt') : ''}`)}`;
+  },
+  reveal() {
+    const todo = mine().find(p => V.r.cards[p.id] && !V.r.seen.includes(p.id));
+    if (!todo) return `<div class="mid">${av(mine()[0], 120, { cls: 'bob' })}<h2>Pasang muka datar</h2>${waiting(V.r.order.filter(i => !V.r.seen.includes(i)))}</div>${again()}`;
+    if (mine().length > 1 && holder !== todo.id) return pass(todo.id, 'Yang lain jangan ngintip!');
+    return peek === todo.id
+      ? card(todo.id) + foot(btn('Tutup, gue siap', { type: 'seen', id: todo.id }))
+      : `<div><h2>${esc(todo.name)}, buka kartu lo</h2><p class="soft">Pastiin nggak ada yang ngintip.</p></div><button class="cloth card shut" data-u="peek:${todo.id}">${av(todo, 96)}<span class="paint">?</span><b>Tap buat buka</b></button>`;
+  },
+  clues() {
+    const p = P(V.r.turn), me = p.mine;
+    return `<div class="turn" id="t-${V.r.clues.length}">${av(p, 88, { cls: 'bob' })}<div><p class="soft">${V.r.laps > 1 ? `Putaran ${V.r.lap} dari ${V.r.laps}, topik ${esc(V.r.topic)}` : `Topiknya ${esc(V.r.topic)}`}</p><h2>${me ? `Giliran ${esc(p.name)}` : `${esc(p.name)} lagi mikir`}</h2></div></div>
+      ${me ? clueForm(p.id) + btn('Udah gue sebut langsung', { type: 'clue', id: p.id, aloud: true }, 'alt') : ''}${board()}${V.r.blind ? '' : grid()}${again()}`;
+  },
+  discuss: () => `<div><h2>Siapa yang mencurigakan?</h2><p class="soft">${V.r.blind ? 'Kata lo nyambung sama yang lain? Kalau nggak, bisa jadi lo intelnya. Diem-diem aja.' : 'Suruh tiap orang jelasin petunjuknya. Kalau udah cukup, voting.'}</p></div>${board()}${words()}${again()}
+      ${foot(V.host ? btn('Mulai voting', { type: 'vote-open' }) : '<p class="soft">Tunggu host buka voting.</p>')}`,
+  vote() {
+    const todo = mine().find(p => V.r.cards[p.id] && !V.r.voted.includes(p.id));
+    if (!todo) return `<div class="mid">${av(mine()[0], 120, { cls: 'bob' })}<h2>Suara lo masuk</h2>${waiting(V.r.order.filter(i => !V.r.voted.includes(i)))}</div>${board()}`;
+    if (mine().length > 1 && holder !== todo.id) return pass(todo.id, 'Pilihan lo rahasia sampai semua selesai milih.');
+    return `<div class="turn">${av(todo, 64)}<h2>${esc(todo.name)}, siapa intelnya?</h2></div>${suspects(V.r.order.filter(i => i !== todo.id), i => ({ type: 'vote', id: todo.id, for: i }))}`;
+  },
+  tie() {
+    const d = P(V.r.order[0]);
+    return `<div class="turn">${av(d, 88, { cls: 'bob' })}<div><h2>Seri!</h2><p class="soft">${esc(d.name)} kasih petunjuk pertama, jadi dia yang nentuin.</p></div></div>
+      ${d.mine ? suspects(V.r.tied, i => ({ type: 'tie', for: i })) : `<div class="seats">${V.r.tied.map(i => `<div class="seat">${av(P(i), 62)}${name(i)}</div>`).join('')}</div>`}`;
+  },
+  guess() {
+    const p = P(V.r.imp), again = V.r.guesses.length;
+    return `${stage()}<div class="after"><h2>${again ? 'Salah! Sekali lagi' : 'Ketahuan!'}</h2><p class="soft">${p.mine ? `${esc(p.name)}, tebak kata rahasianya buat nyolong 1 poin. ${V.r.left === 2 ? 'Lo punya dua tebakan.' : 'Tebakan lo tinggal satu.'} Yang lain diem dulu.` : `${esc(p.name)} intelnya, dan lagi nebak katanya. Jangan kasih kode!`}</p></div>
+      ${grid({ tap: p.mine, miss: V.r.guesses })}`;
+  },
+  result() {
+    const over = V.phase === 'over';
+    return `${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div>${over ? `<section class="cloth champ">${`<div class="voters">${champs().map(p => `<span>${CROWN}${av(p, champs().length > 2 ? 62 : 96, { cls: 'bob' })}</span>`).join('')}</div>`}${paint(`${champs().length > 4 ? `${champs().length} orang` : list(champs().map(p => p.name))} menang!`, '')}</section>` : ''}${answer()}${scores()}${over ? '' : setup()}
+      ${foot(V.host ? (over ? btn('Main lagi', { type: 'again' }) : btn('Ronde berikutnya', { type: 'start' }) + `<button class="link" data-a='{"type":"lobby"}'>Ganti pemain</button>`) : '<p class="soft">Host yang mulai ronde berikutnya.</p>', 'after')}`;
+  },
+};
+screens.over = screens.result;
 
 /* ---------- public rooms ---------- */
 // Everyone is on their own phone here, so cards stay open and the clock keeps things moving.
 const QUICK = {
   lobby: ['Halo semua!', 'Gas mulai', 'Ajak temen dong'],
-  discuss: ['Gue warga!', 'Mencurigakan…', 'Jelasin clue lo', 'Setuju', 'Bukan gue!'],
+  discuss: ['Gue warga!', 'Mencurigakan…', 'Jelasin petunjuk lo', 'Setuju', 'Bukan gue!'],
   result: ['GG', 'Wkwkwk', 'Udah gue duga', 'Kok bisa lolos'],
 };
 QUICK.vote = QUICK.tie = QUICK.discuss;
 QUICK.over = QUICK.result;
 
-const card = () => V.r.cards[mine()[0].id];
-const here = ids => ids.filter(i => !P(i).gone);
-const tags = ps => `<div class="tags">${ps.map(p => `<button class="tag" data-u="who:${p.id}">${dot(p)}<span>${esc(p.name)}${p.mine ? ' (you)' : ''}</span></button>`).join('')}</div>`;
-const strip = () => !card() ? '<p class="strip">You join in the next round. Watch and chat for now.</p>'
-  : card().imp ? '<p class="strip spy">You are the <b>intel</b>. Act like you know the word.</p>'
-  : `<p class="strip">Your word is <b>${esc(card().word ?? V.r.words[card().secret])}</b></p>`;
-// Players two to a row with what they said. With `a`, each one is a button.
-const said = (ids, a) => `<div class="two">${ids.map(i => {
-  const inner = `${dot(P(i))}<span>${name(i)}<small>${esc(clueOf(i) || '…')}</small></span>`;
-  return a ? `<button data-a='${esc(JSON.stringify(a(i)))}'>${inner}</button>` : `<div class="${P(i).gone ? 'off' : ''}">${inner}</div>`;
-}).join('')}</div>`;
+const mycard = () => V.r.cards[mine()[0].id];
+const still = ids => ids.filter(i => !P(i).gone);
+const strip = () => !mycard() ? '<p class="strip">Lo ikut ronde berikutnya. Nonton dan ngobrol dulu.</p>'
+  : mycard().imp ? '<p class="strip">Lo <b>intelnya</b>. Pura-pura tahu aja.</p>' : `<p class="strip">Kata lo: <b>${esc(mycard().word ?? V.r.words[mycard().secret])}</b></p>`;
+const table = ps => `<div class="seats">${ps.map(p => `<button class="seat" id="p-${p.id}" data-u="who:${p.id}">${av(p, 48)}<span>${esc(p.name)}${p.mine ? ' (lo)' : ''}</span></button>`).join('')}</div>`;
 
 const live = {
   lobby() {
     const n = V.players.length;
-    return `<h2>${n < MIN ? 'Waiting for players' : 'Starting soon'}</h2>
-      <p class="soft">${n < MIN ? `${n} here so far. It starts once ${MIN} people are in.` : n < 5 ? `${n} here. It starts when the clock runs out, or sooner if more people join.` : `${n} of ${MAX} here. Get ready.`}</p>
-      ${tags(V.players)}${ui('Copy a link to this room', 'share', 'btn alt')}`;
+    return `<h2>${n < MIN ? 'Nunggu pemain' : 'Bentar lagi mulai'}</h2><p class="soft">${n < MIN ? `Baru ${n} orang. Mulai kalau udah ada ${MIN}.` : n < 5 ? `Udah ${n} orang. Mulai pas waktunya habis, atau lebih cepat kalau tambah rame.` : `${n} dari ${MAX} orang. Siap-siap.`}</p>
+      ${table(V.players)}${ui(`${IC.share}Ajak temen ke sini`, 'share', 'btn alt')}`;
   },
+  pick: () => screens.pick(),
   reveal() {
     const me = mine()[0].id;
-    if (!card()) return strip() + tags(V.players.filter(p => !p.gone));
-    return face(me) + (V.r.seen.includes(me) ? waiting(here(V.r.order).filter(i => !V.r.seen.includes(i))) : btn('I’m ready', { type: 'seen', id: me }));
+    if (!mycard()) return strip() + table(here());
+    return card(me) + (V.r.seen.includes(me) ? waiting(still(V.r.order).filter(i => !V.r.seen.includes(i))) : btn('Gue siap', { type: 'seen', id: me }));
   },
   clues() {
     const p = P(V.r.turn);
-    return `${strip()}<div><p class="soft">Clue ${V.r.clues.length + 1} of ${V.r.order.length * V.r.laps}${V.r.blind ? '' : `, ${esc(V.r.topic)}`}</p><h2>${p.mine ? 'Your turn. Give one word' : `${esc(p.name)} is thinking`}</h2></div>
-      ${p.mine ? `<form id="f-clue" data-f="clue" data-id="${p.id}"><input id="word" maxlength="24" autocomplete="off" enterkeyhint="send" aria-label="Your clue" placeholder="Your clue"><button class="btn">Send</button></form>` : ''}
-      ${V.r.blind ? (V.r.clues.length ? said(V.r.order.filter(i => clueOf(i))) : '') : grid({ hit: card()?.secret })}`;
+    return `${strip()}<div><p class="soft">Petunjuk ${V.r.clues.length + 1} dari ${V.r.order.length * V.r.laps}, topik ${esc(V.r.topic)}</p><h2>${p.mine ? 'Giliran lo. Satu kata aja' : `${esc(p.name)} lagi mikir`}</h2></div>
+      ${p.mine ? clueForm(p.id) : ''}${V.r.blind ? board() : grid({ hit: mycard()?.secret })}`;
   },
   discuss() {
-    const me = mine()[0].id, need = Math.floor(here(V.r.order).length / 2) + 1, ready = here(V.r.ready).length;
-    return `${strip()}<h2>Who is the intel?</h2>${said(V.r.order)}
-      ${!card() ? '' : V.r.ready.includes(me) ? `<p class="soft">You’re ready. The vote opens with ${need - ready} more, or when the clock runs out.</p>` : btn(`Ready to vote (${ready} of ${need})`, { type: 'ready', id: me })}`;
+    const me = mine()[0].id, need = Math.floor(still(V.r.order).length / 2) + 1, ready = still(V.r.ready).length;
+    return `${strip()}<h2>Siapa intelnya?</h2>${board()}${!mycard() ? '' : V.r.ready.includes(me) ? `<p class="soft">Lo udah siap. Voting dibuka kalau ${need - ready} orang lagi siap, atau waktunya habis.</p>` : btn(`Siap voting (${ready} dari ${need})`, { type: 'ready', id: me })}`;
   },
   vote() {
     const me = mine()[0].id;
-    if (card() && !V.r.voted.includes(me)) return `${strip()}<h2>Vote: who is the intel?</h2>${said(here(V.r.order).filter(i => i !== me), i => ({ type: 'vote', id: me, for: i }))}`;
-    return `${strip()}<h2>${card() ? 'Vote sent' : 'Everyone is voting'}</h2><p class="soft">${here(V.r.order).filter(i => !V.r.voted.includes(i)).length} still to vote.</p>${said(V.r.order)}`;
+    if (mycard() && !V.r.voted.includes(me)) return `${strip()}<h2>Voting: siapa intelnya?</h2>${suspects(still(V.r.order).filter(i => i !== me), i => ({ type: 'vote', id: me, for: i }))}`;
+    return `${strip()}<h2>${mycard() ? 'Suara lo masuk' : 'Yang lain lagi milih'}</h2><p class="soft">Tinggal ${still(V.r.order).filter(i => !V.r.voted.includes(i)).length} suara lagi.</p>${board()}`;
   },
   tie() {
     const d = P(V.r.order[0]);
-    return `${strip()}<h2>It’s a tie</h2><p class="soft">${d.mine ? 'You gave the first clue, so you decide.' : `${esc(d.name)} gave the first clue, so they decide.`}</p>${said(V.r.tied, d.mine && (i => ({ type: 'tie', for: i })))}`;
+    return `${strip()}<h2>Seri!</h2><p class="soft">${d.mine ? 'Lo kasih petunjuk pertama, jadi lo yang nentuin.' : `${esc(d.name)} kasih petunjuk pertama, jadi dia yang nentuin.`}</p>${d.mine ? suspects(V.r.tied, i => ({ type: 'tie', for: i })) : table(V.r.tied.map(P))}`;
   },
   guess() {
     const p = P(V.r.imp);
-    return `<h2>${p.mine ? 'You’re caught!' : `Caught! It was ${esc(p.name)}`}</h2>
-      <p class="soft">${p.mine ? `Name the word to steal a point. You have ${V.r.left === 2 ? 'two guesses' : 'one guess'}${V.r.guesses.length ? ' left' : ''}.` : 'They’re guessing the word now, so the chat is paused.'}</p>${grid({ tap: p.mine, hit: card()?.secret, miss: V.r.guesses })}`;
+    return `${stage()}<div class="after"><h2>${p.mine ? 'Lo ketahuan!' : `Ketahuan! ${esc(p.name)} intelnya`}</h2><p class="soft">${p.mine ? `Tebak katanya buat nyolong 1 poin. Tebakan lo ${V.r.left === 2 ? 'dua' : 'tinggal satu'}.` : 'Dia lagi nebak katanya, jadi chat dijeda dulu.'}</p></div>${grid({ tap: p.mine, hit: mycard()?.secret, miss: V.r.guesses })}`;
   },
-  result() {
-    const r = V.r;
-    return `<h2>${headline()}</h2><p>${story()}</p><p class="strip${r.outcome === 'caught' ? '' : ' spy'}">The word was <b>${esc(r.word)}</b>${r.decoy ? `. ${name(r.imp)} had <b>${esc(r.decoy)}</b>` : ''}</p>
-      <div class="two">${ranked().map(p => `<div>${dot(p)}<span>${esc(p.name)}<small>${p.score}${r.points[p.id] ? ` (+${r.points[p.id]})` : ''}</small></span></div>`).join('')}</div>
-      <p class="soft">${V.phase === 'over' ? 'A new game' : 'The next round'} starts when the clock runs out.</p>`;
-  },
+  result: () => `${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div><p class="strip">Katanya: <b>${esc(V.r.word)}</b>${V.r.decoy ? `. Punya ${name(V.r.imp)}: <b>${esc(V.r.decoy)}</b>` : ''}</p>${scores()}
+      <p class="soft">${V.phase === 'over' ? `${names(champs().map(p => p.id))} menang! Game baru` : 'Ronde berikutnya'} mulai pas waktunya habis.</p>`,
 };
 live.over = live.result;
 
@@ -419,33 +527,39 @@ const watchLog = new ResizeObserver(pin);
 watchLog.observe($('log'));
 
 function hear(messages) {
-  const log = $('log');
+  const log = $('log'), first = !heard;
+  let fresh = false;
   for (const m of messages) {
     if (m.n <= heard) continue;
     heard = m.n;
-    const who = m.from && `<i class="d" style="--c:${COLORS[m.color]}"></i><button class="nm" data-u="who:${m.from}">${P(m.from)?.mine ? 'You' : esc(m.name)}</button>`;
+    const own = P(m.from)?.mine, who = m.from && `${face(m.color, 22)}<button class="nm" data-u="who:${m.from}">${own ? 'Lo' : esc(m.name)}</button>`;
+    if (!m.sys && !m.clue && !own && !muted.has(m.from)) fresh = true;
     log.insertAdjacentHTML('beforeend', m.sys ? `<p class="sys">${esc(m.text)}</p>`
-      : m.clue ? `<p class="clue">${who} said <b>${esc(m.text)}</b></p>`
+      : m.clue ? `<p class="clue">${who} bilang <b>${esc(m.text)}</b></p>`
       : `<p data-from="${m.from}" ${muted.has(m.from) ? 'hidden' : ''}>${who} ${esc(m.text)}</p>`);
   }
   while (log.children.length > 80) log.firstElementChild.remove();
+  if (fresh && !first) sfx.chat();
   pin();
 }
 
+let lastTick = 0;
 function tick() {
   const c = $('clock'), s = Math.max(0, Math.ceil((ends - Date.now()) / 1000));
   if (!c) return;
   c.textContent = ends ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
-  c.classList.toggle('hot', s <= 5);
+  c.classList.toggle('hot', !!ends && s <= 5);
+  if (ends && s !== lastTick && s > 0 && s <= 5) sfx.tick();
+  lastTick = s;
 }
 setInterval(tick, 250);
 
-// Keep the room inside what's visible when the keyboard opens.
+// Keep a public room inside what's visible when the keyboard opens.
 const vv = window.visualViewport;
-let tall = 0, wide = 0;
+let tall = 0, across = 0;
 function fit() {
   if (!vv || Math.abs(vv.scale - 1) > .01) return;
-  if (wide !== innerWidth) { wide = innerWidth; tall = 0; }
+  if (across !== innerWidth) { across = innerWidth; tall = 0; }
   tall = Math.max(tall, vv.height);
   document.body.classList.toggle('typing', vv.height < tall * .75);
   document.documentElement.style.setProperty('--h', vv.height + 'px');
@@ -455,8 +569,8 @@ vv?.addEventListener('resize', fit);
 vv?.addEventListener('scroll', fit);
 fit();
 
-/* ---------- render ---------- */
-// Change only what differs, so a field being typed in is never replaced and the keyboard stays up.
+/* ---------- drawing the page ---------- */
+// Change only what differs, so a field being typed in is never replaced, the keyboard stays up, and animations play once.
 function morph(old, now) {
   let o = old.firstChild;
   for (const n of [...now.childNodes]) {
@@ -474,65 +588,126 @@ function morph(old, now) {
   }
   while (o) { const next = o.nextSibling; o.remove(); o = next; }
 }
+const parse = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content; };
+
+const speaker = () => `<button class="icon" data-u="sound" aria-label="${sound.on ? 'Matikan suara' : 'Nyalakan suara'}">${sound.on ? IC.loud : IC.mute}</button>`;
+const bar = () => {
+  const playing = mode && V && page !== 'rules', title = !playing || mode === 'local' ? 'Sopo Intel' : V.open ? (V.round ? `Ronde ${V.round}` : 'Room publik') : `Room ${V.code}`;
+  return `<header><button class="icon" data-u="leave" aria-label="${playing ? 'Keluar' : 'Kembali'}">${IC.back}</button><b>${title}${playing && V.open ? ' <span class="clock" id="clock" role="timer" aria-label="Sisa waktu"></span>' : ''}</b><span>${speaker()}${page === 'rules' ? '' : `<button class="icon" data-u="rules" aria-label="Cara main">${IC.help}</button>`}</span></header>`;
+};
 
 let last = '';
 function render() {
-  const inGame = mode && V, seat = inGame && (mode === 'local' || mine().length), pub = seat && V.open && page !== 'rules';
+  const inGame = mode && V, seated = inGame && (mode === 'local' || mine().length), pub = seated && V.open && page !== 'rules';
+  // A new id means a new screen, which plays its entrance.
+  const at = seated && `s-${V.phase}-${V.round}-${V.phase === 'vote' || V.phase === 'reveal' ? holder ?? '' : ''}`, quick = seated && V.r?.outcome && !straight() ? 'quick' : '';
   let h;
   if (page === 'rules') h = bar() + rules();
-  else if (pub) h = bar() + `<main>${live[V.phase]()}</main>`;
-  else if (seat) h = bar() + `<main>${screens[V.phase]()}${V.host && V.r && !['result', 'over'].includes(V.phase) ? `<div>${ui('End this round without scoring', 'void', 'link')}</div>` : ''}</main>`;
+  else if (pub) h = `${bar()}<main id="${at}" class="${quick}">${live[V.phase]()}</main>`;
+  else if (seated) h = `${bar()}<main id="${at}" class="${quick}">${screens[V.phase]()}</main>`;
   else if (page === 'host') h = bar() + hostForm();
   else if (page === 'gate') h = bar() + gate();
   else if (page === 'join' || inGame) h = bar() + joinForm();
   else h = home();
-  h = (lost ? '<div class="note" role="status">Connection lost. Trying again.</div>' : '') + h;
+  h = (lost ? '<div class="bar" role="status">Koneksi putus. Nyambungin lagi…</div>' : '') + h;
   document.body.classList.toggle('live', !!pub);
   document.body.dataset.phase = pub ? V.phase : '';
   $('chat').hidden = !pub;
   if (pub) {
-    const quick = (QUICK[V.phase] || []).map(t => `<button data-u="quick">${t}</button>`).join('');
-    if ($('quick').innerHTML !== quick) $('quick').innerHTML = quick;
+    const quickies = (QUICK[V.phase] || []).map(t => `<button data-u="quick">${t}</button>`).join('');
+    if ($('quick').innerHTML !== quickies) $('quick').innerHTML = quickies;
     $('msg').disabled = V.phase === 'guess';
-    $('msg').placeholder = V.phase === 'guess' ? 'Chat is paused' : 'Say something';
+    $('msg').placeholder = V.phase === 'guess' ? 'Chat dijeda' : 'Tulis sesuatu';
   }
   if (h !== last) {
-    const t = document.createElement('template'), app = $('app');
-    t.innerHTML = last = h;
-    morph(app, t.content);
-    for (const s of app.querySelectorAll('select')) s.value = s.querySelector('[selected]').value;
-    const at = [page, V?.phase, V?.round, holder].join();
-    if (app.dataset.s !== at) { scrollTo(0, 0); app.querySelector('main')?.scrollTo(0, 0); }
-    app.dataset.s = at;
+    const app = $('app');
+    morph(app, parse(last = h));
+    const now = page + at;
+    if (app.dataset.s !== now) { scrollTo(0, 0); app.querySelector('main')?.scrollTo(0, 0); }
+    app.dataset.s = now;
   }
+  drawSheet();
   tick();
 }
-const bar = () => `<header><b>${mode === 'room' && V ? (!V.open ? `Room ${V.code}` : V.round ? `Round ${V.round}` : 'Public room') : 'Sopo Intel'}</b>${mode && V?.open && page !== 'rules' ? '<span class="clock" id="clock" role="timer" aria-label="Time left"></span>' : ''}<span>${page === 'rules' ? '' : ui('Rules', 'rules', 'link')} ${ui(mode && page !== 'rules' ? 'Leave' : 'Back', 'leave', 'link')}</span></header>`;
+function drawSheet() {
+  const d = $('sheet'), [kind, id] = (sheet || '').split(':'), h = sheet && V && sheets[kind](+id);
+  if (!h) { sheet = null; if (d.open) d.close(); return; }
+  morph(d, parse(h));
+  if (!d.open) d.showModal();
+}
 let sayT;
-function say(t) {
-  $('say').innerHTML = `<div class="note">${esc(t)}</div>`;
+function say(t, bad) {
+  $('say').innerHTML = `<div class="note ${bad ? 'bad' : ''}">${esc(t)}</div>`;
+  if (bad) sfx.no();
   clearTimeout(sayT); sayT = setTimeout(() => { $('say').innerHTML = ''; }, 4000);
+}
+
+/* ---------- sound and celebration ---------- */
+const later = new Set();
+const soon = (ms, f) => { const t = setTimeout(() => { later.delete(t); f(); }, ms); later.add(t); };
+const myTurn = v => v?.phase === 'clues' && v.players.some(p => p.mine && p.id === v.r.turn);
+function party() {
+  if (CALM) return;
+  const box = document.createElement('div');
+  box.className = 'confetti';
+  box.innerHTML = Array.from({ length: 44 }, () => { const r = Math.random; return `<i style="--x:${r() * 100}%;--c:${COLORS[Math.floor(r() * 10)]};--t:${2 + r() * 2}s;--d:${r() * .7}s;--dx:${r() * 120 - 60}px;--r:${r() * 900 - 450}deg"></i>`; }).join('');
+  document.body.append(box);
+  soon(5000, () => box.remove());
+}
+// The chosen topic drops in like a banner, for whoever is still looking at the last screen.
+function announce(topic) {
+  if (CALM) return;
+  document.querySelector('.drop')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div class="drop" aria-hidden="true"><div class="cloth"><p>Topiknya</p>${paint(topic, '')}</div></div>`);
+  const el = document.body.lastElementChild;
+  soon(1500, () => el.remove());
+}
+// Compare what we saw with what we see now, and play what happened.
+function cue(old, v) {
+  if (!old || old.code !== v.code) return;
+  const count = x => x.players.filter(p => !p.gone).length, votes = x => Object.keys(x.pick?.votes || {}).length;
+  if (count(v) > count(old)) sfx.join(count(v)); else if (count(v) < count(old)) sfx.gone();
+  if (v.phase !== old.phase || v.round !== old.round) {
+    const voted = old.phase === 'vote' || old.phase === 'tie';
+    const end = { escaped: sfx.escaped, stolen: sfx.stolen, caught: voted ? sfx.caught : sfx.wrong, void: sfx.stop }[v.r?.outcome];
+    switch (v.phase) {
+      case 'reveal': announce(v.r.topic);   // and the cards go round
+      case 'pick': sfx.deal(); break;
+      case 'clues': sfx.turn(); break;
+      case 'discuss': sfx.talk(); break;
+      case 'vote': sfx.drums(); break;
+      case 'tie': sfx.stop(); break;
+      case 'guess': sfx.suspense(); soon(SUSPENSE, sfx.caught); break;
+      case 'result': case 'over':
+        if (voted) { sfx.suspense(); soon(SUSPENSE, end); } else end();
+        if (v.phase === 'over') soon((voted ? SUSPENSE : 0) + 1100, () => { sfx.win(); party(); });
+    }
+  } else if (v.phase === 'clues' && v.r.clues.length > old.r.clues.length) mode === 'room' && myTurn(v) ? sfx.turn() : sfx.clue(v.r.clues.length);
+  else if (v.phase === 'vote' && v.r.voted.length > old.r.voted.length) sfx.vote();
+  else if (v.phase === 'pick' && votes(v) > votes(old)) sfx.choose();
+  else if (v.phase === 'guess' && v.r.guesses.length > old.r.guesses.length) sfx.wrong();
 }
 
 /* ---------- moves ---------- */
 async function post(path, data) {
+  const down = 'Server gamenya nggak bisa dihubungi. Main di satu HP tetap bisa.';
   let r;
-  try { r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, ...data }), signal: AbortSignal.timeout(35000) }); }
-  catch { throw Object.assign(new Error('Can’t reach the game server. One-phone play still works.'), { net: true }); }
+  try { r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, ...data }), signal: AbortSignal.timeout?.(35000) }); }
+  catch { throw Object.assign(new Error(down), { net: true }); }
   const j = await r.json().catch(() => null);
-  if (!r.ok || !j) throw Object.assign(new Error(j?.error || 'Can’t reach the game server. One-phone play still works.'), { status: j?.error ? r.status : 0, net: !j?.error || r.status >= 500 });
+  if (!r.ok || !j) throw Object.assign(new Error(j?.error || down), { status: j?.error ? r.status : 0, net: !j?.error || r.status >= 500 });
   return j;
 }
-const myTurn = v => v?.phase === 'clues' && v.players.some(p => p.mine && p.id === v.r.turn);
 function take(v) {
   if (v.open && !v.players.some(p => p.mine)) {
     leave();
-    return say({ away: 'You were quiet for a while, so you lost your seat.', reported: 'Other players reported you, so you were removed.' }[v.out] || 'You’re no longer in that room.');
+    return say({ away: 'Lo kelamaan diem, jadi kursinya dikosongin.', reported: 'Lo dilaporin pemain lain, jadi dikeluarin.' }[v.out] || 'Lo udah nggak ada di room itu.', true);
   }
   if (!V || v.code !== V.code || v.rev >= V.rev) {
-    if (V && (V.phase !== v.phase || V.round !== v.round)) { peek = null; holder = null; }
-    if (v.open && myTurn(v) && !myTurn(V)) navigator.vibrate?.(80);
+    if (V && (V.phase !== v.phase || V.round !== v.round)) { peek = holder = sheet = null; since = Date.now(); }
+    if (mode === 'room' && myTurn(v) && !myTurn(V)) navigator.vibrate?.(80);
     if (v.open && v.phase === 'reveal' && V?.phase !== 'reveal') $('msg').blur();   // a new card needs the screen
+    cue(V, v);
     V = v;
     ends = v.wait == null ? 0 : Date.now() + v.wait;
     render();
@@ -546,9 +721,9 @@ async function move(a) {
       store.set('local', game);
       take(view(game, 'local'));
     } else take(await post('/api/act', { code, action: a, chat: heard }));
-    if (['seen', 'vote'].includes(a.type)) { peek = null; holder = null; render(); }
+    if (['seen', 'vote'].includes(a.type)) { if (a.type === 'seen') sfx.close(); peek = null; holder = null; render(); }
     return true;
-  } catch (e) { say(e.message); return false; }
+  } catch (e) { say(e.message, true); return false; }
 }
 function enter(v) {
   mode = 'room'; code = v.code; V = null; page = 'home'; peek = holder = null; heard = 0; pinned = true;
@@ -565,15 +740,17 @@ async function poll(me) {
       lost = false; take(v); if (me === run) render();
     } catch (e) {
       if (me !== run) return;
-      if (e.status === 404) { leave(); return say(e.message); }
+      if (e.status === 404) { leave(); return say(e.message, true); }
       lost = true; render();
       await new Promise(r => setTimeout(r, 2000));
     }
   }
 }
 function leave() {
-  run++; mode = V = game = code = null; page = 'home'; lost = false; peek = holder = null; ends = 0;
-  if ($('sheet').open) $('sheet').close();
+  run++; mode = V = game = code = null; page = 'home'; lost = false; sheet = peek = holder = null; ends = 0;
+  for (const t of later) clearTimeout(t);
+  later.clear();
+  document.querySelectorAll('.confetti, .drop').forEach(e => e.remove());
   awake?.release().catch(() => {}); awake = null;
   store.set('room', null);
   try { history.replaceState(null, '', location.pathname); } catch {}
@@ -591,61 +768,85 @@ document.addEventListener('visibilitychange', () => {
   if (mode === 'room' && !document.hidden) poll(++run);   // the old request may have died while the phone slept
 });
 
+const ALIBI = ['Ssst…', 'Cuma jualan lele, Bang.', 'Apa lihat-lihat?', 'Saya warga biasa.', 'Bukan intel, kok.', 'Pesan apa, Kak?'];
+let alibi = 0, pokeT;
 const taps = {
   local: () => local(newGame('local')),
-  resume: () => local(store.get('local')),
+  resume: () => local(resume(store.get('local'))),
   host() { page = 'host'; render(); }, join() { page = 'join'; render(); },
   gate() {
     page = 'gate'; render();
     fetch('/api/public').then(r => r.json()).then(c => { crowd = c; render(); }).catch(() => {});
   },
   async match() {
-    try { enter(await post('/api/match', code ? { code } : {})); } catch (e) { if (e.status === 404) code = null; say(e.message); }
+    try { enter(await post('/api/match', code ? { code } : {})); } catch (e) { if (e.status === 404) code = null; say(e.message, true); }
   },
+  sound() { sound.set(!sound.on); store.set('sound', sound.on); render(); sfx.radio(); },
+  // Tap the lele and he drops his glasses.
+  poke(_, hero) {
+    hero.querySelector('.bubble')?.remove();
+    hero.classList.add('poked');
+    hero.insertAdjacentHTML('beforeend', `<span class="bubble">${ALIBI[alibi++ % ALIBI.length]}</span>`);
+    sfx.radio();
+    clearTimeout(pokeT); pokeT = setTimeout(() => { hero.classList.remove('poked'); hero.querySelector('.bubble')?.remove(); }, 1700);
+  },
+  sheet(v) { sheet = v; if (v.startsWith('card')) sfx.open(); render(); },
+  shut() { if (sheet?.startsWith('card')) sfx.close(); sheet = null; render(); },
   quick(_, b) { speak(b.textContent); },
   who(id) {
     const p = P(+id);
-    if (!p || p.gone) return say('They have left.');
-    if (p.mine) return;
-    $('sheet').innerHTML = `<h2>${esc(p.name)}</h2>${ui(muted.has(p.id) ? 'Unmute' : 'Mute', 'mute:' + p.id, 'btn alt')}${ui('Report and mute', 'report:' + p.id, 'btn alt')}${ui('Cancel', 'shut', 'link')}`;
-    $('sheet').showModal();
+    if (!p || p.gone) return say('Dia udah cabut.');
+    if (!p.mine) taps.sheet('who:' + id);
   },
-  shut: () => $('sheet').close(),
   mute(id, _, on = !muted.has(+id)) {
     on ? muted.add(+id) : muted.delete(+id);
     for (const m of document.querySelectorAll(`#log [data-from="${+id}"]`)) m.hidden = on;
-    $('sheet').close();
+    taps.shut();
   },
   async report(id) {
     taps.mute(id, null, true);
-    if (await move({ type: 'report', id: +id })) say('Reported and muted. Their recent messages were saved.');
+    if (await move({ type: 'report', id: +id })) say('Udah dilaporin dan di-mute. Pesan terakhirnya disimpan.');
   },
   rules() { page = 'rules'; render(); }, back() { page = 'home'; render(); },
   leave() {
     if (page === 'rules') return taps.back();
+    if (V && mode && V.phase !== 'lobby') return taps.sheet('exit');
+    taps.quit();
+  },
+  quit() {
     // Give up this phone's seats if the round hasn't started; mid-round the host can end it.
     if (mode === 'room' && V?.open) post('/api/act', { code, action: { type: 'leave' } }).catch(() => {});
     else if (mode === 'room' && V?.phase === 'lobby') for (const p of mine()) post('/api/act', { code, action: { type: 'remove', id: p.id } }).catch(() => {});
     leave();
   },
-  void: () => move({ type: 'lobby' }),
-  hold(id) { holder = +id; render(); }, peek(id) { peek = +id; render(); }, unpeek() { peek = null; render(); },
+  hold(id) { holder = +id; render(); }, peek(id) { peek = +id; sfx.open(); render(); },
   async share() {
     const url = `${location.origin}/#${code}`;
-    try { await navigator.clipboard.writeText(url); say('Invite link copied.'); } catch { say(url); }
+    if (navigator.share) try { return await navigator.share({ title: 'Sopo Intel', text: `Gabung room gue di Sopo Intel, kodenya ${code}.`, url }); } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); say('Link room udah disalin.'); } catch { say(url); }
   },
 };
+const QUIET = ['peek', 'poke', 'sound', 'quick'];   // these make their own sound
+document.addEventListener('pointerdown', sound.wake, { capture: true });
 document.addEventListener('click', e => {
+  sound.wake();
   const b = e.target.closest('[data-a],[data-u]');
   if (!b || b.disabled) return;
-  if (b.dataset.a) return move(JSON.parse(b.dataset.a));
-  const [k, v] = b.dataset.u.split(':');
+  if (b.dataset.a) {
+    const a = JSON.parse(b.dataset.a);
+    if (a.type === 'guess' && Date.now() - since < SUSPENSE + 500) return;   // a second tap on the last vote is not a guess
+    sfx.tap();
+    return move(a);
+  }
+  const [, k, v] = b.dataset.u.match(/^(\w+):?(.*)$/);
+  if (!QUIET.includes(k)) sfx.tap();
   taps[k](v, b);
 });
-$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').close(); });
-document.addEventListener('change', e => { if (e.target.id === 'pack') move({ type: 'pack', pack: e.target.value }); });
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) taps.shut(); });
+$('sheet').addEventListener('close', () => { sheet = null; });
+
 async function speak(text) {
-  try { take(await post('/api/act', { code, action: { type: 'chat', text }, chat: heard })); pinned = true; pin(); return true; } catch (e) { say(e.message); }
+  try { take(await post('/api/act', { code, action: { type: 'chat', text }, chat: heard })); pinned = true; pin(); return true; } catch (e) { say(e.message, true); }
 }
 document.addEventListener('submit', async e => {
   e.preventDefault();
@@ -658,26 +859,29 @@ document.addEventListener('submit', async e => {
   }
   b.disabled = true;
   try {
-    if (f === 'add') { const n = $('pname').value; $('pname').value = ''; if (!await move({ type: 'add', name: n }) && $('pname')) $('pname').value = n; $('pname')?.focus(); }
+    if (f === 'add') { const n = $('pname').value; $('pname').value = ''; $('pname').focus(); if (!await move({ type: 'add', name: n }) && $('pname')) $('pname').value = n; }
     if (f === 'clue') { const w = $('word').value; $('word').value = ''; if (!await move({ type: 'clue', id: +e.target.dataset.id, word: w }) && $('word')) $('word').value = w; }
     if (f === 'host') { const n = $('hname').value; store.set('name', n); enter(await post('/api/create', { name: n })); }
-    if (f === 'join') { const n = $('jname').value, c = $('jcode').value.trim().toUpperCase(); store.set('name', n);
+    if (f === 'join') {
+      const n = $('jname').value, c = $('jcode').value.trim().toUpperCase();
+      store.set('name', n);
       if ((await post('/api/poll', { code: c, rev: 0 })).open) { code = c; taps.gate(); }
-      else enter(await post('/api/act', { code: c, action: { type: 'add', name: n } })); }
-  } catch (err) { say(err.message); }
+      else enter(await post('/api/act', { code: c, action: { type: 'add', name: n } }));
+    }
+  } catch (err) { say(err.message, true); }
   b.disabled = false;
 });
 
 /* ---------- start ---------- */
-const invited = location.hash.slice(1).toUpperCase(), saved = store.get('room');
-if (/^[A-Z]{4}$/.test(invited) || saved) {
-  code = /^[A-Z]{4}$/.test(invited) ? invited : saved;
+const saved = store.get('room');
+if (invited || saved) {
+  code = invited || saved;
   page = 'join'; render();
   // Already seated in this room (a refresh or a locked phone)? Go straight back in.
   post('/api/poll', { code, rev: 0 }).then(v => {
     if (v.players.some(p => p.mine)) enter(v);
     else if (v.open) { if (code === invited) taps.gate(); else leave(); }
-  }).catch(e => { if (e.status === 404) { leave(); say(e.message); } });
+  }).catch(e => { if (e.status === 404) { leave(); say(e.message, true); } });
 } else render();
 </script>
 </body>

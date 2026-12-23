@@ -1,7 +1,7 @@
 // Sopo Intel server: static files plus rooms held in memory. No dependencies, Node 20+.
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
-import { newGame, act, view, leave, expire, present, MIN, MAX } from './public/engine.js';
+import { readFileSync, readdirSync } from 'node:fs';
+import { newGame, act, view, leave, expire, present, MIN, MAX, CATS, TOPICS, PAIRS } from './public/engine.js';
 import { nickname, tidy, refuse, says } from './chat.js';
 
 const PORT = process.env.PORT || 3000;
@@ -16,20 +16,23 @@ const MAX_ROOMS = 1000;
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 
 // Public rooms: seconds to wait at each step. The lobby depends on how many people are there.
-const WAIT = { reveal: 20, clues: 30, discuss: 90, vote: 30, tie: 15, guess: 30, result: 20, over: 30 };
+const WAIT = { pick: 12, reveal: 20, clues: 30, discuss: 90, vote: 30, tie: 15, guess: 30, result: 20, over: 30 };
 const lobbyWait = n => n < MIN ? 0 : n < 5 ? 60 : n < MAX ? 20 : 5;
 
-const file = (name, type) => ({ type, body: readFileSync(new URL(`./public/${name}`, import.meta.url)) });
-const FILES = {
-  '/': file('index.html', 'text/html; charset=utf-8'),
-  '/engine.js': file('engine.js', 'text/javascript; charset=utf-8'),
-};
+// Everything in public/ is read once at start and served from memory. Nothing else can be reached.
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', woff2: 'font/woff2', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webmanifest: 'application/manifest+json', txt: 'text/plain; charset=utf-8' };
+const root = new URL('./public/', import.meta.url), FILES = new Map();
+for (const f of readdirSync(root, { recursive: true })) {
+  const ext = f.split('.').pop();
+  if (TYPES[ext]) FILES.set('/' + f.replaceAll('\\', '/'), { type: TYPES[ext], body: readFileSync(new URL(f, root)), cache: /^(html|js)$/.test(ext) ? 'no-cache' : 'public, max-age=86400' });
+}
+FILES.set('/', FILES.get('/index.html'));
 // The page offers rooms with strangers only when they are switched on.
-if (PUBLIC) FILES['/'].body = String(FILES['/'].body).replace('<html lang="en">', '<html lang="en" data-public>');
+if (PUBLIC) FILES.get('/').body = String(FILES.get('/').body).replace('<html lang="id">', '<html lang="id" data-public>');
 const HEADERS = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
-  'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'",
+  'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'",
 };
 
 const rooms = new Map();
@@ -47,7 +50,7 @@ function limited(ip, kind, max) {
 
 /* ---------- rooms ---------- */
 function openRoom(game) {
-  if (rooms.size >= MAX_ROOMS) no('All rooms are busy. Try again later.', 503);
+  if (rooms.size >= MAX_ROOMS) no('Room lagi penuh semua. Coba lagi nanti.', 503);
   let code;
   do code = [...crypto.getRandomValues(new Uint8Array(4))].map(b => LETTERS[b % LETTERS.length]).join(''); while (rooms.has(code));
   const room = {
@@ -94,22 +97,22 @@ function narrate(room, was) {
   const g = room.game, r = g.r, who = id => g.players.find(p => p.id === id);
   if (!r) return;
   const fresh = g.round !== was.round;
-  if (fresh) tell(room, `Round ${g.round}. ${r.blind ? 'One of you has a different word, and nobody knows who.' : 'One of you is the intel and knows it.'}`);
+  if (fresh) tell(room, `Ronde ${g.round}: ${r.blind ? `topik ${CATS[PAIRS[r.topic].cat]}. Kata satu orang beda tipis, dan nggak ada yang tahu siapa.` : `topik ${TOPICS[r.topic].name}. Satu orang di sini intel.`}`);
   for (const c of r.clues.slice(fresh ? 0 : was.clues)) {
     const p = who(c.id);
     if (c.word) post(room, { clue: true, from: p.id, name: p.name, color: p.color, text: c.word });
-    else if (!p.gone) tell(room, `${p.name} gave no clue.`);
+    else if (!p.gone) tell(room, `${p.name} nggak kasih petunjuk.`);
   }
   if (g.phase === was.phase && !fresh) return;
-  if (g.phase === 'discuss') tell(room, 'All the clues are in. Who is the intel?');
-  if (g.phase === 'vote') tell(room, 'Time to vote.');
-  if (r.outcome) tell(room, `${who(r.imp).name} was the intel. The word was ${view(g, '').r.word}.`);
+  if (g.phase === 'discuss') tell(room, 'Semua petunjuk udah masuk. Siapa intelnya?');
+  if (g.phase === 'vote') tell(room, 'Waktunya voting.');
+  if (r.outcome) tell(room, `${who(r.imp).name} intelnya. Katanya: ${view(g, '').r.word}.`);
 }
 
 // A new step starts a new clock. More people arriving can only bring the start forward.
 function schedule(room) {
   const g = room.game, n = present(g).length;
-  const step = g.phase === 'lobby' ? `lobby ${lobbyWait(n)}` : [g.phase, g.round, g.r.clues.length, g.r.guesses.length].join(' ');
+  const step = g.phase === 'lobby' ? `lobby ${lobbyWait(n)}` : [g.phase, g.round, g.r?.clues.length, g.r?.guesses.length].join(' ');
   if (step === room.step) return;
   const wait = (g.phase === 'lobby' ? lobbyWait(n) : WAIT[g.phase]) * 1000 * PACE;
   const sooner = g.phase === 'lobby' && room.step.startsWith('lobby') && room.ends || Infinity;
@@ -119,7 +122,7 @@ function schedule(room) {
 
 function drop(room, p, why) {
   if (why) room.out.set(p.client, why);
-  tell(room, `${p.name} ${{ away: 'went quiet and lost their seat', reported: 'was removed after reports' }[why] || 'left'}.`);
+  tell(room, `${p.name} ${{ away: 'kelamaan diem, jadi kursinya dikosongin', reported: 'dikeluarin karena dilaporin' }[why] || 'cabut'}.`);
   leave(room.game, p.id);
 }
 
@@ -127,10 +130,10 @@ function drop(room, p, why) {
 function match(client, code) {
   let room = [...rooms.values()].find(r => r.game.open && seated(r, client));
   if (room) return room;
-  if ((barred.get(client) || 0) > Date.now()) no('You were removed from a public room after reports. Try again in an hour.', 403);
+  if ((barred.get(client) || 0) > Date.now()) no('Lo dikeluarin dari room publik karena dilaporin. Coba lagi sejam lagi.', 403);
   if (code) {
     room = rooms.get(code);
-    if (!room?.game.open) no('That room has closed. Tap again to find another.', 404);
+    if (!room?.game.open) no('Room itu udah tutup. Tap lagi buat cari yang lain.', 404);
   } else {
     const fullest = (waiting, max) => [...rooms.values()]
       .filter(r => r.game.open && (r.game.phase === 'lobby') === waiting && present(r.game).length < max)
@@ -142,7 +145,7 @@ function match(client, code) {
     act(room.game, client, { type: 'add', name });
     room.out.delete(client);
     room.seen.set(client, Date.now());
-    tell(room, `${name} joined.`);
+    tell(room, `${name} gabung.`);
   });
   return room;
 }
@@ -153,38 +156,38 @@ function spoils(room, client, text) {
   const v = view(room.game, client);
   if (!v.r || v.r.outcome) return;
   const words = v.r.blind ? Object.values(v.r.cards).map(c => c.word) : v.r.words;
-  if (words.some(w => says(text, w))) return v.r.blind ? 'That’s your secret word. Hint at it instead.' : 'That word is on the card. Hint at it instead.';
+  if (words.some(w => says(text, w))) return v.r.blind ? 'Itu kata rahasia lo. Kasih petunjuk aja.' : 'Kata itu ada di kartu. Kasih petunjuk aja.';
 }
 
 function tooFast(room, client, text) {
   const now = Date.now(), recent = (room.said.get(client) || []).filter(s => now - s.at < 10_000);
-  if (recent.length >= 5 || now - (recent.at(-1)?.at || 0) < 600) return 'Slow down a little.';
-  if (recent.some(s => s.text === text)) return 'You just said that.';
+  if (recent.length >= 5 || now - (recent.at(-1)?.at || 0) < 600) return 'Pelan-pelan dong.';
+  if (recent.some(s => s.text === text)) return 'Barusan lo udah bilang itu.';
   room.said.set(client, [...recent, { at: now, text }]);
 }
 
 function publicMove(room, client, a) {
-  const g = room.game, me = seated(room, client) || no('You’re no longer in this room.');
+  const g = room.game, me = seated(room, client) || no('Lo udah nggak ada di room ini.');
   switch (a?.type) {
     case 'chat': {
-      if (g.phase === 'guess') no('Chat is paused while the intel guesses.');
-      const text = tidy(a.text, 140) || no('Type something first.');
+      if (g.phase === 'guess') no('Chat dijeda selama intel nebak.');
+      const text = tidy(a.text, 140) || no('Tulis sesuatu dulu.');
       const why = refuse(text) || spoils(room, client, text) || tooFast(room, client, text);
       if (why) no(why);
       post(room, { from: me.id, name: me.name, color: me.color, text });
       return wake(room);
     }
     case 'clue': {
-      const word = tidy(a.word, 24) || no('Type one word first.');
+      const word = tidy(a.word, 24) || no('Tulis satu kata dulu.');
       const why = refuse(word) || spoils(room, client, word);
       if (why) no(why);
       return change(room, () => act(g, client, { type: 'clue', id: a.id, word }));
     }
     case 'report': {
       const p = present(g).find(p => p.id === a.id);
-      if (!p || p === me) no('That player has already left.');
+      if (!p || p === me) no('Pemain itu udah cabut.');
       const by = room.reports.get(p.client) || new Set();
-      if (by.has(client)) no('You already reported them.');
+      if (by.has(client)) no('Lo udah ngelaporin dia.');
       room.reports.set(p.client, by.add(client));
       // The log is the only place chat is kept, and only for people who get reported.
       console.log(JSON.stringify({ report: new Date().toISOString(), room: room.code, player: p.name, reports: by.size, said: room.chat.filter(m => m.from === p.id).slice(-8).map(m => m.text) }));
@@ -193,8 +196,8 @@ function publicMove(room, client, a) {
       return change(room, () => drop(room, p, 'reported'));
     }
     case 'leave': return change(room, () => drop(room, me));
-    case 'seen': case 'ready': case 'vote': case 'tie': case 'guess': return change(room, () => act(g, client, a));
-    default: no('Unknown move.');
+    case 'pick': case 'seen': case 'ready': case 'vote': case 'tie': case 'guess': return change(room, () => act(g, client, a));
+    default: no('Langkahnya nggak dikenal.');
   }
 }
 
@@ -221,19 +224,19 @@ async function body(req) {
   let s = '';
   for await (const chunk of req) {
     s += chunk;
-    if (s.length > 4096) no('Too much data.', 400);
+    if (s.length > 4096) no('Datanya kebanyakan.', 400);
   }
-  try { return JSON.parse(s); } catch { no('Bad request.', 400); }
+  try { return JSON.parse(s); } catch { no('Permintaannya nggak valid.', 400); }
 }
 
 async function api(path, req, res) {
   const ip = req.headers['cf-connecting-ip'] || req.socket.remoteAddress;
   const q = await body(req), client = String(q?.token ?? '');
-  if (!/^[a-f0-9]{32}$/.test(client)) no('Bad request.', 400);
+  if (!/^[a-f0-9]{32}$/.test(client)) no('Permintaannya nggak valid.', 400);
   const code = String(q.code ?? '').toUpperCase();
 
   if (path === '/api/create') {
-    if (limited(ip, 'create', 30)) no('Too many rooms from here. Try again in ten minutes.', 429);
+    if (limited(ip, 'create', 30)) no('Kebanyakan bikin room dari sini. Coba lagi sepuluh menit lagi.', 429);
     const game = newGame(client);
     act(game, client, { type: 'add', name: q.name });
     const room = openRoom(game);
@@ -242,15 +245,15 @@ async function api(path, req, res) {
   }
 
   if (path === '/api/match') {
-    if (!PUBLIC) no('Public rooms are closed right now.', 403);
-    if (limited(ip, 'match', 120)) no('Too many tries from here. Wait ten minutes.', 429);
+    if (!PUBLIC) no('Room publik lagi ditutup.', 403);
+    if (limited(ip, 'match', 120)) no('Kebanyakan nyoba dari sini. Tunggu sepuluh menit.', 429);
     return send(res, 200, show(match(client, code), client));
   }
 
   const room = rooms.get(code);
   if (!room) {
-    if (limited(ip, 'code', 60)) no('Too many wrong codes. Try again in ten minutes.', 429);
-    no('No room has that code. It may have closed.', 404);
+    if (limited(ip, 'code', 60)) no('Kebanyakan salah kode. Coba lagi sepuluh menit lagi.', 429);
+    no('Nggak ada room dengan kode itu. Mungkin udah tutup.', 404);
   }
   const here = () => { if (seated(room, client)) room.seen.set(client, Date.now()); };
 
@@ -265,7 +268,7 @@ async function api(path, req, res) {
   // Long poll: answer now if this phone is behind, otherwise wait for a change.
   here();
   if (room.game.rev !== q.rev || (room.n > (q.chat || 0) && seated(room, client))) return send(res, 200, show(room, client, q.chat));
-  if (room.waiting.size > 40) no('This room is too busy.', 503);
+  if (room.waiting.size > 40) no('Room ini lagi terlalu rame.', 503);
   const w = {
     client,
     done() {
@@ -304,7 +307,7 @@ const server = createServer((req, res) => {
     return void api(path, req, res).catch(e => {
       // The engine and `no` throw plain Errors meant for players. Anything else is a bug.
       if (e.constructor !== Error) console.error(e);
-      send(res, e.constructor === Error ? e.status || 409 : 500, { error: e.constructor === Error ? e.message : 'Something broke on the server.' });
+      send(res, e.constructor === Error ? e.status || 409 : 500, { error: e.constructor === Error ? e.message : 'Servernya lagi error. Coba lagi.' });
     });
   }
   if (path === '/api/public') {
@@ -312,9 +315,9 @@ const server = createServer((req, res) => {
     return send(res, 200, { open: PUBLIC, people: open.reduce((n, r) => n + present(r.game).length, 0) });
   }
   if (path === '/health') return send(res, 200, { ok: true, rooms: rooms.size });
-  const f = (req.method === 'GET' || req.method === 'HEAD') && FILES[path];
-  if (!f) return send(res, 404, { error: 'Not found.' });
-  res.writeHead(200, { ...HEADERS, 'content-type': f.type, 'cache-control': 'no-cache' });
+  const f = (req.method === 'GET' || req.method === 'HEAD') && FILES.get(path);
+  if (!f) return send(res, 404, { error: 'Nggak ketemu.' });
+  res.writeHead(200, { ...HEADERS, 'content-type': f.type, 'cache-control': f.cache });
   res.end(req.method === 'HEAD' ? undefined : f.body);
 });
 server.listen(PORT, process.env.HOST, () => console.log(`Sopo Intel on http://localhost:${PORT}`));

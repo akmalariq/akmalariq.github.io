@@ -1,6 +1,6 @@
 # Sopo Intel
 
-A bluffing word game for 3 to 10 people: on one phone or in a private room. It can also run public rooms, where strangers play together with a chat. No dependencies, no database.
+A bluffing word game in Jakarta Indonesian for 3 to 10 people: on one phone or in a private room. It can also run public rooms, where strangers play together with a chat. No dependencies, no database.
 
 ## Run
 
@@ -8,7 +8,19 @@ A bluffing word game for 3 to 10 people: on one phone or in a private room. It c
     node server.mjs           # 127.0.0.1:3070, for the platform supervisor
     docker compose up -d      # http://127.0.0.1:3070
 
-Run one copy only. Rooms live in memory, so a restart closes them. The proxy must allow requests to stay open for 60 seconds and pass `cf-connecting-ip` through.
+Run one copy only. Rooms live in memory, so a restart closes them. Files in `public/` are read once at start, so restart after changing them. The proxy must allow requests to stay open for 60 seconds and pass `cf-connecting-ip` through.
+
+## Topics
+
+Everything is in `public/engine.js`:
+
+- `CATS`: the 13 categories.
+- `TOPICS`: one `T(category, name, words)` line each, with 16 different words. Long single words are shrunk to fit, but anything over 11 letters gets hard to read on a small phone.
+- `PAIRS`: two similar words each, for the mode where nobody knows who the intel is.
+
+If you remove or reorder topics, raise `EDITION`, so games saved on people's phones keep their players and scores but start a fresh round.
+
+The host picks categories in the lobby. Before each round everyone sees three topics and votes. "Acak aja" skips the vote.
 
 ## Public rooms
 
@@ -28,8 +40,12 @@ Run one copy only. Rooms live in memory, so a restart closes them. The proxy mus
 
 ## Files
 
-- `public/engine.js`: rules, topics and word pairs, shared by browser and server. Add a topic with one `T(pack, category, name, words)` line of 16 words, at the end of the list. Categories are in `CATS`, blind-mode pairs in `PAIRS`.
-- `public/index.html`: the whole interface.
+- `public/engine.js`: rules, topics and word pairs, shared by browser and server.
+- `public/index.html`: every screen, the styles and the animations.
+- `public/art.js`: the banner, the lele, the ten characters and the icons, all drawn in SVG.
+- `public/sfx.js`: the sounds, made on the spot with Web Audio.
+- `public/fonts/`: Londrina Solid (cut down and renamed "Sopo Lettering", as its licence asks) and Plus Jakarta Sans, both under the SIL Open Font License in `LICENSES.txt`.
+- `public/share.jpg`, `icon*`, `app.webmanifest`: the link preview, the app icon and "add to home screen".
 - `server.js`: static files, private rooms and public rooms. Each phone is sent only its own players' cards.
 - `chat.js`, `blocklist.txt`: nicknames and the chat filter.
 - `test.js`: run with `npm test`.

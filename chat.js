@@ -41,9 +41,9 @@ const ACCOUNT = /\S+@\S+|@\w{3,}|\b(?:ig|insta(?:gram)?|wa|whatsapp|tele(?:gram)
 
 // Returns why a message can't be sent, or nothing if it can.
 export function refuse(text) {
-  if (LINK.test(text)) return 'Links aren’t allowed in public rooms.';
-  if (ACCOUNT.test(text) || (text.match(/\d/g) || []).length >= 7) return 'Don’t share numbers or accounts with strangers.';
-  if (rude(text)) return 'That wasn’t sent. Keep it friendly.';
+  if (LINK.test(text)) return 'Link nggak boleh di room publik.';
+  if (ACCOUNT.test(text) || (text.match(/\d/g) || []).length >= 7) return 'Jangan sebar nomor atau akun ke orang asing.';
+  if (rude(text)) return 'Nggak terkirim. Yang sopan, ya.';
 }
 
 // Does this text say this word, ignoring case, accents and punctuation?
