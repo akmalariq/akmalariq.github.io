@@ -1,5 +1,5 @@
 services:
-  bunglon:
+  pura-pura-tahu:
     build: .
     restart: unless-stopped
     ports:

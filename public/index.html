@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bunglon word game</title>
-<meta name="claude:search" content="A party word game for 3 to 8 people about bluffing and spotting the impostor. Everyone sees a secret word except one player, the chameleon, who has to blend in; players give one-word clues, vote and keep score. Plays on one phone passed around. Leafy green screens with an orange chameleon. Also called a social deduction game or bunglon.">
+<title>Pura-pura tahu</title>
+<meta name="claude:search" content="A party word game for 3 to 8 people about bluffing and spotting the impostor. Everyone sees a secret word except one player, who has to pretend to know it; players give one-word clues, vote and keep score. The host picks topic categories in English or Indonesian. Plays on one phone passed around. Red screens with tofu characters and a tempeh in disguise. Also called an impostor game or social deduction game.">
 <meta name="description" content="A bluffing word game for 3 to 8 people, on one phone or several.">
-<meta name="theme-color" content="#0e4a39">
+<meta name="theme-color" content="#a3231b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#10201a);--ink:light-dark(#14130f,#f3f1e8);--soft:light-dark(#5b5850,#a9b8ae);--card:light-dark(#fff,#1a2f27);--line:light-dark(#d9d6cb,#34493f);--leaf:#0e4a39;--leaf2:#18664e;--coral:#ff7647;--deep:#2b0f05}
+:root{color-scheme:light dark;--bg:light-dark(#f8f4ea,#211311);--ink:light-dark(#14130f,#f3f1e8);--soft:light-dark(#625a50,#c9b3a9);--card:light-dark(#fff,#35211d);--line:light-dark(#ddd5c4,#553a34);--main:#a3231b;--main2:#bd3528;--pop:#ffc93c;--deep:#2b0f05}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -20,11 +20,11 @@ h2{font-size:clamp(30px,8vw,40px)}
 p{margin:0;text-wrap:pretty}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 #app{min-height:100%;display:flex;flex-direction:column}
 main{flex:1;width:100%;max-width:600px;margin:0 auto;padding:22px 18px 32px;display:flex;flex-direction:column;gap:18px}
 .soft{color:var(--soft)}
-.btn{min-height:52px;width:100%;border:0;border-radius:14px;padding:12px 18px;font-weight:800;background:var(--coral);color:var(--deep)}
+.btn{min-height:52px;width:100%;border:0;border-radius:14px;padding:12px 18px;font-weight:800;background:var(--pop);color:var(--deep)}
 .btn:active{transform:scale(.98)}
 .btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .btn:disabled{opacity:.45;cursor:default}
@@ -34,17 +34,17 @@ form{display:flex;gap:10px}form .btn{width:auto;flex:none}
 form.col{flex-direction:column}form.col .btn{width:100%}
 label{display:grid;gap:6px;font-weight:700}
 /* top bar */
-header{background:var(--leaf);color:#fff;padding:max(10px,env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{background:var(--main);color:#fff;padding:max(10px,env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 header b{font:600 24px/1 "EB Garamond",Georgia,serif}
-header .link{color:#d5e8de}header>*{white-space:nowrap}
+header .link{color:#ffe3d3}header>*{white-space:nowrap}
 /* home */
-.home{flex:1;background:var(--leaf);color:#fff;display:flex;flex-direction:column}
+.home{flex:1;background:var(--main);color:#fff;display:flex;flex-direction:column}
 .home svg{display:block;width:100%;height:clamp(230px,43vh,400px)}
 .home main{flex:1;padding-top:8px;gap:12px}
-.home h1{font-size:clamp(48px,15vw,68px)}
-.home p{color:#d5e8de;max-width:34ch}
-.home .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #4d8f78}
-.home .link{color:#d5e8de}
+.home h1{font-size:clamp(44px,13.5vw,68px)}
+.home p{color:#ffe3d3;max-width:34ch}
+.home .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #df7a68}
+.home .link{color:#ffe3d3}
 /* players */
 .who{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .who li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:8px 12px;min-height:54px}
@@ -55,19 +55,23 @@ header .link{color:#d5e8de}header>*{white-space:nowrap}
 .off{opacity:.5}
 .pick{display:grid;gap:10px}
 .pick button{display:flex;align-items:center;gap:12px;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px 14px;font-weight:800;text-align:left}
+/* categories */
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);font-weight:700}
+.cats [aria-pressed=true]{background:var(--main2);border-color:var(--main2);color:#fff}
 /* word grid */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .grid>*{min-height:54px;display:grid;place-items:center;text-align:center;border:0;border-radius:9px;background:var(--card);padding:4px 2px;font-weight:700;font-size:13px;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
-.grid .hit{background:var(--coral);color:var(--deep);font-weight:800}
+.grid .hit{background:var(--pop);color:var(--deep);font-weight:800}
 .grid .miss{opacity:.35;text-decoration:line-through}
 /* secret card */
-.card{border-radius:22px;padding:22px 16px;background:var(--leaf);color:#fff;display:grid;gap:14px;align-content:center;min-height:340px;text-align:center;user-select:none;-webkit-user-select:none}
-.card .grid>*{background:var(--leaf2)}.card .grid .hit{background:var(--coral)}
-.card.cham{background:var(--coral);color:var(--deep)}.card.cham .grid>*{background:#ff9a75;color:var(--deep)}
-.card svg{width:min(210px,60%);margin:auto}
+.card{border-radius:22px;padding:22px 16px;background:var(--main);color:#fff;display:grid;gap:14px;align-content:center;min-height:340px;text-align:center;user-select:none;-webkit-user-select:none}
+.card .grid>*{background:var(--main2)}.card .grid .hit{background:var(--pop)}
+.card.imp{background:var(--pop);color:var(--deep)}.card.imp .grid>*{background:#ffdd80;color:var(--deep)}
+.card svg{width:min(180px,56%);margin:auto}
 .code{font:600 64px/1 "EB Garamond",Georgia,serif;letter-spacing:.12em;margin-right:-.12em}
-.share{background:var(--leaf);color:#fff;border-radius:22px;padding:20px 16px;display:grid;gap:12px;justify-items:center;text-align:center}
-.note{background:var(--coral);color:var(--deep);font-weight:700;padding:10px 18px;text-align:center}
+.share{background:var(--main);color:#fff;border-radius:22px;padding:20px 16px;display:grid;gap:12px;justify-items:center;text-align:center}
+.note{background:var(--pop);color:var(--deep);font-weight:700;padding:10px 18px;text-align:center}
 .end{margin-top:auto;display:grid;gap:6px}
 ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
 @media(min-width:600px){.grid>*{font-size:15px;min-height:62px}}
@@ -79,14 +83,14 @@ ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
 <div id="say" role="status" aria-live="polite" style="position:fixed;left:0;right:0;bottom:0"></div>
 
 <script type="module">
-import { newGame, act, view, MIN, MAX, TARGET } from './engine.js';
+import { newGame, act, view, MIN, MAX, TARGET, CATS } from './engine.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const COLORS = ['#ff9a75', '#ffd166', '#8fd3ff', '#b7e08a', '#f7a8d0', '#c9b6ff', '#7fe0cf', '#e5c9a0'];
 const store = {
-  get(k) { try { return JSON.parse(localStorage.getItem('bunglon-' + k)); } catch { return null; } },
-  set(k, v) { try { v == null ? localStorage.removeItem('bunglon-' + k) : localStorage.setItem('bunglon-' + k, JSON.stringify(v)); } catch {} },
+  get(k) { try { return JSON.parse(localStorage.getItem('tahu-' + k)); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem('tahu-' + k) : localStorage.setItem('tahu-' + k, JSON.stringify(v)); } catch {} },
 };
 
 let token = store.get('token');
@@ -106,28 +110,28 @@ let lost = false;
 let run = 0;                // stops old poll loops
 
 /* ---------- drawing ---------- */
-const lizard = (c = '#ff7647', d = '#d9512a', l = '#ffb08f') => `
-  <path d="M112 150c-34-4-62 10-62 38 0 22 18 36 37 34 17-2 27-15 25-29-2-12-12-19-22-17-8 1-13 8-12 15" fill="none" stroke="${c}" stroke-width="15" stroke-linecap="round"/>
-  <path d="M150 158l-14 30-15 8M236 156l14 32 16 6" fill="none" stroke="${d}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M104 157c2-50 48-82 98-78 26 2 46 14 58 30l-10 48c-40 16-100 18-146 0z" fill="${c}"/>
-  <path d="M104 157c30-10 100-6 150-20l-4 20c-40 16-100 18-146 0z" fill="${d}"/>
-  <path d="M132 105c14 10 18 24 16 40M164 88c14 14 18 32 15 54M198 82c12 16 15 34 12 56" fill="none" stroke="${l}" stroke-width="9" stroke-linecap="round"/>
-  <path d="M238 142c-10-34-4-66 22-90 6 18 22 26 44 38 18 10 30 22 28 32-2 14-24 22-48 24-18 2-34 2-46-4z" fill="${c}"/>
-  <path d="M331 121c-20 6-42 8-62 4" fill="none" stroke="#2b0f05" stroke-width="4" stroke-linecap="round"/>
-  <path d="M331 122c-2 14-23 22-47 24-18 2-34 2-46-4 30 0 66-4 93-20z" fill="${d}"/>
-  <circle cx="276" cy="95" r="19" fill="${l}"/><circle cx="276" cy="95" r="12" fill="#fff"/><circle cx="281" cy="93" r="6" fill="#2b0f05"/>
-  <path d="M180 164l-8 28 18 6M218 163l4 30-18 5" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
-const leaf = (x, y, a, s, f, v) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C30-46 96-50 150 0 96 44 30 42 0 0z" fill="${f}"/><path d="M0 0C30 42 96 44 150 0z" fill="${v}"/><path d="M4 0H140" stroke="#0e4a39" stroke-width="3"/></g>`;
-const scene = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An orange chameleon on a branch among big leaves">
-  <rect x="-400" width="1200" height="300" fill="#12574a"/><circle cx="215" cy="130" r="120" fill="#1b6e58"/><circle cx="215" cy="130" r="84" fill="#25816a"/>
-  ${leaf(-150, 90, 12, 1.6, '#18664e', '#145a45')}${leaf(560, 80, 168, 1.6, '#18664e', '#145a45')}
-  ${leaf(-20, 30, 30, .95, '#2f9a6c', '#237d58')}${leaf(420, 20, 140, 1, '#2f9a6c', '#237d58')}
-  <path d="M-400 236C-100 200 120 222 230 206S480 170 800 200" fill="none" stroke="#3b2417" stroke-width="20"/><path d="M-400 231C-100 195 120 217 230 201S480 165 800 195" fill="none" stroke="#6a4329" stroke-width="8"/>
-  <g transform="translate(16 7)">${lizard()}</g>
-  ${leaf(-30, 262, -24, 1, '#4fbf83', '#38a06b')}${leaf(430, 256, 200, 1.05, '#4fbf83', '#38a06b')}
-  ${leaf(-330, 270, -14, 1.5, '#2f9a6c', '#237d58')}${leaf(730, 264, 194, 1.5, '#2f9a6c', '#237d58')}
-  <path d="M-400 300V286C-60 264 80 300 200 290S480 270 800 288V300z" fill="#0e4a39"/></svg>`;
-const mark = (...c) => `<svg viewBox="40 45 300 185" aria-hidden="true">${lizard(...c)}</svg>`;
+// One block of food: front, top and side faces, with a face looking towards dx.
+const block = (x, y, k, [front, top, side], inner) => `<g transform="translate(${x} ${y}) scale(${k})">
+  <path d="M8 0l22-24h92l-22 24z" fill="${top}"/><path d="M100 0l22-24v78l-22 30z" fill="${side}"/>
+  <rect y="-2" width="104" height="90" rx="10" fill="${front}"/>${inner}</g>`;
+const eyes = (dx, lid = 0) => [32, 72].map(x => `<circle cx="${x}" cy="34" r="12" fill="#fff"/><circle cx="${x + dx}" cy="36" r="6" fill="#2b0f05"/>${lid ? `<path d="M${x - 13} 34a13 13 0 0 1 26 0z" fill="#e9d9a8"/>` : ''}`).join('');
+const tofu = (x, y, k, dx, mouth, lid) => block(x, y, k, ['#fbf0cd', '#fffaea', '#dfc88c'],
+  `<path d="M12 78h26M82 10h10" stroke="#e6d39c" stroke-width="5" stroke-linecap="round"/>${eyes(dx, lid)}<path d="${mouth}" fill="none" stroke="#2b0f05" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="54" r="7" fill="#f7b89a"/><circle cx="88" cy="54" r="7" fill="#f7b89a"/>`);
+const tempe = (x, y, k) => block(x, y, k, ['#c98f4e', '#e0b176', '#8f5c2b'],
+  `${[[14, 14, 20], [50, 10, -10], [88, 16, 30], [12, 70, -30], [34, 80, 10], [70, 80, -15], [93, 68, 60], [96, 42, 80]].map(([a, b, t]) => `<ellipse cx="${a}" cy="${b}" rx="8" ry="5.5" transform="rotate(${t} ${a} ${b})" fill="#f0d29b"/>`).join('')}
+  ${eyes(5)}<g fill="none" stroke="#2b0f05" stroke-width="5"><circle cx="32" cy="34" r="17"/><circle cx="72" cy="34" r="17"/><path d="M49 32h6M15 32L0 27M89 32l14-5"/></g>
+  <path d="M52 38c-12 4-14 18 0 18s12-14 0-18z" fill="#f2a27c"/><path d="M52 58c-8-6-24-4-32 8 12 4 26 2 32-3 6 5 20 7 32 3-8-12-24-14-32-8z" fill="#2b0f05"/>
+  <path d="M112-14c-8 12-8 20 0 20s8-8 0-20z" fill="#8fd3ff"/>`);
+const chili = (x, y, t, c = '#4c9a3f', d = '#2f6f2a') => `<g transform="translate(${x} ${y}) rotate(${t})"><path d="M0 0c22-14 56-10 84 14-32 6-66 6-84-14z" fill="${c}"/><path d="M0 0c22 12 52 16 84 14-32 6-66 6-84-14z" fill="${d}"/><path d="M2 0c-8-2-12-8-18-8" fill="none" stroke="${d}" stroke-width="5" stroke-linecap="round"/></g>`;
+const scene = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Three blocks of tofu on a plate, eyeing a tempeh disguised in glasses and a fake moustache">
+  <rect x="-400" width="1200" height="300" fill="#bd3528"/><circle cx="200" cy="120" r="150" fill="#cc4735"/><circle cx="200" cy="120" r="104" fill="#da5b45"/>
+  <path d="M-400 214H800V300H-400z" fill="#a3231b"/>
+  <ellipse cx="200" cy="248" rx="196" ry="42" fill="#7d1610"/><ellipse cx="200" cy="238" rx="194" ry="42" fill="#f4f0e6"/><ellipse cx="200" cy="234" rx="160" ry="30" fill="#d9e6ea"/>
+  ${tofu(92, 86, .82, 5, 'M44 60h16')}${tofu(222, 82, .82, -5, 'M42 62q10-8 20 0')}
+  ${tofu(28, 150, .98, 6, 'M42 62q10-7 20 0', 1)}${tempe(146, 142, 1.08)}${tofu(272, 150, .98, -6, 'M46 62h14', 1)}
+  ${chili(-190, 250, -8)}${chili(500, 246, 12, '#e5462f', '#a81f14')}${chili(18, 262, -14)}${chili(306, 258, 8, '#ff6a4a', '#c93320')}</svg>`;
+const mark = `<svg viewBox="-8 -34 140 130" aria-hidden="true">${tofu(0, 0, 1, 0, 'M42 60q10 9 20 0')}</svg>`;
+const spy = `<svg viewBox="-8 -34 140 130" aria-hidden="true" style="width:104px">${tempe(0, 0, 1)}</svg>`;
 
 /* ---------- helpers ---------- */
 const P = id => V.players.find(p => p.id === id);
@@ -142,16 +146,21 @@ const grid = (o = {}) => `<div class="grid" lang="en">${V.r.words.map((w, i) => 
 }).join('')}</div>`;
 const list = (ps, right = () => '', sub = () => '') => `<ul class="who">${ps.map(p => `<li class="${p.online ? '' : 'off'}">${dot(p)}<span class="n">${esc(p.name)}<small>${[sub(p), p.online ? '' : 'offline'].filter(Boolean).join(', ')}</small></span>${right(p)}</li>`).join('')}</ul>`;
 const waiting = ids => `<p class="soft">Waiting for ${ids.map(name).join(', ')}.</p>`;
-const pass = (id, why) => `<h2>Pass the phone to ${name(id)}</h2><p class="soft">${why}</p><div class="card">${mark('#4fbf83', '#38a06b', '#8fe0b3')}</div>${ui(`I’m ${name(id)}`, 'hold:' + id)}`;
+const pass = (id, why) => `<h2>Pass the phone to ${name(id)}</h2><p class="soft">${why}</p><div class="card">${mark}</div>${ui(`I’m ${name(id)}`, 'hold:' + id)}`;
 const face = id => {
   const c = V.r.cards[id];
-  return c.cham
-    ? `<div class="card cham"><h2>You are the chameleon</h2><p>The word is one of these. Listen, blend in, don’t get caught.</p>${grid()}</div>`
+  return c.imp
+    ? `<div class="card imp">${spy}<h2>You are the impostor</h2><p>The word is one of these. Act like you know it.</p>${grid()}</div>`
     : `<div class="card"><p>${esc(V.r.topic)}. The secret word is</p><h2>${esc(V.r.words[c.secret])}</h2>${grid({ hit: c.secret })}</div>`;
 };
 
+const topics = () => V.host ? `<div role="group" aria-labelledby="ct" style="display:grid;gap:8px"><b id="ct">Topics to draw from</b><div class="cats">
+  ${[['all', 'Surprise me'], ...Object.entries(CATS)].map(([k, t]) => `<button id="cat-${k}" aria-pressed="${k === 'all' ? !V.cats.length : V.cats.includes(k)}" data-a='{"type":"cat","cat":"${k}"}'>${t}</button>`).join('')}</div>
+  <select id="pack" aria-label="Topic language">${[['both', 'English and Indonesian'], ['en', 'English only'], ['id', 'Indonesian only']].map(([k, t]) => `<option value="${k}" ${V.pack === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`
+  : `<p class="soft">Topics: ${V.cats.length ? V.cats.map(c => CATS[c]).join(', ') : 'all categories'}</p>`;
+
 /* ---------- screens ---------- */
-const home = () => `<div class="home">${scene}<main><h1>Bunglon</h1><p>Everyone knows the secret word except one of you. Find the chameleon before it works the word out.</p>
+const home = () => `<div class="home">${scene}<main><h1>Pura-pura tahu</h1><p>Everyone knows the secret word. One of you is only pretending. Find the impostor.</p>
   ${store.get('local') ? ui('Continue your game', 'resume') : ''}
   ${ui('Play on one phone', 'local', store.get('local') ? 'btn alt' : 'btn')}${ui('Start a room for several phones', 'host', 'btn alt')}${ui('Join a room', 'join', 'btn alt')}
   <div>${ui('How to play', 'rules', 'link')}</div></main></div>`;
@@ -164,13 +173,13 @@ const joinForm = () => `<main><h2>Join a room</h2><form class="col" data-f="join
   <label>Your name<input id="jname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Join</button></form></main>`;
 
 const rules = () => `<main><h2>How to play</h2><ol>
-  <li>Everyone looks at their own card. All cards show the same 16 words. One word is marked, except on the chameleon’s card.</li>
-  <li>Take turns giving a one-word clue. Too obvious and the chameleon learns the word. Too vague and you look guilty.</li>
+  <li>Everyone looks at their own card. All cards show the same 16 words. One word is marked, except on the impostor’s card.</li>
+  <li>Take turns giving a one-word clue. Too obvious and the impostor learns the word. Too vague and you look guilty.</li>
   <li>Argue about it, then vote. The dealer, who gives the first clue, breaks a tie.</li>
-  <li>If the chameleon is caught, it gets one guess at the word. With three players it gets two.</li></ol>
+  <li>If the impostor is caught, they get one guess at the word. With three players they get two.</li></ol>
   <h2>Scoring</h2>${`<ul class="who">
-  <li><span class="n">Chameleon escapes</span><span class="w">Chameleon +2</span></li>
-  <li><span class="n">Caught, but guesses the word</span><span class="w">Chameleon +1</span></li>
+  <li><span class="n">Impostor escapes</span><span class="w">Impostor +2</span></li>
+  <li><span class="n">Caught, but guesses the word</span><span class="w">Impostor +1</span></li>
   <li><span class="n">Caught and guesses wrong</span><span class="w">Others +2</span></li></ul>`}
   <p class="soft">First to ${TARGET} wins. With 7 or 8 players, the words are hidden after the last clue.</p>${ui('Back', 'back')}</main>`;
 
@@ -180,7 +189,7 @@ const screens = {
     return `${mode === 'room' ? `<div class="share"><p>Room code</p><div class="code">${V.code}</div>${ui('Copy invite link', 'share')}</div>` : '<h2>Who’s playing?</h2>'}
       ${n ? list(V.players, p => p.mine || V.host ? `<button class="link" data-a='{"type":"remove","id":${p.id}}' aria-label="Remove ${esc(p.name)}">Remove</button>` : '', p => [mode === 'room' && p.mine ? 'this phone' : '', p.score ? p.score + ' points' : ''].filter(Boolean).join(', ')) : ''}
       ${n < MAX ? `<form data-f="add"><input id="pname" maxlength="14" autocomplete="off" aria-label="Player name" placeholder="${mode === 'room' ? 'Shares this phone' : 'Player name'}"><button class="btn alt">Add</button></form>` : ''}
-      ${V.host ? `<label>Words<select id="pack">${[['both', 'English and Indonesian topics'], ['en', 'English topics'], ['id', 'Indonesian topics']].map(([k, t]) => `<option value="${k}" ${V.pack === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
+      ${topics()}
       <div class="end">${V.host ? `<button class="btn" data-a='{"type":"start"}' ${n < MIN ? 'disabled' : ''}>${n < MIN ? `Add ${MIN - n} more to start` : 'Deal the cards'}</button>` : '<p class="soft">The host starts the game when everyone is in.</p>'}</div>`;
   },
   reveal() {
@@ -189,7 +198,7 @@ const screens = {
     if (mine().length > 1 && holder !== todo.id) return pass(todo.id, 'Everyone else, look away.');
     return peek === todo.id
       ? `${face(todo.id)}${btn('Hide it, I’m ready', { type: 'seen', id: todo.id })}`
-      : `<h2>${esc(todo.name)}, here’s your card</h2><p class="soft">Make sure nobody can see your screen.</p><div class="card">${mark('#4fbf83', '#38a06b', '#8fe0b3')}</div>${ui('Show my card', 'peek:' + todo.id)}`;
+      : `<h2>${esc(todo.name)}, here’s your card</h2><p class="soft">Make sure nobody can see your screen.</p><div class="card">${mark}</div>${ui('Show my card', 'peek:' + todo.id)}`;
   },
   clues() {
     const id = V.r.order[V.r.clues.length], me = P(id)?.mine;
@@ -205,27 +214,28 @@ const screens = {
     const todo = mine().find(p => V.r.cards[p.id] && !V.r.voted.includes(p.id));
     if (!todo) return `<h2>Vote sent</h2>${waiting(V.r.order.filter(i => !V.r.voted.includes(i)))}${clues()}`;
     if (mine().length > 1 && holder !== todo.id) return pass(todo.id, 'Votes stay secret until everyone has voted.');
-    return `<h2>${esc(todo.name)}, who is the chameleon?</h2><div class="pick">${V.r.order.filter(i => i !== todo.id).map(i => `<button data-a='${esc(JSON.stringify({ type: 'vote', id: todo.id, for: i }))}'>${dot(P(i))}<span>${name(i)}${clueOf(i) ? `<br><span class="soft">${esc(clueOf(i))}</span>` : ''}</span></button>`).join('')}</div>`;
+    return `<h2>${esc(todo.name)}, who is the impostor?</h2><div class="pick">${V.r.order.filter(i => i !== todo.id).map(i => `<button data-a='${esc(JSON.stringify({ type: 'vote', id: todo.id, for: i }))}'>${dot(P(i))}<span>${name(i)}${clueOf(i) ? `<br><span class="soft">${esc(clueOf(i))}</span>` : ''}</span></button>`).join('')}</div>`;
   },
   tie() {
     const d = V.r.order[0];
     return `<h2>It’s a tie</h2><p class="soft">${name(d)} gave the first clue, so ${name(d)} decides.</p>${P(d)?.mine ? `<div class="pick">${V.r.tied.map(i => `<button data-a='{"type":"tie","for":${i}}'>${dot(P(i))}${name(i)}</button>`).join('')}</div>` : list(V.r.tied.map(P))}`;
   },
   guess() {
-    const c = V.r.cham, me = P(c)?.mine;
-    return `<h2>Caught! ${name(c)} is the chameleon</h2><p class="soft">${me ? `${name(c)}, tap the secret word to steal a point. ${V.r.left === 2 ? 'You have two guesses.' : V.r.guesses.length ? 'Wrong. One guess left.' : 'You have one guess.'} Everyone else, say nothing.` : `${name(c)} is guessing the word. Say nothing.`}</p>${grid({ tap: me, miss: V.r.guesses })}${clues()}`;
+    const c = V.r.imp, me = P(c)?.mine;
+    return `<h2>Caught! ${name(c)} is the impostor</h2><p class="soft">${me ? `${name(c)}, tap the secret word to steal a point. ${V.r.left === 2 ? 'You have two guesses.' : V.r.guesses.length ? 'Wrong. One guess left.' : 'You have one guess.'} Everyone else, say nothing.` : `${name(c)} is guessing the word. Say nothing.`}</p>${grid({ tap: me, miss: V.r.guesses })}${clues()}`;
   },
   result() {
     const r = V.r, over = V.phase === 'over', top = Math.max(...V.players.map(p => p.score));
     const won = V.players.filter(p => p.score === top).map(p => esc(p.name)).join(' and ');
     const says = {
-      escaped: `${name(r.accused)} was innocent. ${name(r.cham)} was the chameleon and scores 2.`,
-      stolen: `You caught ${name(r.cham)}, but the chameleon named the word and scores 1.`,
-      caught: `${name(r.cham)} was the chameleon and guessed wrong. Everyone else scores 2.`,
+      escaped: `${name(r.accused)} was innocent. ${name(r.imp)} was the impostor and scores 2.`,
+      stolen: `You caught ${name(r.imp)}, but the impostor named the word and scores 1.`,
+      caught: `${name(r.imp)} was the impostor and guessed wrong. Everyone else scores 2.`,
     }[r.outcome];
-    return `<h2>${over ? `${won} ${won.includes(' and ') ? 'win' : 'wins'} the game` : { escaped: 'The chameleon got away', stolen: 'The chameleon stole it', caught: 'The chameleon is caught' }[r.outcome]}</h2><p>${says}</p>
-      <div class="card ${r.outcome === 'caught' ? '' : 'cham'}" style="min-height:0"><p>The word was</p><h2>${esc(r.words[r.secret])}</h2></div>
+    return `<h2>${over ? `${won} ${won.includes(' and ') ? 'win' : 'wins'} the game` : { escaped: 'The impostor got away', stolen: 'The impostor stole it', caught: 'The impostor is caught' }[r.outcome]}</h2><p>${says}</p>
+      <div class="card ${r.outcome === 'caught' ? '' : 'imp'}" style="min-height:0"><p>The word was</p><h2>${esc(r.words[r.secret])}</h2></div>
       ${list([...V.players].sort((a, b) => b.score - a.score), p => `<span class="w">${p.score}${r.points[p.id] ? ` (+${r.points[p.id]})` : ''}</span>`, p => r.votes[p.id] ? `voted for ${name(r.votes[p.id])}` : 'joining next round')}
+      ${over ? '' : topics()}
       <div class="end">${V.host ? (over ? btn('Play again', { type: 'again' }) : btn('Next round', { type: 'start' }) + `<button class="link" data-a='{"type":"lobby"}'>Change players</button>`) : '<p class="soft">The host starts the next round.</p>'}</div>`;
   },
 };
@@ -262,7 +272,7 @@ function render() {
   if (before !== now) scrollTo(0, 0);
   $('app').dataset.s = now;
 }
-const bar = () => `<header><b>Bunglon${mode === 'room' && V?.code ? ` · ${V.code}` : ''}</b><span>${page === 'rules' ? '' : ui('Rules', 'rules', 'link')} ${ui('Leave', 'leave', 'link')}</span></header>`;
+const bar = () => `<header><b>${mode === 'room' && V?.code ? `Room ${V.code}` : 'Pura-pura tahu'}</b><span>${page === 'rules' ? '' : ui('Rules', 'rules', 'link')} ${ui('Leave', 'leave', 'link')}</span></header>`;
 let sayT;
 function say(t) {
   $('say').innerHTML = `<div class="note">${esc(t)}</div>`;
