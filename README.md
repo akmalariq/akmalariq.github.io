@@ -1,6 +1,6 @@
 # Sopo Intel
 
-A bluffing word game in Jakarta Indonesian for 3 to 10 people: on one phone or in a private room. In a room where everyone has their own phone, a chat opens from the discussion to the result. It can also run public rooms, where strangers play together with a chat. No dependencies, no database. The only thing it writes down is feedback from players.
+A bluffing word game in Jakarta Indonesian for 3 to 10 people: on one phone or in a private room. In a room where everyone has their own phone, a chat opens from the discussion to the result. It can also run public rooms, where strangers play together with a chat. No dependencies, no database. The only things it writes down are feedback from players and daily totals.
 
 ## Run
 
@@ -40,6 +40,17 @@ The host picks categories in the lobby. Before each round everyone sees three to
 - `data/` must be writable, survive updates and stay out of git. Set `DATA` to keep it somewhere else. If it can't be written to, the game still works and players are told their feedback wasn't saved.
 - It takes 20 answers per address every ten minutes, and stops at 2 MB.
 
+## Who plays
+
+`/masukan`, behind the same key, also shows how much the game is played: games and rounds per day, players per game, one phone or room, topics, modes and who wins.
+
+- Totals per day in Jakarta time are kept in `data/stats.json`. No names, addresses, phone tokens or room codes, so it can't tell you who played or whether they came back.
+- Only finished rounds count. One-phone games report each round to `/api/count`, so they are missed when that phone is offline, and someone who tries could add false ones (60 per address every ten minutes).
+
+## Credit
+
+Inspired by The Chameleon by Rikki Tahta, published by Big Potato Games. Not affiliated with them. "Cara main" says so too.
+
 ## Public rooms
 
 **They are off by default.** To open them, uncomment `process.env.PUBLIC = 'on'` in `server.mjs` and restart. While they are off, the page doesn't offer them.
@@ -65,7 +76,7 @@ The host picks categories in the lobby. Before each round everyone sees three to
 - `public/sfx.js`: the sounds, animal voices included, made on the spot with Web Audio.
 - `public/fonts/`: Londrina Solid (cut down and renamed "Sopo Lettering", as its licence asks) and Plus Jakarta Sans, both under the SIL Open Font License in `LICENSES.txt`.
 - `public/share.jpg`, `icon*`, `app.webmanifest`: the link preview, the app icon and "add to home screen". Browsers and Cloudflare keep pictures for a day, so raise the `?v=` numbers in `index.html` and `app.webmanifest` when you change one.
-- `public/masukan.html`: the page for reading feedback.
+- `public/masukan.html`: the page for reading feedback and totals.
 - `server.js`: static files, private rooms, public rooms, chat and feedback. Each phone is sent only its own players' cards.
 - `chat.js`, `blocklist.txt`: nicknames and the chat filter.
 - `test.js`: run with `npm test`.

@@ -650,3 +650,52 @@ test('feedback is kept without a trace of who wrote it, and only the key opens i
   assert.equal((await post('masukan', { key: '' })).status, 403, 'no key means closed, not open');
   assert.equal((await post('create', { token, name: 'Ana' })).status, 200);
 });
+
+test('played rounds are counted without a trace of who played', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'sopointel-st-')), at = 'http://127.0.0.1:3994', book = join(dir, 'stats.json');
+  let s;
+  t.after(() => { s.kill('SIGKILL'); rmSync(dir, { recursive: true, force: true }); });
+  const boot = async () => { s = spawn(process.execPath, ['server.js'], { env: env({ PORT: 3994, DATA: dir }) }); await new Promise(r => s.stdout.once('data', r)); };
+  const stop = () => new Promise(r => { s.once('exit', r); s.kill(); });
+  const post = async (path, d) => { const r = await fetch(`${at}/api/${path}`, { method: 'POST', headers: { 'cf-connecting-ip': '203.0.113.7' }, body: JSON.stringify(d) }); return { status: r.status, ...await r.json() }; };
+  await boot();
+  const key = readFileSync(join(dir, 'key.txt'), 'utf8').trim(), read = () => post('masukan', { key });
+  assert.deepEqual((await read()).days, {}); assert.equal((await post('masukan', { key: 'x' })).days, undefined);
+
+  // Three phones play three rounds in a room, then start over.
+  const T = ['a', 'b', 'c'].map(c => c.repeat(32)), code = (await post('create', { token: T[0], name: 'Zubaidah' })).code;
+  const move = (i, action) => post('act', { token: T[i], code, action });
+  await move(1, { type: 'add', name: 'Budiman' }); await move(2, { type: 'add', name: 'Citrawati' });
+  await move(0, { type: 'choose', by: 'random' });
+  let rounds = 0, games = 0, v = await move(0, { type: 'start' });
+  const topics = [];
+  while (rounds < 9) {
+    const n = v.round; topics.push(v.r.topic); if (n === 1) games++;
+    for (const i of [0, 1, 2]) await move(i, { type: 'seen', id: i + 1 });
+    for (let k = 0; k < 3; k++) { const up = (await post('poll', { token: T[0], code, rev: 0 })).r.turn; await move(up - 1, { type: 'clue', id: up, word: 'hm' }); }
+    await move(0, { type: 'vote-open' });
+    for (const i of [0, 1, 2]) v = await move(i, { type: 'vote', id: i + 1, for: i === 0 ? 2 : 1 });
+    for (let w = 0; v.phase === 'guess'; w++) for (const i of [0, 1, 2]) { const r = await move(i, { type: 'guess', word: w }); if (r.status === 200) v = r; }
+    rounds++;
+    v = await move(0, { type: v.phase === 'over' ? 'again' : 'start' }); if (v.phase === 'lobby') v = await move(0, { type: 'start' });
+  }
+  const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+  let [d, ...rest] = Object.values((await read()).days);
+  assert.equal(rest.length, 0); assert.deepEqual(d.rounds, { room: 9 }); assert.deepEqual(d.games, { room: games }); assert.ok(games > 1); assert.deepEqual(d.players, { 3: games });
+  assert.equal(sum(d.outcomes), 9); assert.deepEqual(Object.keys(d.topics).sort(), [...new Set(topics)].sort());
+  assert.equal((await read()).now.players, 3);
+
+  // One phone reports for itself, and can only add things that exist.
+  const good = { players: 5, mode: 'classic', topic: TOPICS[0].name, outcome: 'caught', first: true };
+  assert.equal((await post('count', good)).status, 200); assert.equal((await post('count', { ...good, mode: 'blind', topic: '<b>x</b>', first: false })).status, 200);
+  for (const bad of [{}, null, { players: 2 }, { players: 99 }, { players: '5' }, { topic: '__proto__' }, { topic: '<b>x</b>' }, { mode: 'constructor' }, { outcome: 'void' }]) assert.equal((await post('count', bad && Object.keys(bad).length ? { ...good, ...bad } : bad)).status, 400, JSON.stringify(bad));
+  await stop();
+  const saved = readFileSync(book, 'utf8');
+  for (const secret of [...T, code, '203.0.113.7', 'Zubaidah', 'Budiman', '<b>']) assert.ok(!saved.includes(secret), secret);
+  assert.equal(statSync(book).mode & 0o77, 0);
+
+  // Kept over a restart. A damaged file doesn't stop the game.
+  await boot(); [d] = Object.values((await read()).days); assert.deepEqual(d.rounds, { room: 9, phone: 2 }); assert.equal(d.games.phone, 1); assert.deepEqual(d.modes, { classic: 10, blind: 1 });
+  for (let i = 0; i < 70; i++) await post('count', good); assert.equal((await post('count', good)).status, 429);
+  await stop(); writeFileSync(book, '{"2026'); await boot(); assert.deepEqual((await read()).days, {});
+});

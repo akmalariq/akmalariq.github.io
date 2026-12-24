@@ -1,6 +1,6 @@
 // Sopo Intel server: static files plus rooms held in memory. No dependencies, Node 20+.
 import { createServer } from 'node:http';
-import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { appendFile, readFile, stat } from 'node:fs/promises';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { join, resolve } from 'node:path';
@@ -93,6 +93,12 @@ const tell = (room, text) => post(room, { sys: true, text });
 function change(room, fn) {
   const g = room.game, was = { phase: g.phase, round: g.round, clues: g.r?.clues.length || 0, draws: g.pick?.draws || 0 };
   fn();
+  // Count each finished round once. Points back at zero means a new game.
+  if (!g.round) room.begun = false;
+  if (g.r?.outcome && room.counted !== g.r) {
+    room.counted = g.r;
+    if (tally({ where: g.open ? 'public' : 'room', players: g.r.order.length, mode: g.mode, topic: view(g, '').r.topic, outcome: g.r.outcome, first: !room.begun })) room.begun = true;
+  }
   if (g.open) { narrate(room, was); schedule(room); }
   else if (g.r && g.round !== was.round) tell(room, `Ronde ${g.round}`);
   wake(room);
@@ -249,6 +255,32 @@ async function allFeedback(key) {
   return lines.flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } }).reverse();
 }
 
+/* ---------- how much it is played ---------- */
+// Totals per day in Jakarta, and nothing about who: no names, addresses, phone tokens or room codes.
+const BOOK = join(DATA, 'stats.json'), NAMES = new Set(TOPICS.map(t => t.name));
+let days = {}, unsaved = null;
+try { days = JSON.parse(readFileSync(BOOK, 'utf8')); } catch (e) {
+  // A damaged file is set aside, not written over.
+  if (e.code !== 'ENOENT') { console.error(`Stats can't be read: ${e.message}`); try { renameSync(BOOK, `${BOOK}.${Date.now()}.bad`); } catch {} }
+}
+function save() {
+  if (!unsaved) return;
+  clearTimeout(unsaved); unsaved = null;
+  try { writeFileSync(BOOK + '.new', JSON.stringify(days), { mode: 0o600 }); renameSync(BOOK + '.new', BOOK); } catch (e) { console.error(`Stats weren't saved: ${e.message}`); }
+}
+// One finished round. Only values from these lists are ever kept. Rounds that broke off are not counted.
+function tally({ where, players, mode, topic, outcome, first }) {
+  if (!['phone', 'room', 'public'].includes(where) || !['classic', 'blind'].includes(mode) || !['escaped', 'stolen', 'caught'].includes(outcome)
+    || !Number.isInteger(players) || players < MIN || players > MAX || (mode === 'classic' && !NAMES.has(topic))) return false;
+  const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
+  const d = days[day] ??= { games: {}, rounds: {}, players: {}, modes: {}, outcomes: {}, topics: {} }, add = (part, key) => { d[part][key] = (d[part][key] || 0) + 1; };
+  if (first) { add('games', where); add('players', players); }
+  add('rounds', where); add('modes', mode); add('outcomes', outcome);
+  if (mode === 'classic') add('topics', topic);
+  unsaved ??= setTimeout(save, 3000);
+  return true;
+}
+
 /* ---------- requests ---------- */
 function send(res, status, body) {
   if (res.writableEnded || res.destroyed) return;
@@ -275,7 +307,14 @@ async function api(path, req, res) {
   }
   if (path === '/api/masukan') {
     if (limited(ip, 'masukan', 60)) no('Kebanyakan nyoba dari sini. Tunggu sepuluh menit.', 429);
-    return send(res, 200, { all: await allFeedback(q?.key) });
+    const all = await allFeedback(q?.key), open = [...rooms.values()];
+    return send(res, 200, { all, days, topics: TOPICS.length, now: { rooms: open.length, players: open.reduce((n, r) => n + present(r.game).filter(p => online(r, AWAY)(p.client)).length, 0) } });
+  }
+  // One-phone games never touch the server, so the page reports each finished round itself.
+  if (path === '/api/count') {
+    if (limited(ip, 'count', 60)) no('Kebanyakan dari sini.', 429);
+    const ok = tally({ where: 'phone', players: q?.players, mode: q?.mode, topic: q?.topic, outcome: q?.outcome, first: q?.first === true });
+    return send(res, ok ? 200 : 400, { ok });
   }
   const client = String(q?.token ?? '');
   if (!/^[a-f0-9]{32}$/.test(client)) no('Permintaannya nggak valid.', 400);
@@ -350,7 +389,7 @@ setInterval(() => {
 
 const server = createServer((req, res) => {
   const path = req.url.split('?')[0];
-  if (req.method === 'POST' && ['/api/create', '/api/match', '/api/act', '/api/poll', '/api/feedback', '/api/masukan'].includes(path)) {
+  if (req.method === 'POST' && ['/api/create', '/api/match', '/api/act', '/api/poll', '/api/feedback', '/api/masukan', '/api/count'].includes(path)) {
     return void api(path, req, res).catch(e => {
       // The engine and `no` throw plain Errors meant for players. Anything else is a bug.
       if (e.constructor !== Error) console.error(e);
@@ -368,4 +407,4 @@ const server = createServer((req, res) => {
   res.end(req.method === 'HEAD' ? undefined : f.body);
 });
 server.listen(PORT, process.env.HOST, () => console.log(`Sopo Intel on http://localhost:${PORT}`));
-for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => process.exit(0));
+for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { save(); process.exit(0); });

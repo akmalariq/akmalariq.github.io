@@ -421,7 +421,9 @@ const rules = () => `<main id="s-rules"><h2>Cara main</h2><div class="steps">
   <h3>Mode intel nggak sadar</h3><p>Semua dapat kata, tapi punya satu orang beda tipis dan nggak ada yang dikasih tahu. Intel nggak dapat tebakan terakhir.</p>
   ${STRANGERS ? '<h3>Main sama orang asing</h3><p>Dua mode itu gantian, dan semuanya pakai waktu. Nggak ada yang bisa ngetik kata yang ada di kartu, baik di petunjuk maupun chat.</p>' : ''}
   <h3>Poin</h3><table><tr><td>Intel lolos<td>Intel +2<tr><td>Ketahuan, tapi semua tebakannya benar<td>Intel +1<tr><td>Ketahuan dan salah tebak<td>Yang lain +2</table>
-  <p class="soft">Duluan sampai ${TARGET} poin, menang. Kalau pemainnya tujuh ke atas, daftar katanya ditutup setelah petunjuk terakhir.</p>${foot(ui('Oke, paham', 'back'))}</main>`;
+  <p class="soft">Duluan sampai ${TARGET} poin, menang. Kalau pemainnya tujuh ke atas, daftar katanya ditutup setelah petunjuk terakhir.</p>
+  <p class="soft">Terinspirasi dari The Chameleon karya Rikki Tahta (Big Potato Games). Bukan produk resmi mereka.</p>
+  <p class="soft">Kami cuma ngitung jumlah game, ronde, pemain, topik, dan hasilnya. Nggak pakai nama.</p>${foot(ui('Oke, paham', 'back'))}</main>`;
 
 /* ---------- pieces of a round ---------- */
 const seat = p => {
@@ -822,10 +824,20 @@ function take(v) {
   }
   if (v.chat) hear(v.chat);
 }
+// Tell the server a one-phone round was played: how many players, which topic, how it ended. No names. Offline, it goes uncounted.
+function count() {
+  if (!game.round) game.begun = false;
+  const r = game.r;
+  if (!r?.outcome || r.outcome === 'void' || r.counted) return;
+  r.counted = true;
+  post('/api/count', { players: r.order.length, mode: game.mode, topic: view(game, 'local').r.topic, outcome: r.outcome, first: !game.begun, token: undefined }).catch(() => {});
+  game.begun = true;
+}
 async function move(a) {
   try {
     if (mode === 'local') {
       act(game, 'local', a);
+      count();
       store.set('local', game);
       take(view(game, 'local'));
     } else take(await post('/api/act', { code, action: a, chat: heard }));
