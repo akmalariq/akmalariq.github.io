@@ -61,7 +61,7 @@ function openRoom(game) {
   do code = [...crypto.getRandomValues(new Uint8Array(4))].map(b => LETTERS[b % LETTERS.length]).join(''); while (rooms.has(code));
   const room = {
     code, game, seen: new Map(), waiting: new Set(), used: Date.now(), was: '',
-    // Public rooms only: the chat, the running clock, and who reported or lost their seat.
+    // The chat of any room. The running clock, reports and lost seats are for public rooms only.
     chat: [], n: 0, step: '', ends: 0, said: new Map(), reports: new Map(), out: new Map(),
   };
   rooms.set(code, room);
@@ -74,17 +74,15 @@ const wake = room => { for (const w of [...room.waiting]) w.done(); };
 
 function show(room, client, since) {
   const v = { code: room.code, ...view(room.game, client, online(room, AWAY)) };
-  if (v.open) {
-    v.out = room.out.get(client);
-    if (seated(room, client)) {
-      v.wait = room.ends ? Math.max(0, room.ends - Date.now()) : null;
-      v.chat = room.chat.filter(m => m.n > (since || 0));
-    }
+  if (v.open) v.out = room.out.get(client);
+  if (seated(room, client)) {
+    if (v.open) v.wait = room.ends ? Math.max(0, room.ends - Date.now()) : null;
+    v.chat = room.chat.filter(m => m.n > (since || 0));
   }
   return v;
 }
 
-/* ---------- public rooms ---------- */
+/* ---------- chat and public rooms ---------- */
 function post(room, message) {
   room.chat.push({ n: ++room.n, ...message });
   if (room.chat.length > 60) room.chat.shift();
@@ -96,6 +94,7 @@ function change(room, fn) {
   const g = room.game, was = { phase: g.phase, round: g.round, clues: g.r?.clues.length || 0, draws: g.pick?.draws || 0 };
   fn();
   if (g.open) { narrate(room, was); schedule(room); }
+  else if (g.r && g.round !== was.round) tell(room, `Ronde ${g.round}`);
   wake(room);
 }
 
@@ -175,17 +174,20 @@ function tooFast(room, client, text) {
   room.said.set(client, [...recent, { at: now, text }]);
 }
 
+// Friends talk as they like. Strangers are also filtered. Nobody may type the word, and nobody talks while the intel guesses.
+function chat(room, client, a) {
+  const g = room.game, me = seated(room, client) || no('Lo udah nggak ada di room ini.');
+  if (g.phase === 'guess') no('Chat dijeda selama intel nebak.');
+  const text = tidy(a.text, 140) || no('Tulis sesuatu dulu.');
+  const why = (g.open ? refuse(text) || spoils(room, client, text) : spoils(room, client, text) && 'Kata itu ada di kartu. Jangan disebut di chat.') || tooFast(room, client, text);
+  if (why) no(why);
+  post(room, { from: me.id, name: me.name, color: me.color, text });
+  wake(room);
+}
+
 function publicMove(room, client, a) {
   const g = room.game, me = seated(room, client) || no('Lo udah nggak ada di room ini.');
   switch (a?.type) {
-    case 'chat': {
-      if (g.phase === 'guess') no('Chat dijeda selama intel nebak.');
-      const text = tidy(a.text, 140) || no('Tulis sesuatu dulu.');
-      const why = refuse(text) || spoils(room, client, text) || tooFast(room, client, text);
-      if (why) no(why);
-      post(room, { from: me.id, name: me.name, color: me.color, text });
-      return wake(room);
-    }
     case 'clue': {
       const word = tidy(a.word, 24) || no('Tulis satu kata dulu.');
       const why = refuse(word) || spoils(room, client, word);
@@ -302,7 +304,8 @@ async function api(path, req, res) {
   const here = () => { if (seated(room, client)) room.seen.set(client, Date.now()); };
 
   if (path === '/api/act') {
-    if (room.game.open) publicMove(room, client, q.action);
+    if (q.action?.type === 'chat') chat(room, client, q.action);
+    else if (room.game.open) publicMove(room, client, q.action);
     else change(room, () => act(room.game, client, q.action));
     room.used = Date.now();
     here();

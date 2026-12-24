@@ -200,6 +200,21 @@ test('rooms over http', async t => {
   assert.equal((await post('act', { token: A, code: room.code, action: { type: 'pick', n: 1 } })).phase, 'reveal');
   assert.equal(Object.keys((await post('poll', { token: B, code: room.code, rev: 0 })).r.cards).length, 2, 'two players share phone B');
   assert.equal((await post('poll', { token: A, code: 'ZZZZ' })).status, 404);
+
+  // Friends can talk: seated phones only, unfiltered, but never the word on the card.
+  const say = (token, text) => post('act', { token, code: room.code, action: { type: 'chat', text } });
+  const wait = () => new Promise(r => setTimeout(r, 650));
+  const sent = await say(A, 'wa: 0812345678 gue curiga Budi');
+  assert.equal(sent.status, 200);
+  assert.deepEqual(sent.chat.map(m => m.sys ? m.text : `${m.name}: ${m.text}`), ['Ronde 1', 'Ana: wa: 0812345678 gue curiga Budi']);
+  assert.equal((await post('poll', { token: B, code: room.code, rev: 0 })).chat.length, 2);
+  const out = 'd'.repeat(32);
+  assert.equal((await say(out, 'halo')).status, 409, 'outsiders can’t talk');
+  assert.equal((await post('poll', { token: out, code: room.code, rev: 0 })).chat, undefined, 'or listen');
+  const words = (await post('poll', { token: A, code: room.code, rev: 0 })).r.words;
+  await wait();
+  for (const token of [A, B]) assert.match((await say(token, `pasti ${words[3]}`)).error, /ada di kartu/);
+  assert.equal((await say(A, '   ')).status, 409);
 });
 
 test('rounds draw only from the chosen categories', () => {

@@ -1,6 +1,6 @@
 # Sopo Intel
 
-A bluffing word game in Jakarta Indonesian for 3 to 10 people: on one phone or in a private room. It can also run public rooms, where strangers play together with a chat. No dependencies, no database. The only thing it writes down is feedback from players.
+A bluffing word game in Jakarta Indonesian for 3 to 10 people: on one phone or in a private room. In a room where everyone has their own phone, a chat opens from the discussion to the result. It can also run public rooms, where strangers play together with a chat. No dependencies, no database. The only thing it writes down is feedback from players.
 
 ## Run
 
@@ -66,6 +66,6 @@ The host picks categories in the lobby. Before each round everyone sees three to
 - `public/fonts/`: Londrina Solid (cut down and renamed "Sopo Lettering", as its licence asks) and Plus Jakarta Sans, both under the SIL Open Font License in `LICENSES.txt`.
 - `public/share.jpg`, `icon*`, `app.webmanifest`: the link preview, the app icon and "add to home screen". Browsers and Cloudflare keep pictures for a day, so raise the `?v=` numbers in `index.html` and `app.webmanifest` when you change one.
 - `public/masukan.html`: the page for reading feedback.
-- `server.js`: static files, private rooms, public rooms and feedback. Each phone is sent only its own players' cards.
+- `server.js`: static files, private rooms, public rooms, chat and feedback. Each phone is sent only its own players' cards.
 - `chat.js`, `blocklist.txt`: nicknames and the chat filter.
 - `test.js`: run with `npm test`.

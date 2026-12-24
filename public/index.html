@@ -176,9 +176,10 @@ dialog[open]{display:grid;gap:14px;animation:up .3s both cubic-bezier(.2,1.1,.3,
 .live #app{flex:none;min-height:0;max-height:62%}
 .live[data-phase=reveal] #app,.live[data-phase=pick] #app{max-height:84%}
 /* keyboard open: chatting keeps your word and the headline, giving a clue takes the whole screen */
-.typing:has(#msg:focus) main>:is(.grid,.board,.seats,.scores,.stage,.btn,.cloth,p:not(.strip)){display:none}
+.typing:has(#msg:focus) main>:is(.grid,.board,.seats,.scores,.stage,.btn,.cloth,.again,.foot,.know,p:not(.strip)){display:none}
 .typing:has(#word:focus) #app{max-height:none}.typing:has(#word:focus) #chat{display:none}
 .live header::after{display:none}
+.friends.live #app{max-height:58%}.live .foot{margin:auto -16px -12px;padding:14px 16px 10px;gap:8px}.live .pair .btn{font-size:clamp(17px,5.2vw,21px)}.live .nm{color:inherit}
 .live main{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 12px;gap:10px}.live main>*{flex:none}
 .live h2{font-size:27px}.live .btn{min-height:50px;font-size:21px;padding:8px 16px 12px}
 .live .grid>*{min-height:38px}.live .card{padding:18px 12px 14px;gap:8px;animation:none}.live .word{font-size:min(46px,calc((var(--page) - 92px)/var(--n)))}.live .card .av{--s:52px!important}
@@ -200,6 +201,10 @@ dialog[open]{display:grid;gap:14px;animation:up .3s both cubic-bezier(.2,1.1,.3,
 #quick{display:flex;gap:8px;overflow-x:auto;padding:4px 16px}#quick:empty{display:none}
 #quick button{flex:none;min-height:42px;border:0;border-radius:21px;background:var(--pane2);padding:4px 16px;font-weight:700;font-size:14px}
 #chat form{padding:8px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}#chat input{min-height:50px}#chat form .btn{min-height:50px;font-size:20px}
+/* friends' rooms: a tighter game half, so the arguing gets room */
+.friends .turn .av{--s:52px!important}.friends main{gap:8px}.friends main h2{font-size:23px}.friends main .soft{font-size:14px}
+.friends.live main .btn{min-height:42px;font-size:18px;padding:5px 8px 9px}.friends.live main .grid>*{min-height:30px;font-size:12px;padding:2px}.friends.live main .tile{min-height:46px}.friends.live main .pickme{min-height:64px}
+.friends.live .foot{padding:8px 16px 8px;gap:8px}.friends #chat input,.friends #chat form .btn{min-height:44px}.friends #quick button{min-height:36px}.friends #log{padding-block:6px;gap:5px}
 @media(min-width:860px){.live{flex-direction:row}.live #app{flex:1;max-height:none!important}.live #chat{flex:0 0 380px}}
 @media(max-height:700px){.hero{height:51svh}.card{padding-top:20px;gap:9px}.card .av{--s:62px!important}.cloth .grid>*{min-height:41px}}
 /* movement */
@@ -412,6 +417,7 @@ const rules = () => `<main id="s-rules"><h2>Cara main</h2><div class="steps">
   <div class="step"><div>${face(8, 58)}</div><p>Debat, terus voting. Kalau seri, yang kasih petunjuk pertama yang nentuin.</p></div>
   <div class="step"><div>${face(5, 58, { spy: true })}</div><p>Intel yang ketahuan boleh nebak kata rahasianya. Kalau katanya sempat diganti, semuanya harus ketebak. Sekali salah, tamat. Kalau mainnya bertiga, boleh salah sekali.</p></div></div>
   <h3>Topiknya nggak seru?</h3><p>Waktu milih topik, tap Kocok ulang. Host langsung dapat topik baru, yang lain butuh lebih dari setengah suara. Kalau kartunya udah dibagi, host masih bisa ganti topik.</p>
+  <h3>Chat buat ribut</h3><p>Kalau main di HP masing-masing, chat kebuka dari diskusi sampai hasil. Saling tuduh di situ. Kata yang ada di kartu nggak bisa diketik, dan chat dijeda waktu intel nebak.</p>
   <h3>Mode intel nggak sadar</h3><p>Semua dapat kata, tapi punya satu orang beda tipis dan nggak ada yang dikasih tahu. Intel nggak dapat tebakan terakhir.</p>
   ${STRANGERS ? '<h3>Main sama orang asing</h3><p>Dua mode itu gantian, dan semuanya pakai waktu. Nggak ada yang bisa ngetik kata yang ada di kartu, baik di petunjuk maupun chat.</p>' : ''}
   <h3>Poin</h3><table><tr><td>Intel lolos<td>Intel +2<tr><td>Ketahuan, tapi semua tebakannya benar<td>Intel +1<tr><td>Ketahuan dan salah tebak<td>Yang lain +2</table>
@@ -548,6 +554,12 @@ screens.over = screens.result;
 
 /* ---------- public rooms ---------- */
 // Everyone is on their own phone here, so cards stay open and the clock keeps things moving.
+// In a friends' room the chat opens for the arguing: from the discussion to the result.
+const TALK = ['discuss', 'vote', 'tie', 'guess', 'result', 'over'];
+function blame() {
+  if (V.r.outcome) return ['Tuh kan!', 'Udah gue bilang', 'Maaf udah nuduh', 'Wkwkwk'];
+  return [...here().filter(p => !p.mine && V.r.order.includes(p.id)).map(p => `${p.name} intelnya!`), 'Bukan gue!', 'Petunjuk lo aneh'];
+}
 const QUICK = {
   lobby: ['Halo semua!', 'Gas mulai', 'Ajak temen dong'],
   discuss: ['Gue warga!', 'Mencurigakan…', 'Jelasin petunjuk lo', 'Setuju', 'Bukan gue!'],
@@ -614,7 +626,9 @@ function hear(messages) {
   for (const m of messages) {
     if (m.n <= heard) continue;
     heard = m.n;
-    const own = P(m.from)?.mine, who = m.from && `${face(m.color, 22)}<button class="nm" data-u="who:${m.from}">${own ? 'Lo' : esc(m.name)}</button>`;
+    const own = P(m.from)?.mine, say = own ? 'Lo' : esc(m.name);
+    // Only strangers can be muted or reported, so only their names open anything.
+    const who = m.from && `${face(m.color, 22)}${V.open ? `<button class="nm" data-u="who:${m.from}">${say}</button>` : `<b class="nm">${say}</b>`}`;
     if (!m.sys && !m.clue && !own && !muted.has(m.from)) fresh = true;
     log.insertAdjacentHTML('beforeend', m.sys ? `<p class="sys">${esc(m.text)}</p>`
       : m.clue ? `<p class="clue">${who} bilang <b>${esc(m.text)}</b></p>`
@@ -694,11 +708,13 @@ function render() {
   else if (page === 'join' || inGame) h = bar() + joinForm();
   else h = home();
   h = (lost ? '<div class="bar" role="status">Koneksi putus. Nyambungin lagi…</div>' : '') + h;
-  document.body.classList.toggle('live', !!pub);
-  document.body.dataset.phase = pub ? V.phase : '';
-  $('chat').hidden = !pub;
-  if (pub) {
-    const quickies = (QUICK[V.phase] || []).map(t => `<button data-u="quick">${t}</button>`).join('');
+  const talk = pub || (seated && mode === 'room' && !aside() && !solo() && TALK.includes(V.phase));
+  document.body.classList.toggle('live', !!talk);
+  document.body.classList.toggle('friends', !!talk && !pub);
+  document.body.dataset.phase = talk ? V.phase : '';
+  $('chat').hidden = !talk;
+  if (talk) {
+    const quickies = (pub ? QUICK[V.phase] || [] : blame()).map(t => `<button data-u="quick">${esc(t)}</button>`).join('');
     if ($('quick').innerHTML !== quickies) $('quick').innerHTML = quickies;
     $('msg').disabled = V.phase === 'guess';
     $('msg').placeholder = V.phase === 'guess' ? 'Chat dijeda' : 'Tulis sesuatu';
@@ -796,7 +812,8 @@ function take(v) {
   if (!V || v.code !== V.code || v.rev >= V.rev) {
     if (V && (V.phase !== v.phase || V.round !== v.round)) { peek = holder = sheet = null; fact = 0; since = Date.now(); }
     if (mode === 'room' && myTurn(v) && !myTurn(V)) navigator.vibrate?.(80);
-    if (v.open && v.phase === 'reveal' && V?.phase !== 'reveal') $('msg').blur();   // a new card needs the screen
+    // A new card or a new turn needs the screen.
+    if (v.phase !== V?.phase && (v.open ? v.phase === 'reveal' : !TALK.includes(v.phase))) $('msg').blur();
     cue(V, v);
     V = v;
     if (v.r) recent = `${v.r.topic}, ${MODES[v.mode][0].toLowerCase()}, ${v.r.order.length} pemain, ronde ${v.round}, putaran ${v.r.lap}${v.r.from.length > 1 ? `, kata diganti ${v.r.from.length - 1}x` : ''}, ${mode === 'local' ? 'satu HP' : 'room'}`;
