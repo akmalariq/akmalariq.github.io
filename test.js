@@ -1,10 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { refuse, says, tidy, nickname } from './chat.js';
-import { TOPICS, PAIRS, CATS, MAX, newGame, resume, act, view, leave, expire, present } from './public/engine.js';
+import { TOPICS, PAIRS, CATS, MAX, LAPS, newGame, resume, act, view, leave, expire, present } from './public/engine.js';
 import { FACTS } from './public/facts.js';
+
+// The server writes feedback to a folder. Tests give it a throwaway one.
+const DATA = mkdtempSync(join(tmpdir(), 'sopointel-'));
+process.on('exit', () => rmSync(DATA, { recursive: true, force: true }));
+const env = more => ({ ...process.env, DATA, ...more });
 
 test('every topic has 16 different words, and every category has enough to choose from', () => {
   for (const t of TOPICS) assert.equal(new Set(t.words.map(w => w.toLowerCase())).size, 16, t.name);
@@ -37,9 +44,11 @@ const owner = (g, id) => g.players.find(p => p.id === id).client;
 const turnOf = g => view(g, 'nobody').r.turn;
 const lookAll = g => { for (const id of g.r.order) act(g, owner(g, id), { type: 'seen', id }); };
 const clueAll = g => { while (g.phase === 'clues') act(g, owner(g, turnOf(g)), { type: 'clue', id: turnOf(g), word: 'x' }); };
-function toVote(g) {
+// Plays the clues up to the vote. After the first lap, `more` says for each extra lap whether the word is swapped.
+function toVote(g, more = []) {
   act(g, 'p1', { type: 'start' });
   lookAll(g); clueAll(g);
+  for (const fresh of more) { act(g, 'p1', { type: 'more', fresh }); if (fresh) lookAll(g); clueAll(g); }
   act(g, 'p1', { type: 'vote-open' });
 }
 const voteAll = (g, target) => { for (const id of g.r.order) act(g, owner(g, id), { type: 'vote', id, for: id === target ? g.r.order.find(x => x !== id) : target }); };
@@ -50,27 +59,35 @@ test('scoring: escaped, stolen, caught', () => {
   assert.equal(g.r.outcome, 'escaped');
   assert.deepEqual(g.players.map(p => p.score), g.players.map(p => p.id === g.r.imp ? 2 : 0));
 
-  // A caught intel has to name the word of every lap.
+  // A caught intel who names the word gets a point.
   g = table(4); toVote(g); voteAll(g, g.r.imp);
   assert.equal(g.phase, 'guess');
   const say = word => act(g, owner(g, g.r.imp), { type: 'guess', word });
+  say(g.r.secrets[0]);
+  assert.equal(g.r.outcome, 'stolen');
+  assert.deepEqual(g.players.map(p => p.score), g.players.map(p => p.id === g.r.imp ? 1 : 0));
+
+  // One mistake is the end.
+  const wrong = () => [...Array(16).keys()].find(i => !g.r.secrets.includes(i) && !g.r.guesses.includes(i));
+  g = table(4); toVote(g); voteAll(g, g.r.imp);
+  say(wrong());
+  assert.equal(g.r.outcome, 'caught');
+  assert.deepEqual(g.players.map(p => p.score), g.players.map(p => p.id === g.r.imp ? 0 : 2));
+
+  // If the word was swapped, every word counts, in order.
+  g = table(4); toVote(g, [true]); voteAll(g, g.r.imp);
   say(g.r.secrets[0]);
   assert.equal(g.phase, 'guess', 'one down, one to go');
   assert.deepEqual(view(g, 'p1').r.named, [g.r.secrets[0]]);
   assert.throws(() => say(g.r.secrets[0]), /kata lain/, 'not the same word twice');
   say(g.r.secrets[1]);
   assert.equal(g.r.outcome, 'stolen');
-  assert.deepEqual(g.players.map(p => p.score), g.players.map(p => p.id === g.r.imp ? 1 : 0));
-
-  // The right words in the wrong order don't count.
-  g = table(4); toVote(g); voteAll(g, g.r.imp);
+  g = table(4); toVote(g, [true]); voteAll(g, g.r.imp);
   say(g.r.secrets[1]);
-  assert.equal(g.r.outcome, 'caught');
-  assert.deepEqual(g.players.map(p => p.score), g.players.map(p => p.id === g.r.imp ? 0 : 2));
+  assert.equal(g.r.outcome, 'caught', 'the right words in the wrong order');
 
   // With three players there are few clues to go on, so one mistake is allowed over the whole round.
-  g = table(3); toVote(g); voteAll(g, g.r.imp);
-  const wrong = () => [...Array(16).keys()].find(i => !g.r.secrets.includes(i) && !g.r.guesses.includes(i));
+  g = table(3); toVote(g, [true]); voteAll(g, g.r.imp);
   say(wrong());
   assert.equal(g.phase, 'guess');
   say(g.r.secrets[0]);
@@ -79,53 +96,59 @@ test('scoring: escaped, stolen, caught', () => {
   assert.deepEqual(g.players.map(p => p.score), g.players.map(p => p.id === g.r.imp ? 0 : 2));
 });
 
-test('every lap of clues has its own word, and starts with someone else', () => {
-  for (const laps of [1, 2, 3]) {
-    const g = table(5);
-    assert.throws(() => act(g, 'p2', { type: 'laps', n: laps }), /host/);
-    act(g, 'p1', { type: 'laps', n: laps });
-    act(g, 'p1', { type: 'start' });
-    assert.equal(new Set(g.r.secrets).size, laps, 'all different');
-    for (const id of g.r.order) assert.deepEqual(view(g, owner(g, id)).r.cards[id], id === g.r.imp ? { imp: true } : { secrets: g.r.secrets });
+test('the secret word stays from lap to lap, and every lap starts with someone else', () => {
+  for (const mode of ['classic', 'blind']) {
+    const g = table(5); act(g, 'p1', { type: 'mode', mode }); act(g, 'p1', { type: 'start' });
+    const cards = () => g.r.order.map(id => view(g, owner(g, id)).r.cards[id]), dealt = cards(), first = [];
+    assert.equal(g.r.secrets.length, 1);
+    assert.throws(() => act(g, 'p1', { type: 'more' }), /lanjut/, 'not before the clues');
     lookAll(g);
-    const first = [];
-    for (let i = 0; g.phase === 'clues'; i++) {
-      const v = view(g, 'p1').r;
-      assert.equal(v.lap, Math.floor(i / 5) + 1);
-      if (i % 5 === 0) first.push(v.turn);
-      assert.throws(() => act(g, owner(g, g.r.order.find(id => id !== v.turn)), { type: 'clue', id: g.r.order.find(id => id !== v.turn), word: 'x' }), /giliran/);
-      act(g, owner(g, v.turn), { type: 'clue', id: v.turn, word: 'x' });
+    for (let n = 1; n <= LAPS; n++) {
+      assert.equal(g.phase, 'clues');
+      assert.throws(() => act(g, 'p1', { type: 'more' }), /lanjut/, 'not in the middle of a lap');
+      first.push(turnOf(g));
+      const early = g.r.order.find(id => id !== turnOf(g));
+      assert.throws(() => act(g, owner(g, early), { type: 'clue', id: early, word: 'x' }), /giliran/);
+      assert.equal(view(g, 'p2').r.lap, n);
+      clueAll(g);
+      assert.equal(g.phase, 'discuss', 'every lap stops for the host to choose');
+      assert.equal(view(g, 'p2').r.lap, n);
+      assert.equal(g.r.clues.length, 5 * n);
+      for (const id of g.r.order) assert.equal(g.r.clues.filter(c => c.id === id).length, n, 'everyone gets one a lap');
+      assert.throws(() => act(g, 'p2', { type: 'more' }), /host/);
+      if (n < LAPS) act(g, 'p1', { type: 'more' });
     }
-    assert.equal(g.r.clues.length, 5 * laps);
-    for (const id of g.r.order) assert.equal(g.r.clues.filter(c => c.id === id).length, laps, 'everyone gets one a lap');
-    assert.deepEqual(first, g.r.order.slice(0, laps));
+    assert.deepEqual(cards(), dealt, 'the same cards all along');
+    assert.deepEqual(first, g.r.order.slice(0, LAPS));
+    for (const fresh of [false, true]) assert.throws(() => act(g, 'p1', { type: 'more', fresh }), /cukup/);
   }
-  const g = table(3);
-  for (const n of [0, 4, '2', null]) { act(g, 'p1', { type: 'laps', n }); assert.equal(g.laps, 2); }
 });
 
-test('the host can ask for one more lap, up to three', () => {
-  let g = table(4); act(g, 'p1', { type: 'start' }); lookAll(g);
-  assert.throws(() => act(g, 'p1', { type: 'more' }), /lanjut/, 'not in the middle of one');
-  clueAll(g);
-  assert.throws(() => act(g, 'p2', { type: 'more' }), /host/);
-  const had = [...g.r.secrets];
-  act(g, 'p1', { type: 'more' });
-  assert.equal(g.phase, 'reveal', 'there is a new word to look at');
-  assert.equal(g.r.secrets.length, 3); assert.deepEqual(g.r.secrets.slice(0, 2), had); assert.equal(new Set(g.r.secrets).size, 3);
-  lookAll(g);
-  assert.equal(view(g, 'p1').r.lap, 3);
-  clueAll(g);
-  assert.equal(g.phase, 'discuss'); assert.equal(g.r.clues.length, 12);
-  assert.throws(() => act(g, 'p1', { type: 'more' }), /cukup/);
-
-  // When nobody knows who the intel is, the words stay the same and the clues carry straight on.
-  g = table(4); act(g, 'p1', { type: 'mode', mode: 'blind' }); act(g, 'p1', { type: 'laps', n: 1 }); act(g, 'p1', { type: 'start' }); lookAll(g); clueAll(g);
-  const card = view(g, 'p2').r.cards;
-  act(g, 'p1', { type: 'more' });
-  assert.equal(g.phase, 'clues'); assert.deepEqual(view(g, 'p2').r.cards, card);
-  clueAll(g);
-  assert.equal(g.r.clues.length, 8);
+test('the host can swap the secret word at the end of any lap', () => {
+  for (const mode of ['classic', 'blind']) for (const plan of [[true], [false, true], [true, false], [true, true]]) {
+    const g = table(4); act(g, 'p1', { type: 'mode', mode }); act(g, 'p1', { type: 'start' }); lookAll(g); clueAll(g);
+    const topic = g.r.topic, imp = g.r.imp, from = [1];
+    assert.throws(() => act(g, 'p2', { type: 'more', fresh: true }), /host/);
+    plan.forEach((fresh, i) => {
+      act(g, 'p1', { type: 'more', fresh });
+      assert.equal(g.phase, fresh ? 'reveal' : 'clues', 'a new word has to be looked at first');
+      if (fresh) { from.push(i + 2); assert.throws(() => act(g, 'p2', { type: 'clue', id: 2, word: 'x' }), /lanjut/); lookAll(g); }
+      assert.equal(view(g, 'p1').r.lap, i + 2);
+      assert.deepEqual(view(g, 'p3').r.from, from);
+      clueAll(g);
+    });
+    assert.equal(g.r.topic, topic); assert.equal(g.r.imp, imp, 'still the same intel');
+    const n = from.length, views = g.r.order.map(id => view(g, owner(g, id)).r.cards[id]), warga = views.filter((_, i) => g.r.order[i] !== imp), spy = views[g.r.order.indexOf(imp)];
+    assert.equal(new Set(warga.map(c => JSON.stringify(c))).size, 1, 'the warga hold the same words');
+    if (mode === 'classic') { assert.deepEqual(spy, { imp: true }); assert.equal(new Set(warga[0].secrets).size, n); }
+    else {
+      assert.equal(new Set([...warga[0].words, ...spy.words]).size, 2 * n);
+      warga[0].words.forEach((w, i) => assert.ok(PAIRS.some(p => p.cat === PAIRS[topic].cat && p.words.includes(w) && p.words.includes(spy.words[i])), 'each pair belongs together, in the same category'));
+    }
+    act(g, 'p1', { type: 'vote-open' }); voteAll(g, g.r.order.find(i => i !== imp));
+    const end = view(g, 'p1').r;
+    assert.equal(end.answers.length, n); assert.equal(end.decoys.length, mode === 'blind' ? n : 0);
+  }
 });
 
 test('a tie goes to the dealer, and the game ends at five points', () => {
@@ -154,7 +177,7 @@ test('no phone is told another phone’s secret', () => {
 });
 
 test('rooms over http', async t => {
-  const port = 3999, s = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT: port } });
+  const port = 3999, s = spawn(process.execPath, ['server.js'], { env: env({ PORT: port }) });
   t.after(() => s.kill());
   await new Promise(r => s.stdout.once('data', r));
   const post = async (path, d) => { const r = await fetch(`http://127.0.0.1:${port}/api/${path}`, { method: 'POST', body: JSON.stringify(d) }); return { status: r.status, ...await r.json() }; };
@@ -164,7 +187,7 @@ test('rooms over http', async t => {
   assert.deepEqual(await file('/art.js'), [200, 'text/javascript; charset=utf-8']);
   assert.deepEqual(await file('/fonts/lettering.woff2'), [200, 'font/woff2']);
   assert.deepEqual(await file('/share.jpg'), [200, 'image/jpeg']);
-  for (const path of ['/server.js', '/blocklist.txt', '/../server.js', '/%2e%2e/server.js', '/fonts/', '/fonts']) assert.equal((await file(path))[0], 404, path);
+  for (const path of ['/server.js', '/blocklist.txt', '/../server.js', '/%2e%2e/server.js', '/fonts/', '/fonts', '/data/key.txt', '/key.txt', '/feedback.jsonl']) assert.equal((await file(path))[0], 404, path);
 
   const room = await post('create', { token: A, name: 'Ana' });
   const waiting = post('poll', { token: A, code: room.code, rev: room.rev });
@@ -340,6 +363,10 @@ test('a game saved by an older version keeps its players and scores', () => {
   act(g, 'local', { type: 'add', name: 'Dewi' }); act(g, 'local', { type: 'start' }); act(g, 'local', { type: 'pick', n: 0 });
   assert.equal(g.phase, 'reveal');
   assert.equal(resume(g), g, 'a current game carries on untouched');
+  // The last version gave every lap its own word. A round saved halfway through one of those starts over too.
+  const mid = resume({ edition: 3, host: 'local', open: false, rev: 9, phase: 'clues', mode: 'classic', laps: 2, cats: [], choose: 'vote', nextId: 4, round: 1, used: [3], usedPairs: [], dealer: 1, pick: null,
+    players: old.players, r: { blind: false, laps: 2, topic: 3, secrets: [4, 9], imp: 2, order: [1, 2, 3], seen: [1, 2, 3], clues: [{ id: 1, word: 'x' }], ready: [], votes: {}, tied: [], accused: null, named: 0, guesses: [], left: 2, outcome: null, points: {} } });
+  assert.equal(mid.phase, 'lobby'); assert.deepEqual(mid.players.map(p => p.score), [2, 4, 0]);
 });
 
 test('blind mode: similar words, and nobody is told who the intel is', () => {
@@ -348,13 +375,12 @@ test('blind mode: similar words, and nobody is told who the intel is', () => {
     const views = g.r.order.map(id => view(g, owner(g, id)));
     const shape = v => JSON.stringify({ ...v.r, cards: Object.keys(Object.values(v.r.cards)[0]) });
     assert.equal(new Set(views.map(shape)).size, 1, 'the intel’s phone gets nothing different but the word');
-    for (const k of ['imp', 'secrets', 'answers', 'decoy', 'words']) assert.equal(views[0].r[k], undefined, k);
+    for (const k of ['imp', 'secrets', 'answers', 'decoys', 'words']) assert.equal(views[0].r[k], undefined, k);
     assert.ok(Object.values(CATS).includes(views[0].r.topic), 'only the category is shown');
-    const got = views.map(v => Object.values(v.r.cards)[0].word), imp = g.r.imp;
+    const got = views.map(v => Object.values(v.r.cards)[0].words[0]), imp = g.r.imp;
     assert.equal(new Set(got).size, 2);
     assert.equal(got.filter(w => w === got[g.r.order.indexOf(imp)]).length, 1);
     lookAll(g); clueAll(g);
-    assert.equal(g.r.clues.length, 8, 'two laps');
     act(g, 'p1', { type: 'vote-open' });
     voteAll(g, caught ? imp : g.r.order.find(i => i !== imp));
     assert.equal(g.phase, 'result');
@@ -462,7 +488,7 @@ test('the chat filter', () => {
 
 test('rooms with strangers are closed, and not offered, unless switched on', async t => {
   for (const [port, PUBLIC] of [[3996, ''], [3997, 'on']]) {
-    const s = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT: port, PUBLIC } }), at = `http://127.0.0.1:${port}`;
+    const s = spawn(process.execPath, ['server.js'], { env: env({ PORT: port, PUBLIC }) }), at = `http://127.0.0.1:${port}`;
     t.after(() => s.kill());
     await new Promise(r => s.stdout.once('data', r));
     const on = PUBLIC === 'on', body = JSON.stringify({ token: 'a'.repeat(32), name: 'Ana' });
@@ -474,7 +500,7 @@ test('rooms with strangers are closed, and not offered, unless switched on', asy
 });
 
 test('strangers: matched together, moved along by the clock, chat, reports', async t => {
-  const port = 3998, s = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT: port, PACE: '0.05', PUBLIC: 'on' } });
+  const port = 3998, s = spawn(process.execPath, ['server.js'], { env: env({ PORT: port, PACE: '0.05', PUBLIC: 'on' }) });
   let log = '';
   s.stdout.on('data', d => { log += d; });
   t.after(() => s.kill());
@@ -555,8 +581,8 @@ test('strangers: matched together, moved along by the clock, chat, reports', asy
   t.after(() => others.forEach(p => clearInterval(p.keen)));
   await watcher.until(v => v.round === 2, 'the next round');
   assert.equal(watcher.v.mode, 'blind');
-  await late.until(v => v.r?.cards[late.me.id]?.word, 'the latecomer gets a word');
-  assert.match((await late.say(`punya gue ${late.v.r.cards[late.me.id].word}`)).error, /kata rahasia lo/);
+  await late.until(v => v.r?.cards[late.me.id]?.words, 'the latecomer gets a word');
+  assert.match((await late.say(`punya gue ${late.v.r.cards[late.me.id].words[0]}`)).error, /kata rahasia lo/);
 
   // A phone that goes dark loses its seat after a while. Leaving frees it at once.
   const dark = others.find(p => p !== watcher && p !== late && p.me), darkName = dark.me.name;
@@ -567,4 +593,45 @@ test('strangers: matched together, moved along by the clock, chat, reports', asy
   await late.act({ type: 'leave' });
   assert.equal(late.me, undefined);
   assert.ok(!JSON.stringify(watcher.v).includes(late.token));
+});
+
+test('feedback is kept without a trace of who wrote it, and only the key opens it', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'sopointel-fb-')), at = 'http://127.0.0.1:3995';
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const boot = async more => { const s = spawn(process.execPath, ['server.js'], { env: env({ PORT: 3995, DATA: join(dir, 'box'), ...more }) }); t.after(() => s.kill()); await new Promise(r => s.stdout.once('data', r)); return () => new Promise(r => { s.once('exit', r); s.kill(); }); };
+  const post = async (path, d, ip = '203.0.113.7') => { const r = await fetch(`${at}/api/${path}`, { method: 'POST', headers: { 'cf-connecting-ip': ip }, body: JSON.stringify(d) }); return { status: r.status, ...await r.json() }; };
+  let stop = await boot();
+  const key = readFileSync(join(dir, 'box', 'key.txt'), 'utf8').trim(), file = join(dir, 'box', 'feedback.jsonl');
+  assert.ok(key.length >= 20); assert.equal(statSync(join(dir, 'box', 'key.txt')).mode & 0o77, 0, 'other users on the server can’t read the key');
+  assert.deepEqual((await post('masukan', { key })).all, []);
+
+  const token = 'c'.repeat(32);
+  assert.deepEqual(await post('feedback', { token, rate: 3, text: '  Topik\u202E warteg\nseru!  ', about: 'Warteg, intel sadar, 5 pemain' }), { status: 200, ok: true });
+  assert.equal((await post('feedback', { rate: 1 })).status, 200, 'a rating alone will do');
+  assert.equal((await post('feedback', { text: 'x'.repeat(900) })).status, 200, 'or just words');
+  for (const bad of [{}, { rate: 9 }, { rate: '3' }, { text: '   ' }, null]) assert.equal((await post('feedback', bad)).status, 400, JSON.stringify(bad));
+  const saved = readFileSync(file, 'utf8');
+  assert.ok(!saved.includes(token) && !saved.includes('203.0.113.7'), 'no phone token, no address');
+  for (const line of saved.trim().split('\n')) assert.deepEqual(Object.keys(JSON.parse(line)), ['at', 'rate', 'text', 'about']);
+
+  const { all } = await post('masukan', { key });
+  assert.deepEqual(all.map(f => [f.rate, f.text.length]), [[0, 600], [1, 0], [3, 18]], 'newest first');
+  assert.equal(all[2].text, 'Topik warteg seru!'); assert.ok(Date.now() - Date.parse(all[2].at) < 60_000);
+  for (const wrong of [undefined, '', 'x', key.slice(1), key + 'x', key.toLowerCase() + '!', [key], { key }]) { const r = await post('masukan', { key: wrong }); assert.ok(Array.isArray(wrong) || r.status === 403, String(wrong)); }
+  const page = await fetch(at + '/masukan'); assert.equal(page.status, 200); assert.ok(!(await page.text()).includes(key));
+
+  // One address can't flood it, and a broken line doesn't hide the rest.
+  for (let i = 0; i < 30; i++) await post('feedback', { rate: 2 }, '203.0.113.8');
+  assert.equal((await post('feedback', { rate: 2 }, '203.0.113.8')).status, 429); assert.equal((await post('feedback', { rate: 2 }, '203.0.113.9')).status, 200);
+  writeFileSync(file, readFileSync(file, 'utf8') + '{"at":\n'); assert.ok((await post('masukan', { key })).all.length > 3);
+  // It survives a restart, key included, and stops before it fills the disk.
+  await stop(); stop = await boot();
+  assert.ok((await post('masukan', { key })).all.length > 3);
+  writeFileSync(file, 'x'.repeat(2_000_001)); assert.equal((await post('feedback', { rate: 3 })).status, 503);
+
+  // If the folder can't be written to, the player is told, and the game goes on.
+  await stop(); writeFileSync(join(dir, 'flat'), ''); await boot({ DATA: join(dir, 'flat', 'box') });
+  const lost = await post('feedback', { rate: 3 }); assert.equal(lost.status, 500); assert.match(lost.error, /gagal kesimpen/); assert.ok(!lost.error.includes(dir));
+  assert.equal((await post('masukan', { key: '' })).status, 403, 'no key means closed, not open');
+  assert.equal((await post('create', { token, name: 'Ana' })).status, 200);
 });

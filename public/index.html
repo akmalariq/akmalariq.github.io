@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Sopo Intel</title>
-<meta name="claude:search" content="Game kata buat 3 sampai 10 orang, dalam bahasa Indonesia santai. Semua pemain tahu kata rahasianya kecuali intelnya, yang harus pura-pura tahu. Pemain kasih petunjuk satu kata, dua putaran, saling curiga, lalu voting. Topiknya soal Jakarta, budaya pop, meme, horor lokal, sejarah, dan daerah, dan tiap ronde ada fakta uniknya. Bisa dimainkan di satu HP. Pemainnya jadi hewan seperti ayam, domba, sapi, dan kura-kura. Intelnya bapak berkumis pakai topi hijau. Tampilannya spanduk di malam hari. Mirip impostor atau social deduction game.">
+<meta name="claude:search" content="Game kata buat 3 sampai 10 orang, dalam bahasa Indonesia santai. Semua pemain tahu kata rahasianya kecuali intelnya, yang harus pura-pura tahu. Pemain gantian kasih petunjuk satu kata, saling curiga, lalu voting. Tiap putaran kelar, host boleh ganti katanya. Topiknya soal Jakarta, budaya pop, meme, horor lokal, sejarah, dan daerah, dan tiap ronde ada fakta uniknya. Bisa dimainkan di satu HP. Pemainnya jadi hewan seperti ayam, domba, sapi, dan kura-kura. Intelnya bapak berkumis pakai topi hijau. Tampilannya spanduk di malam hari. Mirip impostor atau social deduction game.">
 <meta name="description" content="Ada intel nyamar di tongkrongan lo. Game kata buat 3–10 orang, di satu HP atau HP masing-masing.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sopo Intel">
@@ -29,7 +29,7 @@ body{margin:0;background:var(--night);color:var(--text);font:500 16px/1.5 Jakart
 h1,h2,h3{font:400 30px/1.05 Sopo,Impact,sans-serif;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 h2{font-size:clamp(33px,9.2vw,44px)}h3{font-size:25px}
 p{margin:0;text-wrap:pretty}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -46,10 +46,13 @@ main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:40px 18px 0;display
 .link{min-height:44px;border:0;background:none;padding:0 8px;color:var(--soft);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .ic{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .icon{width:46px;height:46px;border:0;border-radius:50%;background:none;display:grid;place-items:center}
-input{width:100%;min-height:56px;border:2px solid var(--pane2);border-radius:14px;background:var(--deep);padding:10px 16px;font-size:18px;font-weight:700}
-input::placeholder{color:#7fa79d;font-weight:500}input:focus{outline:0;border-color:var(--glow)}
+input,textarea{width:100%;min-height:56px;border:2px solid var(--pane2);border-radius:14px;background:var(--deep);padding:10px 16px;font-size:18px;font-weight:700}
+:is(input,textarea)::placeholder{color:#7fa79d;font-weight:500;opacity:1}:is(input,textarea):focus{outline:0;border-color:var(--glow)}
+textarea{display:block;min-height:150px;padding:14px 16px;line-height:1.4;font-weight:500;resize:none}
 form{display:flex;gap:10px}form .btn{width:auto;flex:none}form.col{flex-direction:column;gap:16px}form.col .btn{width:100%}
 label{display:grid;gap:6px;font-weight:700}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 6px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
 /* top bar, with a string of lights under it */
 header{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(4px + env(safe-area-inset-top)) 8px 0}
 header b{font:400 23px/1 Sopo,Impact,sans-serif}header>:last-child{justify-self:end;display:flex}
@@ -62,7 +65,7 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;p
 .home main{flex:none;padding-top:6px;gap:14px;position:relative}
 .home .foot{position:static;background:none;padding-top:0}
 .home .lead{font-size:18px;font-weight:700;line-height:1.4;text-align:center;text-wrap:balance}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pair .btn{font-size:clamp(20px,6.2vw,24px);padding-inline:8px}
+.pair{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pair .btn{font-size:clamp(20px,6.2vw,24px);padding-inline:8px}
 .bubble{position:absolute;left:50%;top:72%;translate:-50%;background:#fff8e6;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 16px;font:400 24px/1.1 Sopo,Impact,sans-serif;white-space:nowrap;animation:pop .3s both}
 .bubble::before{content:"";position:absolute;left:44%;top:-11px;width:18px;height:18px;rotate:45deg;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(#0b2a2c00,var(--night));pointer-events:none}
@@ -79,8 +82,6 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;p
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opt{border:0;border-radius:14px;background:var(--pane);padding:12px 14px;text-align:left;display:grid;gap:2px;align-content:start}
 .opt small{display:block;color:var(--soft);font-weight:700;font-size:14px}.opt b{font:400 21px/1.1 Sopo,Impact,sans-serif}
-.laps{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;font-weight:700;font-size:15px;line-height:1.3}
-.seg{display:flex;gap:6px}.seg button{width:46px;min-height:46px;border:0;border-radius:12px;background:var(--pane2);font:400 23px/1 Sopo,Impact,sans-serif}.seg [aria-pressed=true]{background:var(--glow);color:var(--ink)}
 /* the painted cloth: codes, topics and secret cards */
 .cloth{position:relative;width:100%;color:var(--ink);background:radial-gradient(90% 90% at 50% 18%,#fff6da,#ffe3a1 55%,#f8b95c);border:3px solid var(--ink);border-radius:4px;padding:26px 28px 24px;text-align:center;box-shadow:0 0 70px #ffb54a42;display:grid;gap:12px;justify-items:center;align-content:center}
 .cloth::before{content:"";position:absolute;inset:8px;border:3px solid var(--teal);border-radius:2px;pointer-events:none}
@@ -252,7 +253,7 @@ main>.foot.foot.foot{animation-name:show}   /* sliding it up would make the page
 <div id="say" role="status" aria-live="polite"></div>
 
 <script type="module">
-import { newGame, resume, act, view, MIN, MAX, TARGET, CATS } from './engine.js';
+import { newGame, resume, act, view, MIN, MAX, TARGET, LAPS, CATS } from './engine.js';
 import { scene, intel, animal, face, COLORS, FACES, IC, CROWN, BULB } from './art.js';
 import { FACTS } from './facts.js';
 import { sound, sfx } from './sfx.js';
@@ -279,7 +280,7 @@ let mode = null;            // null, 'local' or 'room'
 let game = null;            // full state, one-phone play only
 let V = null;               // what this phone may see
 let code = null;
-let page = 'home';          // home, host, join, gate (public rooms), rules
+let page = 'home';          // home, host, join, gate (public rooms), rules, feedback
 let sheet = null;           // open panel: mode, topik, seat:3 or who:3
 let holder = null;          // who has confirmed they are holding the phone
 let peek = null;            // player whose card is open
@@ -290,6 +291,8 @@ let ends = 0;               // when the clock on this step runs out
 let heard = 0;              // last chat message received
 let since = 0;              // when this step began
 let fact = 0;               // which bit of trivia is showing
+let recent = '';            // the last round played, in words, to go with feedback
+let rate = 0, draft = '';   // feedback not sent yet
 const muted = new Set();
 
 /* ---------- helpers ---------- */
@@ -315,13 +318,13 @@ const paint = (w, cls = 'word', room = 104, least = 42) => {
 };
 // What a caught intel has to do next.
 const quest = () => {
-  const { named, left, laps } = V.r;
-  const what = laps === 1 ? 'tebak kata rahasianya buat nyolong 1 poin.' : named.length ? `sekarang tebak kata putaran ${named.length + 1}.` : `tebak kata putaran 1. Harus bener ${laps === 2 ? 'keduanya' : 'semuanya'} buat nyolong 1 poin.`;
+  const { named, left, from } = V.r;
+  const what = from.length === 1 ? 'tebak kata rahasianya buat nyolong 1 poin.' : named.length ? `sekarang tebak kata nomor ${named.length + 1}.` : `tebak kata nomor 1. Harus bener ${from.length === 2 ? 'keduanya' : 'semuanya'} buat nyolong 1 poin.`;
   return `${what} ${left > 1 ? 'Boleh salah sekali.' : 'Sekali salah, tamat.'}`;
 };
 // The clues that were about the word being guessed, for an intel who has lost track.
 const hints = () => {
-  const n = V.r.order.length, at = V.r.named.length, list = V.r.clues.slice(at * n, at * n + n).filter(c => c.word && c.id !== V.r.imp);
+  const list = told().filter(c => c.word && c.id !== V.r.imp && c.nr === V.r.named.length + 1);
   return list.length ? `<div class="hints">${list.map(c => `<span>${esc(c.word)}</span>`).join('')}</div>` : '';
 };
 const waiting = ids => `<p class="soft">Nunggu ${names(ids)}.</p>`;
@@ -329,12 +332,14 @@ const grid = (o = {}) => `<div class="grid ${o.tap != null ? 'wait' : ''}">${V.r
   const n = o.hit?.indexOf(i) ?? -1, state = n >= 0 ? 'hit' : o.miss?.includes(i) ? 'miss' : '', at = `class="${state}" ${n >= 0 && o.hit.length > 1 ? `data-n="${n + 1}"` : ''} style="--n:${wide(w, '700 $ Jakarta').toFixed(2)}"`;
   return o.tap ? `<button ${at} ${state ? 'disabled' : ''} data-a='{"type":"guess","word":${i}}'>${esc(w)}</button>` : `<div ${at}>${esc(w)}</div>`;
 }).join('')}</div>`;
-// What a player has said so far. When every lap has its own word, the clues are numbered by lap.
-const numbered = () => V.r.laps > 1 && !V.r.blind;
-const said = (id, lap) => V.r.clues.map((c, i) => ({ ...c, lap: Math.floor(i / V.r.order.length) + 1 })).filter(c => c.id === id && (!lap || c.lap === lap));
+// Every clue so far, with its lap and which secret word it was about. Clues get a number once the word has been swapped.
+const wordOn = lap => V.r.from.filter(f => f <= lap).length;
+const told = () => V.r.clues.map((c, i) => { const lap = Math.floor(i / V.r.order.length) + 1; return { ...c, lap, nr: wordOn(lap) }; });
+const numbered = () => V.r.from.length > 1;
+const said = (id, lap) => told().filter(c => c.id === id && (!lap || c.lap === lap));
 const clues = id => said(id).map((c, i, all) => {
   const text = (c.word || (c.skip ? '–' : 'udah disebut')) + (!numbered() && all[i + 1] ? ',' : '');
-  return `<span class="${numbered() ? 'nth' : ''}" style="--n:${wide(text, '$ Sopo').toFixed(2)}">${numbered() ? `<i class="num">${c.lap}</i>` : ''}${esc(text)}</span>`;
+  return `<span class="${numbered() ? 'nth' : ''}" style="--n:${wide(text, '$ Sopo').toFixed(2)}">${numbered() ? `<i class="num">${c.nr}</i>` : ''}${esc(text)}</span>`;
 }).join(' ');
 // A long word goes under the picture instead of beside it.
 const roomy = id => said(id).some(c => c.word && wide(c.word + ',', '$ Sopo') * 21 > (Math.min(innerWidth, 520) - 44) / 2 - (numbered() ? 99 : 74)) ? 'roomy' : '';
@@ -346,9 +351,8 @@ const MODES = {
 const swappable = () => ['reveal', 'clues', 'discuss'].includes(V.phase);
 const topicLabel = () => !V.cats.length ? 'Campur semua' : V.cats.length === 1 ? CATS[V.cats[0]] : `${V.cats.length} kategori`;
 const setup = () => V.host
-  ? `<div class="opts">${[['mode', 'Mode', MODES[V.mode][0]], ['topik', 'Topik', topicLabel()]].map(([k, t, v]) => `<button class="opt" data-u="sheet:${k}"><small>${t}</small><b>${esc(v)}</b></button>`).join('')}
-      <div class="opt laps"><span><small>Putaran petunjuk</small>${V.laps === 1 ? 'Sekali aja' : V.mode === 'blind' ? 'Katanya tetap sama' : 'Tiap putaran, katanya ganti'}</span><span class="seg">${[1, 2, 3].map(n => `<button id="l-${n}" aria-pressed="${V.laps === n}" aria-label="${n} putaran" data-a='{"type":"laps","n":${n}}'>${n}</button>`).join('')}</span></div></div>`
-  : `<p class="soft">Mode: ${MODES[V.mode][0]}. Topik: ${esc(topicLabel())}. Petunjuk: ${V.laps} putaran.</p>`;
+  ? `<div class="opts">${[['mode', 'Mode', MODES[V.mode][0]], ['topik', 'Topik', topicLabel()]].map(([k, t, v]) => `<button class="opt" data-u="sheet:${k}"><small>${t}</small><b>${esc(v)}</b></button>`).join('')}</div>`
+  : `<p class="soft">Mode: ${MODES[V.mode][0]}. Topik: ${esc(topicLabel())}.</p>`;
 
 const sheets = {
   mode: () => `<h2>Mode</h2><div class="modes">${Object.entries(MODES).map(([k, [t, d]]) => `<button id="m-${k}" aria-pressed="${V.mode === k}" data-a='{"type":"mode","mode":"${k}"}'>${face(k === 'blind' ? 5 : 0, 62, { spy: k === 'classic' })}<span><b>${t}</b>${d}</span></button>`).join('')}</div>${ui('Oke', 'shut')}`,
@@ -374,7 +378,7 @@ const home = () => `<div class="home">${speaker()}<button class="hero" data-u="p
   <p class="lead">Ada intel nyamar di tongkrongan lo. Semua tahu kata rahasianya, kecuali dia.</p>
   ${unfinished() ? ui('Lanjutin game tadi', 'resume') : ''}
   ${ui('Main di satu HP', 'local', unfinished() ? 'btn alt' : 'btn')}<div class="pair">${ui('Bikin room', 'host', 'btn alt')}${ui('Gabung room', 'join', 'btn alt')}</div>${STRANGERS ? ui('Main sama orang asing', 'gate', 'btn alt') : ''}
-  ${foot(ui('Cara main', 'rules', 'link'))}</main></div>`;
+  ${foot(`<div class="links">${ui('Cara main', 'rules', 'link')}${ui('Kasih masukan', 'feedback', 'link')}</div>`)}</main></div>`;
 
 const hostForm = () => `<main id="s-host"><h2>Bikin room</h2><p class="soft">Buat main di HP masing-masing. Lo dapat kode buat dibagiin. Yang nggak bawa HP bisa numpang di HP lo.</p>
   <form id="f-host" class="col" data-f="host"><label>Nama lo<input id="hname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Buka room</button></form></main>`;
@@ -387,6 +391,13 @@ const joinForm = () => {
   <label>Nama lo<input id="jname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Masuk</button></form></main>`;
 };
 
+// What players think of the game. Only the answers and the last round go along, never a name.
+const RATES = [[3, 'Seru banget'], [2, 'Lumayan'], [1, 'Kurang']];
+const feedback = () => `<main id="s-feedback"><div><h2>Kasih masukan</h2><p class="soft">Biar Sopo Intel makin seru. Nggak pakai nama, jadi jujur aja.</p></div>
+  <form id="f-feedback" class="col" data-f="feedback"><fieldset><legend>Seru nggak?</legend><div class="chips">${RATES.map(([n, t]) => `<button type="button" id="rate-${n}" aria-pressed="${rate === n}" data-u="rate:${n}">${t}</button>`).join('')}</div></fieldset>
+  <label>Ada saran?<textarea id="ftext" maxlength="600" placeholder="Topik yang kurang, kata yang kegampangan, yang error, apa aja">${esc(draft)}</textarea></label><button class="btn">Kirim</button></form>
+  <p class="soft">${recent ? `Info ronde terakhir ikut kekirim: ${esc(recent)}.` : 'Yang kekirim cuma jawaban lo.'}</p></main>`;
+
 const gate = () => `<main id="s-gate"><h2>Main sama orang asing</h2>
   <p>Lo masuk room isi maksimal ${MAX} orang dan ngobrol lewat chat.${!crowd ? '' : !crowd.open ? ' <b>Room publik lagi ditutup.</b>' : crowd.people ? ` Sekarang ada ${crowd.people} orang di room publik.` : ' Sekarang belum ada siapa-siapa, jadi lo yang pertama.'}</p>
   <div class="steps"><div class="step">${face(3, 56)}<p>Lo dapat nama samaran. Jangan sebar nama asli, nomor, atau akun lo.</p></div>
@@ -397,11 +408,11 @@ const gate = () => `<main id="s-gate"><h2>Main sama orang asing</h2>
 const rules = () => `<main id="s-rules"><h2>Cara main</h2><div class="steps">
   <div class="step"><div class="lamps"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><p>Semua dapat 16 kata yang sama, dan yang sebaris mirip-mirip. Kata rahasianya ditandai, kecuali di kartu intel.</p></div>
   <div class="step"><div>${face(1, 58)}<span class="says">mbee</span></div><p>Gantian kasih satu kata petunjuk. Terlalu jelas, intel jadi tahu. Terlalu ngambang, lo yang dicurigai.</p></div>
-  <div class="step"><div class="nums"><i class="num">1</i><i class="num">2</i></div><p>Biasanya petunjuknya dua putaran, dan tiap putaran kata rahasianya ganti. Jumlahnya bisa diatur sebelum main.</p></div>
+  <div class="step"><div class="nums"><i class="num">1</i><i class="num">2</i></div><p>Tiap satu putaran kelar, host milih: lanjut pakai kata yang sama, ganti kata, atau langsung voting. Maksimal tiga putaran.</p></div>
   <div class="step"><div>${face(8, 58)}</div><p>Debat, terus voting. Kalau seri, yang kasih petunjuk pertama yang nentuin.</p></div>
-  <div class="step"><div>${face(5, 58, { spy: true })}</div><p>Intel yang ketahuan boleh nebak kata di tiap putaran. Sekali salah, tamat. Kalau mainnya bertiga, boleh salah sekali.</p></div></div>
+  <div class="step"><div>${face(5, 58, { spy: true })}</div><p>Intel yang ketahuan boleh nebak kata rahasianya. Kalau katanya sempat diganti, semuanya harus ketebak. Sekali salah, tamat. Kalau mainnya bertiga, boleh salah sekali.</p></div></div>
   <h3>Topiknya nggak seru?</h3><p>Waktu milih topik, tap Kocok ulang. Host langsung dapat topik baru, yang lain butuh lebih dari setengah suara. Kalau kartunya udah dibagi, host masih bisa ganti topik.</p>
-  <h3>Mode intel nggak sadar</h3><p>Semua dapat kata, tapi punya satu orang beda tipis dan nggak ada yang dikasih tahu. Katanya tetap sama di semua putaran, dan intel nggak dapat tebakan terakhir.</p>
+  <h3>Mode intel nggak sadar</h3><p>Semua dapat kata, tapi punya satu orang beda tipis dan nggak ada yang dikasih tahu. Intel nggak dapat tebakan terakhir.</p>
   ${STRANGERS ? '<h3>Main sama orang asing</h3><p>Dua mode itu gantian, dan semuanya pakai waktu. Nggak ada yang bisa ngetik kata yang ada di kartu, baik di petunjuk maupun chat.</p>' : ''}
   <h3>Poin</h3><table><tr><td>Intel lolos<td>Intel +2<tr><td>Ketahuan, tapi semua tebakannya benar<td>Intel +1<tr><td>Ketahuan dan salah tebak<td>Yang lain +2</table>
   <p class="soft">Duluan sampai ${TARGET} poin, menang. Kalau pemainnya tujuh ke atas, daftar katanya ditutup setelah petunjuk terakhir.</p>${foot(ui('Oke, paham', 'back'))}</main>`;
@@ -411,16 +422,16 @@ const seat = p => {
   const can = V.host || p.mine, inner = `${av(p, 62)}<span>${esc(p.name)}</span>${p.score ? `<small>${p.score} poin</small>` : ''}`;
   return can ? `<button class="seat ${p.online ? '' : 'off'}" id="p-${p.id}-${p.color}" data-u="sheet:seat:${p.id}" aria-label="${esc(p.name)}, atur pemain">${inner}</button>` : `<div class="seat ${p.online ? '' : 'off'}" id="p-${p.id}-${p.color}">${inner}</div>`;
 };
-// The word of every lap, with the one that counts now standing out.
+// Every secret word so far, with the one that counts now standing out.
 const wordlist = (list, now) => `<div class="words">${list.map((w, i) => `<div class="${now && now !== i + 1 ? 'off' : ''}"><i class="num">${i + 1}</i>${paint(w, '', 168, 24)}</div>`).join('')}</div>`;
 // Same cloth, lettering, sound and movement for everyone, so only reading a card tells you whose it is.
 const card = id => {
-  const c = V.r.cards[id], p = P(id), mine = c.secrets, now = V.phase === 'clues' && V.r.lap;
+  const c = V.r.cards[id], p = P(id), mine = c.words ?? c.secrets?.map(w => V.r.words[w]) ?? [], now = wordOn(V.r.lap), busy = V.phase === 'clues' || V.phase === 'reveal';
   return `<section class="cloth card" id="card-${id}"><div class="lift"><i class="paint">?</i></div>${av(p, 78, { spy: c.imp })}<p>${c.imp ? `Topiknya ${esc(V.r.topic)}` : `${esc(V.r.topic)}, kata rahasianya`}</p>
-    ${mine?.length > 1 ? wordlist(mine.map(w => V.r.words[w]), now) : paint(c.imp ? 'Lo intelnya!' : c.word ?? V.r.words[mine[0]])}
-    ${c.word ? '' : grid({ hit: mine })}<p>${c.word ? 'Kata satu orang beda tipis sama yang lain. Bisa jadi itu lo.'
-      : c.imp ? `${V.r.laps > 1 ? 'Tiap putaran katanya beda, dan semuanya ada di sini.' : 'Katanya salah satu dari ini.'} Nyamar, jangan ketahuan.`
-      : `${V.r.laps > 1 ? 'Satu kata buat tiap putaran.' : ''} Kasih petunjuk yang nggak terlalu jelas.`}</p></section>`;
+    ${mine.length > 1 ? wordlist(mine, busy && now) : paint(c.imp ? 'Lo intelnya!' : mine[0])}
+    ${c.words ? '' : grid({ hit: c.secrets })}<p>${busy && mine.length > 1 ? `Sekarang pakai kata nomor ${now}. ` : ''}${c.words ? 'Kata satu orang beda tipis sama yang lain. Bisa jadi itu lo.'
+      : c.imp ? `${numbered() ? 'Katanya baru diganti, tapi tetap salah satu dari ini.' : 'Katanya salah satu dari ini.'} Nyamar, jangan ketahuan.`
+      : 'Kasih petunjuk yang nggak terlalu jelas.'}</p></section>`;
 };
 const pass = (id, why, more = '') => `<div class="mid">${av(P(id), 168, { cls: 'bob' })}<h2>Kasih HP ke ${name(id)}</h2><p class="soft">${why}</p></div>${foot(ui(`Gue ${name(id)}`, 'hold:' + id) + more)}`;
 // Everyone in turn order: what they said, who is up, who is still to come.
@@ -436,9 +447,9 @@ const words = () => V.r.blind ? '' : V.r.order.length >= 7 ? '<p class="soft">Ka
 // A second look at your own card, for players who forgot.
 const again = (who = mine()) => {
   const ps = who.filter(p => V.r.cards[p.id] && V.r.seen.includes(p.id));
-  return ps.length ? `<div class="again"><span>${V.phase === 'clues' && V.r.lap > 1 && !V.r.blind ? `Cek kata putaran ${V.r.lap}:` : 'Lupa katanya?'}</span>${ps.map(p => `<button class="mini" data-u="sheet:card:${p.id}">${av(p, 34)}${esc(p.name)}</button>`).join('')}</div>` : '';
+  return ps.length ? `<div class="again"><span>Lupa katanya?</span>${ps.map(p => `<button class="mini" data-u="sheet:card:${p.id}">${av(p, 34)}${esc(p.name)}</button>`).join('')}</div>` : '';
 };
-const clueForm = id => `<form id="f-clue" data-f="clue" data-id="${id}"><input id="word" maxlength="24" autocomplete="off" enterkeyhint="send" aria-label="Petunjuk lo" placeholder="${numbered() ? `Buat kata putaran ${V.r.lap}` : 'Satu kata aja'}"><button class="btn">Kirim</button></form>`;
+const clueForm = id => `<form id="f-clue" data-f="clue" data-id="${id}"><input id="word" maxlength="24" autocomplete="off" enterkeyhint="send" aria-label="Petunjuk lo" placeholder="${numbered() ? `Buat kata nomor ${wordOn(V.r.lap)}` : 'Satu kata aja'}"><button class="btn">Kirim</button></form>`;
 
 const straight = () => V.r.outcome === 'escaped' || (V.r.outcome === 'caught' && V.r.blind);   // decided by the vote alone
 const stage = () => {
@@ -462,12 +473,12 @@ const scores = () => `<div class="scores">${ranked().map(p => {
   const got = V.r.points[p.id] || 0, vote = V.r.votes[p.id];
   return `<div class="score" id="r-${p.id}">${av(p, 42, { spy: p.id === V.r.imp })}<span>${esc(p.name)}<small>${vote ? `nuduh ${name(vote)}` : V.r.order.includes(p.id) ? 'nggak milih' : 'ikut ronde berikutnya'}</small></span>${got ? `<em>+${got}</em>` : ''}<span class="pips" aria-label="${p.score} poin">${Array.from({ length: TARGET }, (_, i) => `<i class="${i < p.score ? 'on' : ''} ${i < p.score && i >= p.score - got ? 'new' : ''}"></i>`).join('')}</span></div>`;
 }).join('')}</div>`;
-const answer = () => `<section class="cloth"><p>Katanya</p>${V.r.answers.length > 1 ? wordlist(V.r.answers) : paint(V.r.answers[0])}${V.r.decoy ? `<p>Punya ${name(V.r.imp)}: ${esc(V.r.decoy)}</p>` : ''}</section>`;
+const answer = () => `<section class="cloth"><p>Katanya</p>${V.r.answers.length > 1 ? wordlist(V.r.answers) : paint(V.r.answers[0])}${V.r.decoys.length ? `<p>Punya ${name(V.r.imp)}: ${esc(V.r.decoys.join(', '))}</p>` : ''}</section>`;
 // Something to take away from the round: about its words if there is anything, else about the topic. Same order on every phone.
 const trivia = () => {
   const r = V.r, own = FACTS[r.topic] || {}, about = w => own[w] || Object.values(FACTS).map(t => t[w]).find(Boolean);
   const rest = Object.values(own), at = V.round % (rest.length || 1);
-  const all = [...new Set([...r.answers, r.decoy].map(about).filter(Boolean).concat(rest.slice(at), rest.slice(0, at)))], i = fact % all.length;
+  const all = [...new Set([...r.answers, ...r.decoys].map(about).filter(Boolean).concat(rest.slice(at), rest.slice(0, at)))], i = fact % all.length;
   return all.length ? `<section class="know"><span class="bulb">${BULB}</span><div id="f-${V.round}-${i}"><h3>Tahu nggak?</h3><p>${esc(all[i])}</p>${all.length > 1 ? ui('Satu lagi', 'fact', 'link') : ''}</div></section>` : '';
 };
 
@@ -492,18 +503,24 @@ const screens = {
     const todo = mine().find(p => V.r.cards[p.id] && !V.r.seen.includes(p.id)), extra = V.r.clues.length > 0;
     const swap = V.host && !V.r.seen.length && !extra ? `<button class="link" data-a='{"type":"swap"}'>Ganti topik</button>` : '';
     if (!todo) return `<div class="mid">${av(mine()[0], 120, { cls: 'bob' })}<h2>Pasang muka datar</h2>${waiting(V.r.order.filter(i => !V.r.seen.includes(i)))}</div>${again()}`;
-    if (mine().length > 1 && holder !== todo.id) return pass(todo.id, extra ? `Ada kata baru buat putaran ${V.r.laps}.` : 'Yang lain jangan ngintip!', swap);
+    if (mine().length > 1 && holder !== todo.id) return pass(todo.id, extra ? `Ada kata baru buat putaran ${V.r.lap}.` : 'Yang lain jangan ngintip!', swap);
     return peek === todo.id
       ? card(todo.id) + foot(btn('Tutup, gue siap', { type: 'seen', id: todo.id }))
-      : `<div><h2>${esc(todo.name)}, buka kartu lo</h2><p class="soft">${extra ? `Ada kata baru buat putaran ${V.r.laps}.` : 'Pastiin nggak ada yang ngintip.'}</p></div><button class="cloth card shut" data-u="peek:${todo.id}">${av(todo, 96)}<span class="paint">?</span><b>Tap buat buka</b></button>${swap}`;
+      : `<div><h2>${esc(todo.name)}, buka kartu lo</h2><p class="soft">${extra ? `Ada kata baru buat putaran ${V.r.lap}.` : 'Pastiin nggak ada yang ngintip.'}</p></div><button class="cloth card shut" data-u="peek:${todo.id}">${av(todo, 96)}<span class="paint">?</span><b>Tap buat buka</b></button>${swap}`;
   },
   clues() {
     const p = P(V.r.turn), me = p.mine;
-    return `<div class="turn" id="t-${V.r.clues.length}">${av(p, 88, { cls: 'bob' })}<div><p class="soft">${V.r.laps > 1 ? `Putaran ${V.r.lap} dari ${V.r.laps}, topik ${esc(V.r.topic)}` : `Topiknya ${esc(V.r.topic)}`}</p><h2>${me ? `Giliran ${esc(p.name)}` : `${esc(p.name)} lagi mikir`}</h2></div></div>
+    return `<div class="turn" id="t-${V.r.clues.length}">${av(p, 88, { cls: 'bob' })}<div><p class="soft">Putaran ${V.r.lap}, topik ${esc(V.r.topic)}</p><h2>${me ? `Giliran ${esc(p.name)}` : `${esc(p.name)} lagi mikir`}</h2></div></div>
       ${me ? clueForm(p.id) + again([p]) + btn('Udah gue sebut langsung', { type: 'clue', id: p.id, aloud: true }, 'alt') : again()}${board()}${V.r.blind ? '' : grid()}`;
   },
-  discuss: () => `<div><h2>Siapa yang mencurigakan?</h2><p class="soft">${V.r.blind ? 'Kata lo nyambung sama yang lain? Kalau nggak, bisa jadi lo intelnya. Diem-diem aja.' : 'Suruh tiap orang jelasin petunjuknya. Kalau udah cukup, voting.'}</p></div>${board()}${words()}${again()}
-      ${foot(V.host ? btn('Mulai voting', { type: 'vote-open' }) + (V.r.laps < 3 ? `<button class="link" data-a='{"type":"more"}'>Satu putaran petunjuk lagi</button>` : '') : '<p class="soft">Tunggu host buka voting.</p>')}`,
+  // Every lap ends here: talk, then the host goes on with the same word, swaps it, or opens the vote.
+  discuss() {
+    const { lap, blind } = V.r, more = lap < LAPS, vote = cls => btn('Mulai voting', { type: 'vote-open' }, cls), next = (label, cls) => btn(label, { type: 'more' }, cls);
+    // One clue each is rarely enough, so the first time the next lap is the big button. After that it's the vote.
+    const buttons = !more ? vote() : `${lap === 1 ? next('Putaran 2, kata tetap') : vote()}<div class="pair">${btn('Ganti kata', { type: 'more', fresh: true }, 'alt')}${lap === 1 ? vote('alt') : next(`Putaran ${lap + 1}`, 'alt')}</div>`;
+    return `<div><h2>Putaran ${lap} kelar</h2><p class="soft">${blind ? 'Kata lo nyambung sama yang lain? Kalau nggak, bisa jadi lo intelnya. Diem-diem aja.' : `Siapa yang mencurigakan?${more && V.host ? ' Kalau katanya udah gampang ketebak, ganti dulu.' : ''}`}</p></div>${board()}${words()}${again()}
+      ${foot(V.host ? buttons : `<p class="soft">Tunggu host${more ? ': lanjut, ganti kata, atau voting' : ' buka voting'}.</p>`)}`;
+  },
   vote() {
     const todo = mine().find(p => V.r.cards[p.id] && !V.r.voted.includes(p.id));
     if (!todo) return `<div class="mid">${av(mine()[0], 120, { cls: 'bob' })}<h2>Suara lo masuk</h2>${waiting(V.r.order.filter(i => !V.r.voted.includes(i)))}</div>${board()}`;
@@ -518,12 +535,12 @@ const screens = {
   guess() {
     const p = P(V.r.imp), { named, guesses } = V.r;
     return `${stage()}<div class="after"><h2 id="n-${named.length}-${guesses.length}">${guesses.length ? 'Salah! Sekali lagi' : named.length ? 'Bener!' : 'Ketahuan!'}</h2><p class="soft">${p.mine
-      ? `${esc(p.name)}, ${quest()} Yang lain diem dulu.` : `${esc(p.name)} intelnya, dan lagi nebak ${numbered() ? `kata putaran ${named.length + 1}` : 'katanya'}. Jangan kasih kode!`}</p>${hints()}</div>
+      ? `${esc(p.name)}, ${quest()} Yang lain diem dulu.` : `${esc(p.name)} intelnya, dan lagi nebak ${numbered() ? `kata nomor ${named.length + 1}` : 'katanya'}. Jangan kasih kode!`}</p>${hints()}</div>
       ${grid({ tap: p.mine, hit: named, miss: guesses })}`;
   },
   result() {
     const over = V.phase === 'over';
-    return `${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div>${over ? `<section class="cloth champ">${`<div class="voters">${champs().map(p => `<span>${CROWN}${av(p, champs().length > 2 ? 62 : 96, { cls: 'bob' })}</span>`).join('')}</div>`}${paint(`${champs().length > 4 ? `${champs().length} orang` : list(champs().map(p => p.name))} menang!`, '')}</section>` : ''}${answer()}${trivia()}${scores()}${over ? '' : setup()}${over || !V.host ? '' : `<button class="link" data-a='{"type":"lobby"}'>Ganti pemain</button>`}
+    return `${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div>${over ? `<section class="cloth champ">${`<div class="voters">${champs().map(p => `<span>${CROWN}${av(p, champs().length > 2 ? 62 : 96, { cls: 'bob' })}</span>`).join('')}</div>`}${paint(`${champs().length > 4 ? `${champs().length} orang` : list(champs().map(p => p.name))} menang!`, '')}</section>` : ''}${answer()}${trivia()}${scores()}${over ? '' : setup()}<div class="links">${over || !V.host ? '' : `<button class="link" data-a='{"type":"lobby"}'>Ganti pemain</button>`}${ui('Kasih masukan', 'feedback', 'link')}</div>
       ${foot(V.host ? (over ? btn('Main lagi', { type: 'again' }) : btn('Ronde berikutnya', { type: 'start' })) : '<p class="soft">Host yang mulai ronde berikutnya.</p>', 'after')}`;
   },
 };
@@ -542,9 +559,7 @@ QUICK.over = QUICK.result;
 const mycard = () => V.r.cards[mine()[0].id];
 const still = ids => ids.filter(i => !P(i).gone);
 const strip = () => !mycard() ? '<p class="strip">Lo ikut ronde berikutnya. Nonton dan ngobrol dulu.</p>'
-  : mycard().imp ? '<p class="strip">Lo <b>intelnya</b>. Pura-pura tahu aja.</p>' : `<p class="strip">${numbered() && V.phase === 'clues' ? `Kata putaran ${V.r.lap}` : 'Kata lo'}: <b>${mycard().word ? esc(mycard().word) : list(current().map(i => esc(V.r.words[i])))}</b></p>`;
-// The word that counts right now. Once the clues are in, all of them do.
-const current = () => mycard()?.secrets?.filter((_, i) => V.phase !== 'clues' || i === V.r.lap - 1);
+  : mycard().imp ? '<p class="strip">Lo <b>intelnya</b>. Pura-pura tahu aja.</p>' : `<p class="strip">Kata lo: <b>${esc(mycard().words?.[0] ?? V.r.words[mycard().secrets[0]])}</b></p>`;
 const table = ps => `<div class="seats">${ps.map(p => `<button class="seat" id="p-${p.id}" data-u="who:${p.id}">${av(p, 48)}<span>${esc(p.name)}${p.mine ? ' (lo)' : ''}</span></button>`).join('')}</div>`;
 
 const live = {
@@ -562,7 +577,7 @@ const live = {
   clues() {
     const p = P(V.r.turn);
     return `${strip()}<div><p class="soft">Petunjuk ${V.r.clues.length + 1} dari ${V.r.order.length * V.r.laps}, topik ${esc(V.r.topic)}</p><h2>${p.mine ? 'Giliran lo. Satu kata aja' : `${esc(p.name)} lagi mikir`}</h2></div>
-      ${p.mine ? clueForm(p.id) : ''}${V.r.blind ? board() : grid({ hit: current() })}`;
+      ${p.mine ? clueForm(p.id) : ''}${V.r.blind ? board() : grid({ hit: mycard()?.secrets })}`;
   },
   discuss() {
     const me = mine()[0].id, need = Math.floor(still(V.r.order).length / 2) + 1, ready = still(V.r.ready).length;
@@ -581,7 +596,7 @@ const live = {
     const p = P(V.r.imp);
     return `${stage()}<div class="after"><h2>${p.mine ? 'Lo ketahuan!' : `Ketahuan! ${esc(p.name)} intelnya`}</h2><p class="soft">${p.mine ? `${V.r.named.length ? 'Bener, ' : 'Ayo '}${quest()}` : 'Dia lagi nebak katanya, jadi chat dijeda dulu.'}</p>${p.mine ? hints() : ''}</div>${grid({ tap: p.mine, hit: mycard()?.secrets ?? V.r.named, miss: V.r.guesses })}`;
   },
-  result: () => `${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div><p class="strip">Katanya: <b>${list(V.r.answers.map(esc))}</b>${V.r.decoy ? `. Punya ${name(V.r.imp)}: <b>${esc(V.r.decoy)}</b>` : ''}</p>${trivia()}${scores()}
+  result: () => `${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div><p class="strip">Katanya: <b>${list(V.r.answers.map(esc))}</b>${V.r.decoys.length ? `. Punya ${name(V.r.imp)}: <b>${list(V.r.decoys.map(esc))}</b>` : ''}</p>${trivia()}${scores()}
       <p class="soft">${V.phase === 'over' ? `${names(champs().map(p => p.id))} menang! Game baru` : 'Ronde berikutnya'} mulai pas waktunya habis.</p>`,
 };
 live.over = live.result;
@@ -659,17 +674,19 @@ const parse = h => { const t = document.createElement('template'); t.innerHTML =
 
 const speaker = () => `<button class="icon" data-u="sound" aria-label="${sound.on ? 'Matikan suara' : 'Nyalakan suara'}">${sound.on ? IC.loud : IC.mute}</button>`;
 const bar = () => {
-  const playing = mode && V && page !== 'rules', title = !playing || mode === 'local' ? 'Sopo Intel' : V.open ? (V.round ? `Ronde ${V.round}` : 'Room publik') : `Room ${V.code}`;
+  const playing = mode && V && !aside(), title = !playing || mode === 'local' ? 'Sopo Intel' : V.open ? (V.round ? `Ronde ${V.round}` : 'Room publik') : `Room ${V.code}`;
   return `<header><button class="icon" data-u="leave" aria-label="${playing ? 'Keluar' : 'Kembali'}">${IC.back}</button><b>${title}${playing && V.open ? ' <span class="clock" id="clock" role="timer" aria-label="Sisa waktu"></span>' : ''}</b><span>${speaker()}${page === 'rules' ? '' : `<button class="icon" data-u="rules" aria-label="Cara main">${IC.help}</button>`}</span></header>`;
 };
 
+const aside = () => page === 'rules' || page === 'feedback';   // pages you can open in the middle of a game
 let last = '';
 function render() {
-  const inGame = mode && V, seated = inGame && (mode === 'local' || mine().length), pub = seated && V.open && page !== 'rules';
+  const inGame = mode && V, seated = inGame && (mode === 'local' || mine().length), pub = seated && V.open && !aside();
   // A new id means a new screen, which plays its entrance.
   const at = seated && `s-${V.phase}-${V.round}-${V.phase === 'vote' || V.phase === 'reveal' ? holder ?? '' : ''}`, quick = seated && V.r?.outcome && !straight() ? 'quick' : '';
   let h;
   if (page === 'rules') h = bar() + rules();
+  else if (page === 'feedback') h = bar() + feedback();
   else if (pub) h = `${bar()}<main id="${at}" class="${quick}">${live[V.phase]()}</main>`;
   else if (seated) h = `${bar()}<main id="${at}" class="${quick}">${screens[V.phase]()}</main>`;
   else if (page === 'host') h = bar() + hostForm();
@@ -739,9 +756,9 @@ function cue(old, v) {
     const voted = old.phase === 'vote' || old.phase === 'tie';
     const end = { escaped: sfx.escaped, stolen: sfx.stolen, caught: voted ? sfx.caught : sfx.wrong, void: sfx.stop }[v.r?.outcome];
     switch (v.phase) {
-      case 'reveal': v.r.clues.length ? announce(`Putaran ${v.r.laps}`, 'Kata baru!') : announce('Topiknya', v.r.topic);   // and the cards go round
+      case 'reveal': v.r.clues.length ? announce(`Putaran ${v.r.lap}`, 'Kata baru!') : announce('Topiknya', v.r.topic);   // and the cards go round
       case 'pick': sfx.deal(); break;
-      case 'clues': sfx.turn(); break;
+      case 'clues': if (old.phase === 'discuss') announce(`Putaran ${v.r.lap}`, 'Katanya tetap'); sfx.turn(); break;
       case 'discuss': sfx.talk(); break;
       case 'vote': sfx.drums(); break;
       case 'tie': sfx.stop(); break;
@@ -750,7 +767,7 @@ function cue(old, v) {
         if (voted) { sfx.suspense(); soon(SUSPENSE, end); } else end();
         if (v.phase === 'over') soon((voted ? SUSPENSE : 0) + 1100, () => { sfx.win(); party(); });
     }
-  } else if (v.phase === 'clues' && v.r.lap > old.r.lap) { announce(`Putaran ${v.r.lap}`, v.r.blind ? 'Katanya tetap' : 'Kata baru!'); sfx.turn(); }
+  } else if (v.phase === 'clues' && v.r.lap > old.r.lap) { announce(`Putaran ${v.r.lap}`, 'Katanya tetap'); sfx.turn(); }
   else if (v.phase === 'clues' && v.r.clues.length > old.r.clues.length) mode === 'room' && myTurn(v) ? sfx.turn() : sfx.clue(v.r.clues.length);
   else if (v.phase === 'vote' && v.r.voted.length > old.r.voted.length) sfx.vote();
   else if (v.phase === 'pick' && v.pick.draws > old.pick.draws) sfx.deal();
@@ -782,6 +799,7 @@ function take(v) {
     if (v.open && v.phase === 'reveal' && V?.phase !== 'reveal') $('msg').blur();   // a new card needs the screen
     cue(V, v);
     V = v;
+    if (v.r) recent = `${v.r.topic}, ${MODES[v.mode][0].toLowerCase()}, ${v.r.order.length} pemain, ronde ${v.round}, putaran ${v.r.lap}${v.r.from.length > 1 ? `, kata diganti ${v.r.from.length - 1}x` : ''}, ${mode === 'local' ? 'satu HP' : 'room'}`;
     ends = v.wait == null ? 0 : Date.now() + v.wait;
     render();
   }
@@ -889,9 +907,11 @@ const taps = {
     if (await move({ type: 'report', id: +id })) say('Udah dilaporin dan di-mute. Pesan terakhirnya disimpan.');
   },
   fact() { fact++; render(); },
-  rules() { page = 'rules'; render(); }, back() { page = 'home'; render(); },
+  rules() { page = 'rules'; render(); },
+  feedback() { page = 'feedback'; render(); }, rate(n) { rate = rate === +n ? 0 : +n; render(); },
+  back() { draft = $('ftext')?.value ?? draft; page = 'home'; render(); },
   leave() {
-    if (page === 'rules') return taps.back();
+    if (aside()) return taps.back();
     if (V && mode && V.phase !== 'lobby') return taps.sheet('exit');
     taps.quit();
   },
@@ -944,6 +964,13 @@ document.addEventListener('submit', async e => {
     if (f === 'add') { const n = $('pname').value; $('pname').value = ''; $('pname').focus(); if (!await move({ type: 'add', name: n }) && $('pname')) $('pname').value = n; }
     if (f === 'clue') { const w = $('word').value; $('word').value = ''; if (!await move({ type: 'clue', id: +e.target.dataset.id, word: w }) && $('word')) $('word').value = w; }
     if (f === 'host') { const n = $('hname').value; store.set('name', n); enter(await post('/api/create', { name: n })); }
+    if (f === 'feedback') {
+      const text = $('ftext').value.trim();
+      if (!rate && !text) throw new Error('Pilih satu atau tulis sesuatu dulu.');
+      await post('/api/feedback', { rate, text, about: recent }).catch(e => { throw e.net && !e.status ? new Error('Belum kekirim. Cek internet lo, terus coba lagi.') : e; });
+      rate = 0; draft = ''; if ($('ftext')) $('ftext').value = '';
+      taps.back(); say('Makasih! Masukan lo udah masuk.');
+    }
     if (f === 'join') {
       const n = $('jname').value, c = $('jcode').value.trim().toUpperCase();
       store.set('name', n);

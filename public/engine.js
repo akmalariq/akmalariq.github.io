@@ -1,7 +1,7 @@
 // Game rules. Runs unchanged in the browser (one phone) and on the server (rooms).
 // A "client" is a phone. A phone can hold one player or several.
 
-export const MIN = 3, MAX = 10, TARGET = 5;
+export const MIN = 3, MAX = 10, TARGET = 5, LAPS = 3;
 
 export const CATS = {
   sekolah: 'Anak sekolah', kampus: 'Anak kuliahan', kantor: 'Karjimut', jajan: 'Jajan & nongkrong',
@@ -123,16 +123,16 @@ const shuffle = a => a.map(v => [rnd(1e9), v]).sort((x, y) => x[0] - y[0]).map(x
 const fail = m => { throw new Error(m); };
 const clean = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().replace(/\s+/g, ' ').slice(0, n);
 
-// Goes up whenever TOPICS changes, so a game saved on a phone never points at the wrong words.
-const EDITION = 3;
+// Goes up whenever TOPICS changes, or a round is kept in another way, so a game saved on a phone never comes back broken.
+const EDITION = 4;
 
 // An open game is a public room: it has no host, and the server moves it along on a clock.
 export const newGame = (host, open = false) => ({
-  edition: EDITION, host, open, rev: 1, phase: 'lobby', mode: 'classic', laps: 2, cats: [], choose: 'vote', players: [], nextId: 1, round: 0,
+  edition: EDITION, host, open, rev: 1, phase: 'lobby', mode: 'classic', cats: [], choose: 'vote', players: [], nextId: 1, round: 0,
   used: [], usedPairs: [], dealer: null, pick: null, r: null,
 });
 
-// Carry on with a saved game. If the topics have changed since, keep the players and scores and start a new round.
+// Carry on with a saved game. If the game has changed since, keep the players and scores and start a new round.
 export function resume(g) {
   if (g?.edition === EDITION) return g;
   const n = newGame(g?.host ?? 'local');
@@ -204,18 +204,34 @@ function deal(g, choice) {
   const at = Math.max(0, g.players.findIndex(p => p.id === g.dealer));
   const from = g.round === 0 ? rnd(g.players.length) : at;
   const order = g.players.map((_, i) => g.players[(from + i) % g.players.length].id);
-  const laps = !g.open ? g.laps : g.players.length < 7 ? 2 : 1;
   g.pick = null;
   g.dealer = order[0];
   g.round++;
   g.r = {
-    // Classic: a new secret word for every lap of clues, as places in the topic. More clues about one word would give it away.
-    // Blind: which of the pair the warga hold, for the whole round.
-    blind, laps, topic, secrets: blind ? [rnd(2)] : shuffle([...Array(16).keys()]).slice(0, laps), imp: pick(g.players).id, order, seen: [], clues: [], ready: [], votes: {},
+    // The secret words so far, each with the lap it came in on. There is one, unless the host swaps it between laps.
+    // Classic: places in the topic. Blind: which half of each pair the warga hold.
+    blind, topic, pairs: blind ? [topic] : [], secrets: [rnd(blind ? 2 : 16)], from: [0], imp: pick(g.players).id, order, seen: [], clues: [], ready: [], votes: {},
+    // How many laps to play before stopping to talk. Strangers have no host to ask for another, so theirs is set at once.
+    laps: g.open && g.players.length < 7 ? 2 : 1,
     // The intel has to name every secret word: how many are done, wrong guesses at the next one, and mistakes left.
     tied: [], accused: null, named: 0, guesses: [], left: g.players.length === 3 ? 2 : 1, outcome: null, points: {},
   };
   g.phase = 'reveal';
+}
+
+// The words the warga hold. In blind rounds the intel holds the other half of each pair.
+const held = (r, odd) => r.secrets.map((s, i) => r.blind ? PAIRS[r.pairs[i]].words[odd ? 1 - s : s] : TOPICS[r.topic].words[s]);
+
+// Swap the secret word for the lap about to start. The topic, or the category in blind rounds, stays.
+function swapWord(g) {
+  const r = g.r;
+  r.from.push(lap(r));
+  r.seen = [];
+  if (!r.blind) return r.secrets.push(pick([...Array(16).keys()].filter(i => !r.secrets.includes(i))));
+  const pair = pick(unused(g, 'usedPairs', PAIRS, [PAIRS[r.topic].cat]).filter(i => !r.pairs.includes(i)));
+  g.usedPairs.push(pair);
+  r.pairs.push(pair);
+  r.secrets.push(rnd(2));
 }
 
 // escaped, stolen, caught, or void when the round can't go on.
@@ -344,7 +360,6 @@ export function act(g, client, a) {
       break;
     }
     case 'mode': host(); phase('lobby', 'result'); g.mode = a.mode === 'blind' ? 'blind' : 'classic'; break;
-    case 'laps': host(); phase('lobby', 'result'); g.laps = [1, 2, 3].includes(a.n) ? a.n : 2; break;
     case 'choose': host(); phase('lobby', 'result'); g.choose = a.by === 'random' ? 'random' : 'vote'; break;
     // Tap to add or remove a category. An empty list means all of them.
     case 'cat': {
@@ -384,13 +399,13 @@ export function act(g, client, a) {
       break;
     }
     case 'vote-open': host(); phase('discuss'); g.phase = 'vote'; break;
-    // Still arguing: another lap of clues, with a new word to look at first.
+    // Another lap of clues, about the same word. If it has become too easy to guess, the host swaps it, and everyone looks at their card first.
     case 'more': {
       host(); phase('discuss');
-      if (r.laps >= 3) fail('Petunjuknya udah cukup. Voting aja.');
+      if (r.laps >= LAPS) fail('Petunjuknya udah cukup. Voting aja.');
       r.laps++;
-      if (!r.blind) { r.secrets.push(pick([...Array(16).keys()].filter(i => !r.secrets.includes(i)))); r.seen = []; }
-      g.phase = r.blind ? 'clues' : 'reveal';
+      if (a.fresh) swapWord(g);
+      g.phase = a.fresh ? 'reveal' : 'clues';
       break;
     }
     // In open games the vote starts once more than half are ready.
@@ -428,7 +443,7 @@ export function act(g, client, a) {
 export function view(g, client, online = () => true) {
   const r = g.r, done = isDone(g);
   const v = {
-    rev: g.rev, phase: g.phase, open: !!g.open, mode: g.mode, laps: g.laps, cats: g.cats, choose: g.choose, round: g.round, host: client === g.host,
+    rev: g.rev, phase: g.phase, open: !!g.open, mode: g.mode, cats: g.cats, choose: g.choose, round: g.round, host: client === g.host,
     players: g.players.map(p => ({ id: p.id, name: p.name, score: p.score, color: p.color, mine: p.client === client && !p.gone, host: p.client === g.host, gone: !!p.gone, online: !p.gone && online(p.client) })),
   };
   if (g.pick) v.pick = {
@@ -436,15 +451,16 @@ export function view(g, client, online = () => true) {
     votes: g.pick.votes, draws: g.pick.draws, more: canRedraw(g),
   };
   if (!r) return v;
-  const cards = {}, pair = r.blind && PAIRS[r.topic].words, topic = !r.blind && TOPICS[r.topic];
-  for (const p of present(g)) if (p.client === client && r.order.includes(p.id)) cards[p.id] = pair ? { word: pair[p.id === r.imp ? 1 - r.secrets[0] : r.secrets[0]] } : p.id === r.imp ? { imp: true } : { secrets: r.secrets };
+  const cards = {}, topic = !r.blind && TOPICS[r.topic];
+  for (const p of present(g)) if (p.client === client && r.order.includes(p.id)) cards[p.id] = r.blind ? { words: held(r, p.id === r.imp) } : p.id === r.imp ? { imp: true } : { secrets: r.secrets };
   v.r = {
     // In blind mode nothing here may hint at whose word is the odd one. The category is known to all.
-    ...(pair ? { blind: true, topic: CATS[PAIRS[r.topic].cat] } : { topic: topic.name, words: topic.words }),
-    turn: turn(r), lap: Math.min(lap(r) + 1, r.laps), laps: r.laps, order: r.order, seen: r.seen, clues: r.clues, ready: r.ready, cards,
-    voted: Object.keys(r.votes).map(Number), tied: r.tied, accused: r.accused, named: pair ? [] : r.secrets.slice(0, r.named), guesses: r.guesses, left: r.left,
+    ...(r.blind ? { blind: true, topic: CATS[PAIRS[r.topic].cat] } : { topic: topic.name, words: topic.words }),
+    // Which lap this is, how many are planned so far, and the lap each secret word came in on.
+    turn: turn(r), lap: Math.min(lap(r) + 1, r.laps), laps: r.laps, from: r.from.map(n => n + 1), order: r.order, seen: r.seen, clues: r.clues, ready: r.ready, cards,
+    voted: Object.keys(r.votes).map(Number), tied: r.tied, accused: r.accused, named: r.blind ? [] : r.secrets.slice(0, r.named), guesses: r.guesses, left: r.left,
   };
   if (g.phase === 'guess' || done) v.r.imp = r.imp;
-  if (done) Object.assign(v.r, { answers: r.secrets.map(i => (pair || topic.words)[i]), decoy: pair ? pair[1 - r.secrets[0]] : null, votes: r.votes, outcome: r.outcome, points: r.points });
+  if (done) Object.assign(v.r, { answers: held(r), decoys: r.blind ? held(r, true) : [], votes: r.votes, outcome: r.outcome, points: r.points });
   return v;
 }

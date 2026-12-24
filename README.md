@@ -1,6 +1,6 @@
 # Sopo Intel
 
-A bluffing word game in Jakarta Indonesian for 3 to 10 people: on one phone or in a private room. It can also run public rooms, where strangers play together with a chat. No dependencies, no database.
+A bluffing word game in Jakarta Indonesian for 3 to 10 people: on one phone or in a private room. It can also run public rooms, where strangers play together with a chat. No dependencies, no database. The only thing it writes down is feedback from players.
 
 ## Run
 
@@ -12,9 +12,10 @@ Run one copy only. Rooms live in memory, so a restart closes them. Files in `pub
 
 ## Rounds
 
-- Clues go round once, twice (the usual) or three times. The host sets it before a round, and can add a lap during the discussion.
-- Every lap has its own secret word. More clues about one word would only give it away. A caught intel has to name the word of every lap. One mistake is the end, or two with three players.
-- When nobody knows who the intel is, everyone keeps one word for the whole round, and there is no last guess.
+- In a lap everyone gives one clue. When it ends, everybody talks and the host chooses: another lap about the same word, another lap with a new word, or the vote. Three laps at most (`LAPS`).
+- Every clue about the same word helps the intel. In simulated rounds with five players, a caught intel named the word three times out of four after two laps on it, and one time out of three if it had been swapped. That is what the swap is for.
+- A caught intel has to name the word, or every word in order if it was swapped. One mistake is the end, or two with three players.
+- When nobody knows who the intel is, a swap deals a new pair from the same category, the intel stays the same person, and there is no last guess.
 
 ## Topics
 
@@ -26,16 +27,25 @@ These are in `public/engine.js`:
 
 `public/facts.js` holds the trivia shown after a round, by topic and word. Every topic needs at least three facts, and every pair needs one about either word. Only add things you have checked.
 
-If you remove or reorder topics, raise `EDITION`, so games saved on people's phones keep their players and scores but start a fresh round.
+If you remove or reorder topics, or change what a round keeps track of, raise `EDITION`, so games saved on people's phones keep their players and scores but start a fresh round.
 
 The host picks categories in the lobby. Before each round everyone sees three topics and votes. "Acak aja" skips the vote. "Kocok ulang" brings three others: at once if the host taps it, otherwise when more than half the players ask. Until the vote on the intel opens, the host can still swap the topic, and that round doesn't count.
+
+## Feedback
+
+"Kasih masukan" is on the first page and under every result. Players tap how fun it was, write something, or both.
+
+- Each answer is one line of JSON in `data/feedback.jsonl`: the time, the rating (3 is best), the text, and which topic and mode was played last. No names, phone tokens or addresses.
+- To read it, open `/masukan#KEY`, with the key from `data/key.txt`. The key is made on the first start, never sent in an address, and remembered by that browser. Anyone who has it can read the feedback, so keep it private. To change it, delete `key.txt` and restart.
+- `data/` must be writable, survive updates and stay out of git. Set `DATA` to keep it somewhere else. If it can't be written to, the game still works and players are told their feedback wasn't saved.
+- It takes 20 answers per address every ten minutes, and stops at 2 MB.
 
 ## Public rooms
 
 **They are off by default.** To open them, uncomment `process.env.PUBLIC = 'on'` in `server.mjs` and restart. While they are off, the page doesn't offer them.
 
 - People are put in a waiting room of up to 10. It starts 20 seconds after the fifth person arrives, or after a minute with three or four.
-- There is no host. Every step has a clock (`WAIT` in `server.js`), and the two modes take turns. Clues go round twice, or once with seven or more. Topics can be redrawn twice a round.
+- There is no host. Every step has a clock (`WAIT` in `server.js`), and the two modes take turns. Clues go round twice about the same word, or once with seven or more. Topics can be redrawn twice a round.
 - Someone who misses two moves in a row, or whose phone is gone for 30 seconds, loses their seat.
 
 ### Safety
@@ -55,6 +65,7 @@ The host picks categories in the lobby. Before each round everyone sees three to
 - `public/sfx.js`: the sounds, animal voices included, made on the spot with Web Audio.
 - `public/fonts/`: Londrina Solid (cut down and renamed "Sopo Lettering", as its licence asks) and Plus Jakarta Sans, both under the SIL Open Font License in `LICENSES.txt`.
 - `public/share.jpg`, `icon*`, `app.webmanifest`: the link preview, the app icon and "add to home screen". Browsers and Cloudflare keep pictures for a day, so raise the `?v=` numbers in `index.html` and `app.webmanifest` when you change one.
-- `server.js`: static files, private rooms and public rooms. Each phone is sent only its own players' cards.
+- `public/masukan.html`: the page for reading feedback.
+- `server.js`: static files, private rooms, public rooms and feedback. Each phone is sent only its own players' cards.
 - `chat.js`, `blocklist.txt`: nicknames and the chat filter.
 - `test.js`: run with `npm test`.

@@ -4,3 +4,7 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:3070:3000"
+    volumes:
+      - feedback:/app/data
+volumes:
+  feedback:

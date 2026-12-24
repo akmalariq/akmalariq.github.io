@@ -1,6 +1,10 @@
 // Sopo Intel server: static files plus rooms held in memory. No dependencies, Node 20+.
 import { createServer } from 'node:http';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { appendFile, readFile, stat } from 'node:fs/promises';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { newGame, act, view, leave, expire, present, MIN, MAX, CATS, TOPICS, PAIRS } from './public/engine.js';
 import { nickname, tidy, refuse, says } from './chat.js';
 
@@ -13,6 +17,7 @@ const QUIET = 30_000;         // public rooms: a phone unseen this long loses it
 const IDLE = 3 * 3600_000;    // private rooms close after three quiet hours
 const BARRED = 3600_000;      // how long someone removed by reports stays out
 const MAX_ROOMS = 1000;
+const DATA = resolve(process.env.DATA || fileURLToPath(new URL('./data', import.meta.url)));   // the only place this app writes to
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 
 // Public rooms: seconds to wait at each step. The lobby depends on how many people are there.
@@ -27,6 +32,7 @@ for (const f of readdirSync(root, { recursive: true })) {
   if (TYPES[ext]) FILES.set('/' + f.replaceAll('\\', '/'), { type: TYPES[ext], body: readFileSync(new URL(f, root)), cache: /^(html|js)$/.test(ext) ? 'no-cache' : 'public, max-age=86400' });
 }
 FILES.set('/', FILES.get('/index.html'));
+FILES.set('/masukan', FILES.get('/masukan.html'));
 // The page offers rooms with strangers only when they are switched on.
 if (PUBLIC) FILES.get('/').body = String(FILES.get('/').body).replace('<html lang="id">', '<html lang="id" data-public>');
 const HEADERS = {
@@ -105,7 +111,7 @@ function narrate(room, was) {
     else if (!p.gone) tell(room, `${p.name} nggak kasih petunjuk.`);
   }
   const lap = n => Math.floor(n / r.order.length);
-  if (g.phase === 'clues' && !fresh && lap(r.clues.length) > lap(was.clues)) tell(room, `Putaran ${lap(r.clues.length) + 1}. ${r.blind ? 'Katanya tetap sama.' : 'Kata rahasianya ganti.'}`);
+  if (g.phase === 'clues' && !fresh && lap(r.clues.length) > lap(was.clues)) tell(room, `Putaran ${lap(r.clues.length) + 1}. Katanya tetap sama.`);
   if (g.phase === was.phase && !fresh) return;
   if (g.phase === 'discuss') tell(room, 'Semua petunjuk udah masuk. Siapa intelnya?');
   if (g.phase === 'vote') tell(room, 'Waktunya voting.');
@@ -158,7 +164,7 @@ function match(client, code) {
 function spoils(room, client, text) {
   const v = view(room.game, client);
   if (!v.r || v.r.outcome) return;
-  const words = v.r.blind ? Object.values(v.r.cards).map(c => c.word) : v.r.words;
+  const words = v.r.blind ? Object.values(v.r.cards).flatMap(c => c.words) : v.r.words;
   if (words.some(w => says(text, w))) return v.r.blind ? 'Itu kata rahasia lo. Kasih petunjuk aja.' : 'Kata itu ada di kartu. Kasih petunjuk aja.';
 }
 
@@ -216,6 +222,31 @@ setInterval(() => {
   }
 }, 1000 * PACE).unref();
 
+/* ---------- feedback ---------- */
+// What players write goes into one file, a line each: their answers, the last round and the time. No names, addresses or phone tokens.
+// /masukan shows it to whoever has the key. The key is made on the first start and kept next to the file.
+const BOX = join(DATA, 'feedback.jsonl'), BOX_FULL = 2_000_000;
+let KEY = '';
+try {
+  mkdirSync(DATA, { recursive: true, mode: 0o700 });
+  try { KEY = readFileSync(join(DATA, 'key.txt'), 'utf8').trim(); } catch {}
+  if (KEY.length < 20) writeFileSync(join(DATA, 'key.txt'), (KEY = randomBytes(18).toString('base64url')) + '\n', { mode: 0o600 });
+} catch (e) { console.error(`Feedback can't be saved: ${e.message}`); }
+
+async function feedback(q) {
+  const rate = [1, 2, 3].includes(q.rate) ? q.rate : 0, text = tidy(q.text, 600), about = tidy(q.about, 160);
+  if (!rate && !text) no('Pilih satu atau tulis sesuatu dulu.', 400);
+  if ((await stat(BOX).catch(() => ({ size: 0 }))).size > BOX_FULL) no('Kotak masukannya lagi penuh. Coba lagi lain kali.', 503);
+  await appendFile(BOX, JSON.stringify({ at: new Date().toISOString(), rate, text, about }) + '\n', { mode: 0o600 })
+    .catch(e => { console.error(`Feedback wasn't saved: ${e.message}`); no('Masukannya gagal kesimpen. Coba lagi nanti.', 500); });
+}
+async function allFeedback(key) {
+  const a = Buffer.from(String(key ?? '')), b = Buffer.from(KEY);
+  if (!KEY || a.length !== b.length || !timingSafeEqual(a, b)) no('Kuncinya salah.', 403);
+  const lines = (await readFile(BOX, 'utf8').catch(() => '')).split('\n').filter(Boolean);
+  return lines.flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } }).reverse();
+}
+
 /* ---------- requests ---------- */
 function send(res, status, body) {
   if (res.writableEnded || res.destroyed) return;
@@ -234,7 +265,17 @@ async function body(req) {
 
 async function api(path, req, res) {
   const ip = req.headers['cf-connecting-ip'] || req.socket.remoteAddress;
-  const q = await body(req), client = String(q?.token ?? '');
+  const q = await body(req);
+  if (path === '/api/feedback') {
+    if (limited(ip, 'feedback', 20)) no('Kebanyakan masukan dari sini. Coba lagi sepuluh menit lagi.', 429);
+    await feedback(q ?? {});
+    return send(res, 200, { ok: true });
+  }
+  if (path === '/api/masukan') {
+    if (limited(ip, 'masukan', 60)) no('Kebanyakan nyoba dari sini. Tunggu sepuluh menit.', 429);
+    return send(res, 200, { all: await allFeedback(q?.key) });
+  }
+  const client = String(q?.token ?? '');
   if (!/^[a-f0-9]{32}$/.test(client)) no('Permintaannya nggak valid.', 400);
   const code = String(q.code ?? '').toUpperCase();
 
@@ -306,7 +347,7 @@ setInterval(() => {
 
 const server = createServer((req, res) => {
   const path = req.url.split('?')[0];
-  if (req.method === 'POST' && ['/api/create', '/api/match', '/api/act', '/api/poll'].includes(path)) {
+  if (req.method === 'POST' && ['/api/create', '/api/match', '/api/act', '/api/poll', '/api/feedback', '/api/masukan'].includes(path)) {
     return void api(path, req, res).catch(e => {
       // The engine and `no` throw plain Errors meant for players. Anything else is a bug.
       if (e.constructor !== Error) console.error(e);

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Masukan pemain</title>
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<style>
+@font-face{font-family:Sopo;src:url(fonts/lettering.woff2) format("woff2")}
+@font-face{font-family:Jakarta;src:url(fonts/jakarta.woff2) format("woff2");font-weight:500 800}
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0b2a2c;color:#fff3d9;font:500 16px/1.5 Jakarta,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:16px}
+h1,b{font:400 34px/1.05 Sopo,Impact,sans-serif;margin:0}p{margin:0;overflow-wrap:anywhere}.soft{color:#a9cfc4}small{font-size:14px;color:#a9cfc4}
+form{display:flex;gap:10px}input{flex:1;min-width:0;min-height:52px;border:2px solid #1e5853;border-radius:14px;background:#082022;color:inherit;padding:8px 14px;font:inherit;font-size:17px}
+button{min-height:52px;border:0;border-radius:14px;background:#ff6b45;color:#2b130b;padding:4px 20px 8px;font:400 22px/1 Sopo,Impact,sans-serif;cursor:pointer}
+article{background:#123f3e;border-radius:16px;padding:14px 16px;display:grid;gap:4px}article b{font-size:23px;color:#ffc765}
+:focus-visible{outline:3px solid #ffc765;outline-offset:3px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main><h1>Masukan pemain</h1><p class="soft" id="note" role="status">Bentar…</p>
+  <form id="ask" hidden><input id="key" aria-label="Kunci" placeholder="Tempel kuncinya" autocomplete="off" spellcheck="false"><button>Buka</button></form>
+  <div id="list" style="display:grid;gap:12px"></div></main>
+<script type="module">
+// The key comes in after the #, which browsers never send along, and is then remembered on this phone.
+const $ = id => document.getElementById(id), RATES = { 3: 'Seru banget', 2: 'Lumayan', 1: 'Kurang' };
+const box = { get: () => { try { return localStorage.getItem('sopointel-key') || ''; } catch { return ''; } }, set: v => { try { v ? localStorage.setItem('sopointel-key', v) : localStorage.removeItem('sopointel-key'); } catch {} } };
+const el = (tag, text, cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+async function open(key) {
+  let r, j;
+  try { r = await fetch('/api/masukan', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key }) }); j = await r.json(); } catch { $('note').textContent = 'Servernya nggak bisa dihubungi. Coba muat ulang.'; return; }
+  if (!r.ok) { if (r.status === 403) box.set(''); $('ask').hidden = false; $('note').textContent = key ? j.error : 'Halaman ini cuma buat yang punya kuncinya.'; return; }
+  box.set(key); $('ask').hidden = true;
+  const n = rate => j.all.filter(f => f.rate === rate).length;
+  $('note').textContent = j.all.length ? `${j.all.length} masukan: ${n(3)} seru banget, ${n(2)} lumayan, ${n(1)} kurang.` : 'Belum ada masukan.';
+  $('list').replaceChildren(...j.all.map(f => {
+    const a = document.createElement('article');
+    a.append(...[RATES[f.rate] && el('b', RATES[f.rate]), f.text && el('p', f.text), el('small', [new Date(f.at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }), f.about].filter(Boolean).join('. '))].filter(Boolean));
+    return a;
+  }));
+}
+const given = location.hash.slice(1);
+if (given) try { history.replaceState(null, '', location.pathname); } catch {}
+$('ask').addEventListener('submit', e => { e.preventDefault(); open($('key').value.trim()); });
+open(given || box.get());
+</script>
+</body>
+</html>
