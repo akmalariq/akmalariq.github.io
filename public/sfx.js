@@ -57,6 +57,40 @@ const radio = t => { hiss(t, .2, { f: 2300, q: .5, g: .32 }); tone(t + .2, 1350,
 // Bamboo tubes shaken: one note, struck over and over as it fades.
 const angklung = (t, f, g = .26, n = 7) => { for (let k = 0; k < n; k++) { tone(t + k * .05, f, .15, { g: g * (1 - k * .12), type: 'triangle' }); tone(t + k * .05, f * 2.01, .1, { g: g * .3 * (1 - k * .12) }); } };
 
+// An animal's voice: a buzz whose pitch and mouth shape glide through the given points.
+function cry(t, d, pitch, mouth, { g = 1.6, q = 3, shake = 0, deep = .5 } = {}) {
+  const at = ctx.currentTime + t, o = ctx.createOscillator(), b = ctx.createBiquadFilter(), v = ctx.createGain();
+  const glide = (param, points) => points.forEach((f, i) => i ? param.exponentialRampToValueAtTime(f, at + d * i / (points.length - 1)) : param.setValueAtTime(f, at));
+  g *= .7;
+  o.type = 'sawtooth'; b.type = 'bandpass'; b.Q.value = q;
+  glide(o.frequency, pitch); glide(b.frequency, mouth);
+  v.gain.setValueAtTime(0, at);
+  v.gain.linearRampToValueAtTime(g, at + Math.min(.03, d * .2));
+  v.gain.setValueAtTime(g, at + d * .65);
+  v.gain.linearRampToValueAtTime(0, at + d);
+  const throat = ctx.createGain();
+  o.connect(b).connect(throat).connect(v).connect(out);
+  o.start(at); o.stop(at + d + .02);
+  if (!shake) return;
+  const l = ctx.createOscillator(), bend = ctx.createGain(), wobble = ctx.createGain();   // a bleat or a growl trembles
+  l.frequency.value = shake; bend.gain.value = pitch[0] * .05; wobble.gain.value = deep;
+  l.connect(bend).connect(o.frequency); l.connect(wobble).connect(throat.gain);
+  l.start(at); l.stop(at + d + .02);
+}
+// In the order of FACES in art.js.
+const VOICES = [
+  t => { cry(t, .07, [560, 460], [1300, 1100]); cry(t + .13, .07, [560, 460], [1300, 1100]); cry(t + .26, .24, [520, 900, 640], [1300, 2100, 1400]); },   // pok pok petok
+  t => cry(t, .62, [390, 370, 340], [700, 1500, 1300], { shake: 11 }),                                  // mbee
+  t => cry(t, .8, [170, 225, 160], [330, 760, 420], { g: 1.9, q: 1.6 }),                                // moo
+  t => { wood(t, 560, .5); wood(t + .2, 440, .5); wood(t + .4, 500, .4); },                             // a knock on the shell
+  t => { cry(t, .16, [470, 390], [1100, 900], { q: 4, g: 2 }); cry(t + .24, .26, [500, 360], [1150, 850], { q: 4, g: 2 }); },   // honk
+  t => cry(t, .55, [520, 800, 700, 470], [800, 2000, 1500, 750], { q: 3.5 }),                            // meong
+  t => { cry(t, .11, [330, 250], [1500, 1200], { q: 4, g: 2.2 }); cry(t + .19, .14, [330, 240], [1500, 1100], { q: 4, g: 2.2 }); },   // kwek kwek
+  t => { [0, .17].forEach(k => { hiss(t + k, .04, { f: 1900, g: .5 }); wood(t + k, 330, .4); }); cry(t + .32, .4, [110, 85], [700, 520], { shake: 26, g: 1.2, q: 2, deep: .7 }); },   // snap snap growl
+  t => { tone(t, 420, .16, { to: 860, g: .5, type: 'triangle' }); tone(t + .18, 480, .2, { to: 980, g: .5, type: 'triangle' }); },   // hop hop
+  t => cry(t, .7, [300, 560, 620, 520], [900, 1700, 1900, 1300], { shake: 28, deep: .25, q: 2.5 }),      // a trumpet
+];
+
 const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760];   // climbs as the table fills up and the clues come in
 const note = n => SCALE[Math.max(0, n - 1) % SCALE.length];
 
@@ -64,7 +98,8 @@ const note = n => SCALE[Math.max(0, n - 1) % SCALE.length];
 const all = {
   tap: () => wood(0, 780, .2),
   choose: () => { wood(0, 620, .26); wood(.07, 930, .26); },
-  join: n => { angklung(0, note(n), .34, 5); tone(0, note(n) / 2, .3, { g: .2, type: 'triangle' }); },
+  join: (n, i) => { angklung(0, note(n), .3, 4); VOICES[i]?.(.16); },
+  animal: (i, t = 0) => VOICES[i]?.(t),
   gone: () => tone(0, 740, .34, { to: 260, g: .34, type: 'triangle' }),
   deal: () => [0, .08, .16, .24].forEach(t => hiss(t, .09, { f: 2600, to: 800, g: .5 })),
   open: () => { hiss(0, .36, { f: 500, to: 2600, g: .45, q: .7 }); bowl(.24, 1180, .5, .16); },

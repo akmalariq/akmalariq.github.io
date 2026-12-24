@@ -42,10 +42,10 @@ The host picks categories in the lobby. Before each round everyone sees three to
 
 - `public/engine.js`: rules, topics and word pairs, shared by browser and server.
 - `public/index.html`: every screen, the styles and the animations.
-- `public/art.js`: the banner, the lele, the ten characters and the icons, all drawn in SVG.
-- `public/sfx.js`: the sounds, made on the spot with Web Audio.
+- `public/art.js`: the banner, the intel, the ten animals and the icons, all drawn in SVG. `FACES` and the animals are in the same order as `VOICES` in `sfx.js`.
+- `public/sfx.js`: the sounds, animal voices included, made on the spot with Web Audio.
 - `public/fonts/`: Londrina Solid (cut down and renamed "Sopo Lettering", as its licence asks) and Plus Jakarta Sans, both under the SIL Open Font License in `LICENSES.txt`.
-- `public/share.jpg`, `icon*`, `app.webmanifest`: the link preview, the app icon and "add to home screen".
+- `public/share.jpg`, `icon*`, `app.webmanifest`: the link preview, the app icon and "add to home screen". Browsers and Cloudflare keep pictures for a day, so raise the `?v=` numbers in `index.html` and `app.webmanifest` when you change one.
 - `server.js`: static files, private rooms and public rooms. Each phone is sent only its own players' cards.
 - `chat.js`, `blocklist.txt`: nicknames and the chat filter.
 - `test.js`: run with `npm test`.
