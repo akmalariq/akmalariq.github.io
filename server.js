@@ -87,7 +87,7 @@ const tell = (room, text) => post(room, { sys: true, text });
 
 // Every change goes through here, so the chat, the clock and the phones stay in step.
 function change(room, fn) {
-  const g = room.game, was = { phase: g.phase, round: g.round, clues: g.r?.clues.length || 0 };
+  const g = room.game, was = { phase: g.phase, round: g.round, clues: g.r?.clues.length || 0, draws: g.pick?.draws || 0 };
   fn();
   if (g.open) { narrate(room, was); schedule(room); }
   wake(room);
@@ -95,6 +95,7 @@ function change(room, fn) {
 
 function narrate(room, was) {
   const g = room.game, r = g.r, who = id => g.players.find(p => p.id === id);
+  if (g.pick?.draws > was.draws) tell(room, 'Topiknya dikocok ulang.');
   if (!r) return;
   const fresh = g.round !== was.round;
   if (fresh) tell(room, `Ronde ${g.round}: ${r.blind ? `topik ${CATS[PAIRS[r.topic].cat]}. Kata satu orang beda tipis, dan nggak ada yang tahu siapa.` : `topik ${TOPICS[r.topic].name}. Satu orang di sini intel.`}`);
@@ -103,16 +104,18 @@ function narrate(room, was) {
     if (c.word) post(room, { clue: true, from: p.id, name: p.name, color: p.color, text: c.word });
     else if (!p.gone) tell(room, `${p.name} nggak kasih petunjuk.`);
   }
+  const lap = n => Math.floor(n / r.order.length);
+  if (g.phase === 'clues' && !fresh && lap(r.clues.length) > lap(was.clues)) tell(room, `Putaran ${lap(r.clues.length) + 1}. ${r.blind ? 'Katanya tetap sama.' : 'Kata rahasianya ganti.'}`);
   if (g.phase === was.phase && !fresh) return;
   if (g.phase === 'discuss') tell(room, 'Semua petunjuk udah masuk. Siapa intelnya?');
   if (g.phase === 'vote') tell(room, 'Waktunya voting.');
-  if (r.outcome) tell(room, `${who(r.imp).name} intelnya. Katanya: ${view(g, '').r.word}.`);
+  if (r.outcome) tell(room, `${who(r.imp).name} intelnya. Katanya: ${view(g, '').r.answers.join(' dan ')}.`);
 }
 
 // A new step starts a new clock. More people arriving can only bring the start forward.
 function schedule(room) {
   const g = room.game, n = present(g).length;
-  const step = g.phase === 'lobby' ? `lobby ${lobbyWait(n)}` : [g.phase, g.round, g.r?.clues.length, g.r?.guesses.length].join(' ');
+  const step = g.phase === 'lobby' ? `lobby ${lobbyWait(n)}` : [g.phase, g.round, g.pick?.draws, g.r?.clues.length, g.r?.named, g.r?.guesses.length].join(' ');
   if (step === room.step) return;
   const wait = (g.phase === 'lobby' ? lobbyWait(n) : WAIT[g.phase]) * 1000 * PACE;
   const sooner = g.phase === 'lobby' && room.step.startsWith('lobby') && room.ends || Infinity;
@@ -196,7 +199,7 @@ function publicMove(room, client, a) {
       return change(room, () => drop(room, p, 'reported'));
     }
     case 'leave': return change(room, () => drop(room, me));
-    case 'pick': case 'seen': case 'ready': case 'vote': case 'tie': case 'guess': return change(room, () => act(g, client, a));
+    case 'pick': case 'redraw': case 'seen': case 'ready': case 'vote': case 'tie': case 'guess': return change(room, () => act(g, client, a));
     default: no('Langkahnya nggak dikenal.');
   }
 }

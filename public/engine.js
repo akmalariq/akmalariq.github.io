@@ -9,96 +9,101 @@ export const CATS = {
   horor: 'Horor lokal', nusantara: 'Nusantara', sejarah: 'Sejarah', keluarga: 'Keluarga & hari raya', nostalgia: 'Nostalgia',
 };
 
-const T = (cat, name, words) => ({ cat, name, words: words.split(',') });
-// Sixteen words each, short enough for a phone. Change EDITION below if you reorder or remove any.
+const T = (cat, name, words) => ({ cat, name, words: words.split(/, ?/) });
+// Four rows of four look-alikes, so that one clue fits several words and nobody gives the word away by accident.
+// Keep words short enough for a phone. Change EDITION below if you reorder or remove any.
 export const TOPICS = [
-  T('sekolah', 'Drama SMA', 'Upacara,Kantin,Remedial,Bolos,Nyontek,Guru BK,OSIS,Piket,Rapor,Ekskul,MPLS,Study tour,Wali kelas,PR,Class meeting,Seragam'),
-  T('sekolah', 'Mata pelajaran', 'Matematika,Fisika,Kimia,Biologi,Sejarah,Geografi,Ekonomi,Sosiologi,PJOK,Seni budaya,PPKn,Bahasa Inggris,Agama,Informatika,Prakarya,Bahasa Jepang'),
-  T('sekolah', 'Isi tas sekolah', 'Tipe-X,LKS,Tumbler,Powerbank,Bekal,Penggaris,Tisu,Parfum,Cermin,Jas hujan,Earphone,Buku tulis,Uang kas,Sisir,Kunci motor,Kartu pelajar'),
-  T('sekolah', 'Alasan telat', 'Macet,Ban bocor,Ketiduran,Hujan,Sakit perut,Lupa hari,Bensin habis,Ditilang,Alarm mati,Nyasar,Antre mandi,Banjir,KRL gangguan,Dompet tinggal,Nganter adik,Kucing lahiran'),
-  T('sekolah', 'Ekskul', 'Basket,Futsal,Pramuka,Paskibra,Padus,Teater,Band,Modern dance,Silat,PMR,Jurnalistik,Robotik,Voli,Fotografi,KIR,Cheerleader'),
+  T('sekolah', 'Drama SMA', 'Remedial,Susulan,Ulangan,Try out, Bolos,Cabut,Izin,Telat, Guru BK,Wali kelas,Guru piket,Kepsek, Class meeting,Pensi,Study tour,Perpisahan'),
+  T('sekolah', 'Mata pelajaran', 'Matematika,Fisika,Kimia,Akuntansi, Sejarah,PPKn,Sosiologi,Geografi, Bahasa Inggris,Bahasa Jepang,Bahasa Arab,Bahasa Jawa, Seni budaya,Prakarya,PJOK,Informatika'),
+  T('sekolah', 'Isi tas sekolah', 'Pulpen,Pensil,Spidol,Stabilo, Buku tulis,Buku paket,LKS,Binder, Parfum,Sisir,Cermin,Lip balm, Powerbank,Charger,Earphone,Kalkulator'),
+  T('sekolah', 'Alasan telat', 'Macet,Ban bocor,Bensin habis,Ditilang, Ketiduran,Alarm mati,Begadang,Lupa hari, Hujan,Banjir,Mati lampu,Air mati, Sakit perut,Antre mandi,Nganter adik,Cari kunci'),
+  T('sekolah', 'Ekskul', 'Basket,Futsal,Voli,Badminton, Pramuka,Paskibra,PMR,Pecinta alam, Padus,Band,Modern dance,Teater, Jurnalistik,Fotografi,KIR,Robotik'),
 
-  T('kampus', 'Hidup mahasiswa', 'Skripsi,Dosen,Kating,War KRS,IPK,UTS,Titip absen,Revisi,Sidang,Wisuda,KKN,Magang,Beasiswa,Kelas pagi,Presentasi,Organisasi'),
-  T('kampus', 'Anak kos', 'Indomie,Galon,Ibu kos,Jemuran,Token listrik,Akhir bulan,Rice cooker,Kasur,Wi-Fi,Kipas,Kunci kamar,Laundry,Tetangga,Kecoa,Telur,Jam malam'),
-  T('kampus', 'Tugas kelompok', 'Beban,Ketua,PPT,Google Docs,Deadline,Grup WA,Ngilang,Print,Revisi,Begadang,Referensi,AI,Presentasi,Jilid,Kerkom,Alasan'),
-  T('kampus', 'Jurusan kuliah', 'Kedokteran,Hukum,Teknik,Psikologi,DKV,Sastra,Akuntansi,Ilkom,Farmasi,Arsitektur,Manajemen,Pertanian,HI,Filsafat,Perfilman,Matematika'),
+  T('kampus', 'Hidup mahasiswa', 'Skripsi,Revisi,Sidang,Bimbingan, UTS,UAS,Kuis,Praktikum, Dosen,Kating,Asdos,Kaprodi, KKN,Magang,Organisasi,Lomba'),
+  T('kampus', 'Anak kos', 'Token listrik,Galon,Wi-Fi,Gas, Indomie,Telur,Nasi,Sarden, Ibu kos,Penjaga kos,Tetangga,Anak baru, Kasur,Kipas,Lemari,Rice cooker'),
+  T('kampus', 'Tugas kelompok', 'PPT,Canva,Word,Google Docs, Ketua,Beban,Tukang print,Presenter, Ngilang,Telat,Ghosting,Alasan, Deadline,Revisi,Begadang,Kerkom'),
+  T('kampus', 'Jurusan kuliah', 'Kedokteran,Farmasi,Gizi,Psikologi, Teknik mesin,Teknik sipil,Arsitektur,Informatika, Akuntansi,Manajemen,Ekonomi,Bisnis, Hukum,HI,Ilkom,Sastra'),
+  T('kampus', 'Ospek', 'Kakak galak,Ketua panitia,Maba,Mentor, Name tag,Topi kertas,Pita,Papan nama, Yel-yel,Games,Pentas seni,Sambutan, Dihukum,Push up,Telat,Baris'),
 
-  T('kantor', 'Derita karjimut', 'Gajian,Tanggal tua,Lembur,UMR,BPJS,Slip gaji,Potongan,Paylater,Resign,THR,Cicilan,Promo,Bekal,Kasbon,Reimburse,Naik gaji'),
-  T('kantor', 'Drama kantor', 'Meeting,Bos,HRD,Deadline,Revisi,Pantry,Absen,Gosip,Cuti,Zoom,Printer,Kopi,Grup kantor,Makan siang,Tenggo,Budak korporat'),
-  T('kantor', 'Cari kerja', 'Interview,CV,LinkedIn,Psikotes,Loker,Walk in,Magang,Portofolio,Kontrak,Probation,Orang dalam,Gaji,MCU,Job fair,Ditolak,Surat lamaran'),
-  T('kantor', 'Bahasa anak Jaksel', 'Which is,Literally,Basically,Healing,Overthink,Prefer,Insecure,Toxic,Vibes,Random,Anyway,Relate,Bestie,Deep talk,Burnout,Honestly'),
-  T('kantor', 'Bahasa chat kantor', 'Noted,Follow up,ASAP,Mohon arahan,Terlampir,Izin cuti,Reminder,CC,Reschedule,Feedback,Approval,Best regards,Mohon maaf,Brief,Urgent,Siap Pak'),
-  T('kantor', 'Kerja sampingan', 'Ojol,Jastip,Dropship,Barista,Les privat,Desain,Affiliate,Live jualan,Jual takjil,Fotografer,MC,Thrifting,Admin olshop,Freelance,Penulis,Edit video'),
+  T('kantor', 'Derita karjimut', 'Gaji,THR,Bonus,Komisi, Cicilan,Paylater,Kasbon,Pinjol, Potongan,BPJS,Pajak,Denda telat, Lembur,Meeting,Revisi,Deadline'),
+  T('kantor', 'Drama kantor', 'Bos,HRD,Senior,Anak magang, Gosip,Cari muka,Nyinyir,Adu domba, Pantry,Lift,Toilet,Smoking area, Meeting,Zoom,Briefing,Evaluasi'),
+  T('kantor', 'Cari kerja', 'CV,Portofolio,Surat lamaran,Ijazah, Interview,Psikotes,MCU,Nego gaji, Loker,Job fair,LinkedIn,Walk in, Magang,Kontrak,Probation,Karyawan tetap'),
+  T('kantor', 'Bahasa anak Jaksel', 'Literally,Basically,Honestly,Actually, Overthink,Insecure,Burnout,Anxious, Healing,Me time,Staycation,Self reward, Toxic,Red flag,Ghosting,Drama'),
+  T('kantor', 'Bahasa chat kantor', 'Noted,Siap Pak,Baik Bu,Well noted, ASAP,Urgent,Segera,Hari ini, Follow up,Reminder,Cek email,Ditunggu, Izin sakit,Izin cuti,Izin telat,WFH'),
+  T('kantor', 'Kerja sampingan', 'Ojol,Kurir,Sopir,Jastip, Dropship,Affiliate,Live jualan,Admin olshop, Desain,Edit video,Penulis,Fotografer, Les privat,MC,Barista,Penyanyi kafe'),
 
-  T('jajan', 'Jajanan pinggir jalan', 'Cilok,Seblak,Cireng,Batagor,Siomay,Telur gulung,Sempol,Cimol,Basreng,Martabak,Gorengan,Es teh,Corndog,Takoyaki,Dimsum,Rujak'),
-  T('jajan', 'Warung pecel lele', 'Lele,Ayam,Bebek,Tahu,Tempe,Sambal,Lalapan,Nasi uduk,Kobokan,Es jeruk,Tenda,Pengamen,Usus,Kol goreng,Kerupuk,Tisu gulung'),
-  T('jajan', 'Ngopi cantik', 'Matcha,Kopi susu,Croissant,Colokan,Wi-Fi,Laptop,Playlist,Barista,Oat milk,OOTD,Tumbler,Antre,Rooftop,Cheesecake,Americano,Struk'),
-  T('jajan', 'Nongkrong', 'Wacana,Patungan,Telat,Otw,Gitar,UNO,Curhat,Gosip,Karaoke,Gorengan,Nobar,Biliar,Photobox,Hujan,Pulang duluan,Split bill'),
-  T('jajan', 'Warteg', 'Orek,Telur balado,Sayur sop,Kangkung,Kerupuk,Es teh,Etalase,Kuah,Sambal,Bakwan,Tongkol,Nasi setengah,Perkedel,Semur,Kursi panjang,Ngutang'),
-  T('jajan', 'Minimarket', 'Kasir,Promo,Struk,Kresek,Tebus murah,Es krim,Parkir,Roti,Pulsa,Sabun,Kembalian,Member,Kopi,Sosis,Mi instan,Donasi'),
+  T('jajan', 'Jajanan pinggir jalan', 'Cilok,Cimol,Cireng,Cilor, Batagor,Siomay,Dimsum,Bakso goreng, Sempol,Telur gulung,Sosis bakar,Maklor, Martabak,Kue cubit,Pukis,Kue pancong'),
+  T('jajan', 'Warung pecel lele', 'Lele,Nila,Gurame,Bawal, Ayam,Bebek,Puyuh,Burung dara, Tahu,Tempe,Terong,Kol goreng, Sambal,Lalapan,Nasi uduk,Kremes'),
+  T('jajan', 'Ngopi cantik', 'Americano,Latte,Cappuccino,Kopi susu, Matcha,Thai tea,Cokelat,Teh tarik, Croissant,Cheesecake,Brownies,Donat, Wi-Fi,Colokan,Laptop,Playlist'),
+  T('jajan', 'Nongkrong', 'Wacana,Ngaret,Otw,Batal, UNO,Monopoli,Mabar,Biliar, Gitaran,Karaoke,Nobar,Konser, Curhat,Gosip,Debat,Deep talk'),
+  T('jajan', 'Warteg', 'Orek,Tahu,Tempe,Perkedel, Kangkung,Sayur sop,Toge,Daun singkong, Telur balado,Telur dadar,Telur asin,Ceplok, Tongkol,Teri,Lele,Cumi'),
+  T('jajan', 'Minimarket', 'Kasir,Tukang parkir,Satpam,Kurir, Promo,Diskon,Tebus murah,Cashback, Struk,Kresek,Kembalian,Kartu member, Es krim,Cokelat,Keripik,Permen'),
 
-  T('jakarta', 'Tempat di Jakarta', 'Monas,Ancol,Blok M,Kota Tua,SCBD,Tebet,Kemang,Senopati,PIK,Ragunan,Tanah Abang,Glodok,GBK,Bundaran HI,TMII,Pasar Senen'),
-  T('jakarta', 'Pejuang KRL', 'Manggarai,Transit,Gerbong,Peron,Eskalator,Kartu,Kursi,Satpam,Ketiduran,Payung,Ransel,Bogor,Bekasi,Telat,Rebutan,Gangguan'),
-  T('jakarta', 'Transportasi', 'Ojol,KRL,MRT,LRT,Busway,Angkot,Bajaj,Taksi,Kereta cepat,Bemo,Opang,Kopaja,Skuter,Damri,Jalan kaki,Kapal feri'),
-  T('jakarta', 'Paling Jakarta', 'Macet,Banjir,Polusi,Klakson,Pak Ogah,Parkir liar,Demo,CFD,Gedung,Mal,Ganjil genap,Pengamen,Galian,Panas,Ondel-ondel,Flyover'),
-  T('jakarta', 'Betawi', 'Ondel-ondel,Kerak telor,Lenong,Bir pletok,Soto Betawi,Roti buaya,Palang pintu,Abang None,Tanjidor,Silat,Kebaya encim,Gambang kromong,Dodol,Si Pitung,Petasan,Gabus pucung'),
-  T('jakarta', 'Weekend di Jakarta', 'CFD,Lari pagi,Padel,Blok M,Museum,GBK,Pilates,Mal,Konser,Brunch,Tebet Eco Park,Tidur,Kondangan,Nobar,Bioskop,Staycation'),
+  T('jakarta', 'Tempat di Jakarta', 'Senopati,Kemang,SCBD,Blok M, Ancol,Ragunan,TMII,Monas, Tanah Abang,Mangga Dua,Pasar Senen,Glodok, PIK,Kelapa Gading,Pluit,Sunter'),
+  T('jakarta', 'Pejuang KRL', 'Manggarai,Tanah Abang,Duri,Sudirman, Bogor,Bekasi,Depok,Tangerang, Peron,Eskalator,Gerbong,Gate, Ketiduran,Kelewatan,Telat,Berdiri'),
+  T('jakarta', 'Transportasi', 'KRL,MRT,LRT,Kereta cepat, Angkot,Bajaj,Bemo,Becak, Ojol,Opang,Taksi,Taksi online, Busway,Kopaja,Damri,Travel'),
+  T('jakarta', 'Paling Jakarta', 'Macet,Klakson,Ganjil genap,Flyover, Banjir,Hujan,Polusi,Panas, Pak Ogah,Tukang parkir,Pengamen,Ojol, Gedung,Mal,Apartemen,Proyek'),
+  T('jakarta', 'Betawi', 'Kerak telor,Soto Betawi,Gabus pucung,Nasi ulam, Ondel-ondel,Lenong,Tanjidor,Topeng Betawi, Dodol,Roti buaya,Kembang goyang,Bir pletok, Silat,Palang pintu,Si Pitung,Jawara'),
+  T('jakarta', 'Weekend di Jakarta', 'Lari pagi,Sepedaan,Pilates,Padel, Bioskop,Konser,Karaoke,Nobar, Museum,Pameran,Ragunan,Kota Tua, Rebahan,Tidur,Bersih-bersih,Maraton film'),
 
-  T('pop', 'Podcast', 'Host,Bintang tamu,Mikrofon,Headphone,Sponsor,Studio,Clickbait,Deep talk,Spill,Cerita horor,Klarifikasi,Klip viral,Kopi,Subscribe,Nangis,Dua jam'),
-  T('pop', 'Event Jakarta', 'PRJ,Java Jazz,We The Fest,Synchronize,JakCloth,Comic Con,Comifuro,GIIAS,CFD,Art Jakarta,Big Bad Wolf,Lebaran Betawi,Fashion Week,Pensi,Maraton,Tahun baruan'),
-  T('pop', 'War tiket konser', 'Lightstick,Calo,VIP,Festival,Fancam,Setlist,Encore,Photocard,Fanchant,Merch,Antrean,Jas hujan,Bias,Pingsan,Serak,Nabung'),
-  T('pop', 'Genre musik', 'Dangdut,Koplo,Indie,K-pop,Keroncong,Campursari,Metal,Jazz,Hip hop,Punk,Qasidah,Funkot,Pop Melayu,Gambus,Akustik,Remix'),
-  T('pop', 'Anak skena', 'Totebag,Tumbler,Kopi,Gigs,Vinyl,Analog,Thrifting,Kaos band,Zine,Kacamata,Kumis,Blok M,Poster,Headphone,Fixie,Playlist'),
-  T('pop', 'Nonton bioskop', 'Popcorn,Trailer,Horor,Spoiler,Kursi pojok,Tiket,Midnight,Subtitle,Antre,AC dingin,Post credit,Anak kecil,Sekuel,Main HP,Nangis,Studio'),
-  T('pop', 'Anak olahraga', 'Lari pagi,Padel,Pilates,Hyrox,Strava,Gym,Medali,Sepatu lari,Race pack,Fun run,CFD,GBK,Pace,Kram,Tumbler,Garis finis'),
+  T('pop', 'Podcast', 'Host,Bintang tamu,Produser,Editor, Mikrofon,Headphone,Kamera,Lampu, Curhat,Klarifikasi,Spill,Debat, Subscribe,Like,Komen,Share'),
+  T('pop', 'Event Jakarta', 'Java Jazz,We The Fest,Synchronize,Pestapora, PRJ,GIIAS,Big Bad Wolf,JakCloth, Comic Con,Comifuro,Art Jakarta,Fashion Week, Maraton,Fun run,CFD,Tahun baruan'),
+  T('pop', 'War tiket konser', 'Antrean,Loading,Sold out,Refund, VIP,Festival,Tribun,Early entry, Lightstick,Photocard,Merch,Banner, Encore,Setlist,Opening,Fanchant'),
+  T('pop', 'Genre musik', 'Dangdut,Koplo,Campursari,Keroncong, Rock,Metal,Punk,Emo, K-pop,J-pop,Pop Melayu,Pop, Jazz,Indie,Akustik,Folk'),
+  T('pop', 'Anak skena', 'Vinyl,Kaset,CD,Walkman, Totebag,Kaos band,Topi,Jaket, Kamera analog,Kamera digital,Polaroid,Photobox, Gigs,Thrifting,Pameran,Nongkrong'),
+  T('pop', 'Nonton bioskop', 'Popcorn,Soda,Nachos,Hotdog, Horor,Komedi,Romantis,Action, Trailer,Iklan,Post credit,Sekuel, Kursi depan,Kursi pojok,Kursi tengah,Lorong'),
+  T('pop', 'Anak olahraga', 'Padel,Tenis,Badminton,Pingpong, Pilates,Yoga,Gym,Zumba, Lari pagi,Maraton,Fun run,Trail run, Medali,Jersey,Race pack,Strava'),
 
-  T('internet', 'Anak TikTok', 'FYP,POV,Duet,Live,Filter,Sound,Spill,Keranjang,Endorse,Challenge,Viral,Komen,Joget,Ring light,Algoritma,Streak'),
-  T('internet', 'Istilah gaul', 'Aura,Rizz,Kicep,Gercep,Gabut,Mager,Baper,Salting,Healing,Red flag,FOMO,Cringe,Kalcer,Nolep,NPC,Sus'),
-  T('internet', 'Meme +62', 'Kucing oren,Emak matic,Sein kiri,Tukang parkir,Rojali,Rohana,Sound horeg,Aura farming,Netizen,Bang jago,Intel bakso,Tung tung sahur,Jaket ojol,Kang cilok,Orang dalam,Pak Ogah'),
-  T('internet', 'Belanja online', 'Checkout,COD,Paylater,Ongkir,Kurir,Paket,Rating,Live,Voucher,Flash sale,Bubble wrap,Refund,Unboxing,Tanggal kembar,Keranjang,Resi'),
-  T('internet', 'Grup WA', 'Stiker,Hoaks,Centang biru,Salah kirim,Voice note,Read doang,Admin,Keluar grup,Polling,Status,Arsip,Mute,Tag semua,Foto profil,Japri,Selamat pagi'),
-  T('internet', 'Anak gamer', 'Mobile Legends,Roblox,Free Fire,Push rank,AFK,Top up,Skin,Noob,Lag,Mabar,Warnet,Valorant,Comeback,Headset,Voice chat,Begadang'),
+  T('internet', 'Anak TikTok', 'FYP,Viral,Trending,Algoritma, Joget,Duet,Challenge,Lipsync, Filter,Ring light,Sound,Transisi, Endorse,Affiliate,Live,Keranjang'),
+  T('internet', 'Istilah gaul', 'Gabut,Mager,Rebahan,Bosen, Baper,Salting,Bucin,Galau, Rizz,Aura,Slay,Kalcer, Cringe,Norak,Alay,Jamet'),
+  T('internet', 'Meme +62', 'Emak matic,Sein kiri,Bang jago,Anak racing, Rojali,Rohana,Tukang parkir,Pak Ogah, Sound horeg,Telolet,Tung tung sahur,Joget Sadbor, Kucing oren,Intel bakso,Netizen,Kang cilok'),
+  T('internet', 'Belanja online', 'Voucher,Flash sale,Cashback,Gratis ongkir, COD,Paylater,Transfer,E-wallet, Kurir,Paket,Resi,Gudang, Rating,Refund,Komplain,Unboxing'),
+  T('internet', 'Grup WA', 'Stiker,GIF,Emoji,Meme, Hoaks,Broadcast,Iklan,Selamat pagi, Read doang,Mute,Arsip,Keluar grup, Voice note,Video call,Telepon,Polling'),
+  T('internet', 'Anak gamer', 'Mobile Legends,Free Fire,PUBG,Valorant, Roblox,Minecraft,The Sims,Harvest Moon, Noob,AFK,Toxic,Lag, Skin,Diamond,Top up,Battle pass'),
 
-  T('cinta', 'Tahap PDKT', 'Gebetan,Chat,Seen,Story,Stalking,Jalan bareng,Nembak,Ditolak,Friendzone,Ghosting,HTS,Baper,Kode,Modus,Jadian,Backstreet'),
-  T('cinta', 'Habis putus', 'Mantan,Balikan,Blokir,Move on,Nangis,Lagu galau,LDR,Bosan,Barang mantan,Unfollow,Karma,Restu,Curhat,Ketemu lagi,Story galau,Es krim'),
-  T('cinta', 'Kencan hemat', 'Nasi goreng,Taman,Bioskop,Naik motor,Es krim,Mal,Museum,Photobox,Sunset,Angkringan,Perpus,Bakso,Toko buku,CFD,Ragunan,Split bill'),
-  T('cinta', 'Sinetron', 'Amnesia,Tertukar,Mertua,Azab,Warisan,Tabrakan,Kembar,Koma,Nyamar,Tampar,Orang kaya,Nangis,Racun,Penjara,Balas dendam,Zoom muka'),
-  T('cinta', 'Red flag', 'Posesif,Gengsi,Slow respon,Anak mama,Playing victim,Bahas mantan,Love bombing,Pelit,Bohong,Cek HP,Ngilang,Cemburuan,Kasar,Toxic,Ngatur,Silent treatment'),
+  T('cinta', 'Tahap PDKT', 'Gebetan,Crush,Mantan,HTS, Stalking,Modus,Kode,Gombal, Ditolak,Friendzone,Ghosting,PHP, Jalan bareng,Telponan,Chat,Bales story'),
+  T('cinta', 'Habis putus', 'Blokir,Unfollow,Hapus foto,Ganti nomor, Nangis,Lagu galau,Begadang,Curhat, Balikan,CLBK,Ketemu lagi,Kangen, Orang ketiga,LDR,Restu,Bosan'),
+  T('cinta', 'Kencan hemat', 'Taman,Pantai,Alun-alun,CFD, Bakso,Mi ayam,Nasi goreng,Angkringan, Bioskop,Photobox,Timezone,Karaoke, Museum,Perpus,Toko buku,Pameran'),
+  T('cinta', 'Sinetron', 'Amnesia,Koma,Lumpuh,Buta, Mertua,Ibu tiri,Pelakor,Saudara tiri, Tertukar,Kembar,Nyamar,Anak hilang, Tabrakan,Diculik,Diracun,Jatuh'),
+  T('cinta', 'Red flag', 'Posesif,Cemburuan,Ngatur,Cek HP, Ngilang,Slow respon,Cuek,Silent treatment, Bohong,Selingkuh,Ingkar janji,Banyak rahasia, Kasar,Egois,Pelit,Gengsi'),
 
-  T('horor', 'Hantu lokal', 'Pocong,Kuntilanak,Tuyul,Genderuwo,Leak,Sundel bolong,Suster ngesot,Wewe gombel,Kuyang,Babi ngepet,Jelangkung,Palasik,Banaspati,Jenglot,Siluman,Begu ganjang'),
-  T('horor', 'Tempat angker', 'Jeruk Purut,Jembatan Ancol,Rumah Kentang,Casablanca,Toko Merah,Kuburan,Toilet sekolah,Rumah kosong,Beringin,Gudang,Sumur tua,Rumah sakit,Lift kosong,Gunung,Basement,Kamar hotel'),
-  T('horor', 'Uji nyali', 'Senter,Kamera,Merinding,Bau melati,Suara,Lorong,Malam Jumat,Kesurupan,Doa,Kabur,Boneka,Mati lampu,Bayangan,Dingin,Ketawa,Nangis'),
-  T('horor', 'Kata orang tua', 'Potong kuku,Duduk di pintu,Siul malam,Kupu-kupu,Kedutan,Hujan panas,Foto bertiga,Nasi sisa,Nyapu malam,Buka payung,Magrib,Kucing hitam,Gerhana,Mimpi gigi,Duduk di bantal,Angka 13'),
+  T('horor', 'Hantu lokal', 'Kuntilanak,Sundel bolong,Wewe gombel,Suster ngesot, Pocong,Tuyul,Genderuwo,Jerangkong, Leak,Kuyang,Banaspati,Siluman, Babi ngepet,Jenglot,Jelangkung,Nyi Blorong'),
+  T('horor', 'Tempat angker', 'Rumah kosong,Rumah tua,Vila,Gudang, Rumah sakit,Kamar mayat,Kuburan,Ambulans, Toilet sekolah,Kelas kosong,Lab,Perpus, Basement,Lift,Lorong,Tangga darurat'),
+  T('horor', 'Uji nyali', 'Suara,Ketawa,Nangis,Bisikan, Senter,Lilin,Mati lampu,Bayangan, Merinding,Keringetan,Gemetar,Pingsan, Bau melati,Dupa,Kemenyan,Bau busuk'),
+  T('horor', 'Kata orang tua', 'Siul malam,Potong kuku,Nyapu malam,Keluar magrib, Kupu-kupu,Cicak,Kucing hitam,Burung hantu, Kedutan,Mimpi gigi,Telinga denging,Bersin, Duduk di pintu,Duduk di bantal,Buka payung,Foto bertiga'),
+  T('horor', 'Dunia mistis', 'Keris,Batu akik,Jimat,Susuk, Boneka,Cermin,Topeng,Lukisan, Kemenyan,Dupa,Lilin,Kembang, Santet,Pelet,Pesugihan,Guna-guna'),
 
-  T('nusantara', 'Cerita rakyat', 'Malin Kundang,Bawang Merah,Timun Mas,Sangkuriang,Roro Jonggrang,Lutung Kasarung,Si Kancil,Danau Toba,Keong Mas,Si Pitung,Jaka Tarub,Ande Ande Lumut,Calon Arang,Nyi Blorong,Joko Kendil,Cindelaras'),
-  T('nusantara', 'Tari daerah', 'Saman,Kecak,Jaipong,Piring,Pendet,Reog,Tor-tor,Serimpi,Barong,Cakalele,Zapin,Topeng,Kuda lumping,Gandrung,Poco-poco,Sajojo'),
-  T('nusantara', 'Makanan daerah', 'Rendang,Pempek,Gudeg,Rawon,Papeda,Coto,Betutu,Bika ambon,Soto Banjar,Tinutuan,Mie Aceh,Nasi liwet,Karedok,Rujak cingur,Lumpia,Sei sapi'),
-  T('nusantara', 'Tradisi daerah', 'Ngaben,Rambu Solo,Lompat batu,Pacu jalur,Karapan sapi,Sekaten,Ogoh-ogoh,Tabuik,Pasola,Siraman,Tedak siten,Bakar batu,Debus,Seren taun,Palang pintu,Nyepi'),
-  T('nusantara', 'Alat musik', 'Angklung,Gamelan,Sasando,Kolintang,Tifa,Kendang,Suling,Saluang,Rebab,Gong,Bonang,Kecapi,Rebana,Talempong,Ceng-ceng,Serunai'),
-  T('nusantara', 'Panggilan daerah', 'Mas,Mbak,Teteh,Akang,Abang,Mpok,Uda,Uni,Bli,Cak,Ning,Lae,Ito,Daeng,Pace,Mace'),
-  T('nusantara', 'Tempat wisata', 'Borobudur,Bromo,Raja Ampat,Danau Toba,Ubud,Komodo,Dieng,Malioboro,Prambanan,Kuta,Lombok,Rinjani,Bunaken,Toraja,Puncak,Belitung'),
+  T('nusantara', 'Cerita rakyat', 'Malin Kundang,Sangkuriang,Danau Toba,Batu Menangis, Bawang Merah,Ande Ande Lumut,Keong Mas,Cindelaras, Roro Jonggrang,Lutung Kasarung,Jaka Tarub,Nyi Roro Kidul, Si Kancil,Timun Mas,Si Pitung,Buto Ijo'),
+  T('nusantara', 'Tari daerah', 'Kecak,Pendet,Barong,Legong, Saman,Piring,Zapin,Tor-tor, Jaipong,Topeng,Serimpi,Merak, Kuda lumping,Reog,Poco-poco,Sajojo'),
+  T('nusantara', 'Makanan daerah', 'Rendang,Gulai,Dendeng,Semur, Rawon,Soto,Coto,Konro, Pempek,Tekwan,Otak-otak,Batagor, Gudeg,Pecel,Karedok,Gado-gado'),
+  T('nusantara', 'Tradisi daerah', 'Ngaben,Rambu Solo,Tahlilan,Nyekar, Karapan sapi,Pacu jalur,Pasola,Adu domba, Ogoh-ogoh,Sekaten,Seren taun,Grebeg, Siraman,Tedak siten,Palang pintu,Tujuh bulanan'),
+  T('nusantara', 'Alat musik', 'Angklung,Gamelan,Kolintang,Talempong, Kendang,Rebana,Tifa,Bedug, Suling,Saluang,Harmonika,Terompet, Sasando,Kecapi,Rebab,Ukulele'),
+  T('nusantara', 'Panggilan daerah', 'Mas,Mbak,Cak,Ning, Akang,Teteh,Aa,Neng, Uda,Uni,Abang,Kakak, Bli,Gus,Daeng,Lae'),
+  T('nusantara', 'Tempat wisata', 'Borobudur,Prambanan,Dieng,Malioboro, Bromo,Rinjani,Merapi,Papandayan, Kuta,Ubud,Uluwatu,Canggu, Raja Ampat,Bunaken,Komodo,Belitung'),
 
-  T('sejarah', 'Sejarah Indonesia', 'Proklamasi,Sumpah Pemuda,VOC,Majapahit,Sriwijaya,Borobudur,Romusha,Bambu runcing,Kartini,Diponegoro,Pancasila,Gajah Mada,Batavia,Rempah,Merah Putih,Tanam paksa'),
-  T('sejarah', 'Kerajaan Nusantara', 'Majapahit,Sriwijaya,Mataram,Demak,Kutai,Banjar,Singasari,Kediri,Pajajaran,Samudra Pasai,Ternate,Tidore,Gowa,Banten,Aceh,Cirebon'),
-  T('sejarah', 'Jakarta tempo dulu', 'Batavia,Jayakarta,Trem,Oplet,Becak,Delman,Sunda Kelapa,Kota Tua,Fatahillah,Si Pitung,Si Jagur,VOC,Kanal,Pasar Baru,Glodok,Nyai Dasima'),
+  T('sejarah', 'Sejarah Indonesia', 'Proklamasi,Sumpah Pemuda,Pancasila,Merah Putih, VOC,Rempah,Tanam paksa,Romusha, Diponegoro,Pattimura,Kartini,Cut Nyak Dien, Majapahit,Sriwijaya,Gajah Mada,Borobudur'),
+  T('sejarah', 'Kerajaan Nusantara', 'Majapahit,Singasari,Kediri,Mataram, Demak,Banten,Cirebon,Aceh, Sriwijaya,Samudra Pasai,Kutai,Pajajaran, Ternate,Tidore,Gowa,Bone'),
+  T('sejarah', 'Jakarta tempo dulu', 'Trem,Oplet,Becak,Delman, Batavia,Jayakarta,Sunda Kelapa,Betawi, Kota Tua,Fatahillah,Toko Merah,Pasar Baru, Si Pitung,Si Jampang,Nyai Dasima,Si Manis'),
+  T('sejarah', 'Pahlawan nasional', 'Diponegoro,Pattimura,Imam Bonjol,Hasanuddin, Kartini,Cut Nyak Dien,Dewi Sartika,Martha Tiahahu, Soekarno,Hatta,Sjahrir,Tan Malaka, Sudirman,Bung Tomo,Gatot Subroto,Ahmad Yani'),
 
-  T('keluarga', 'Lebaran', 'Mudik,Ketupat,THR,Takbiran,Nastar,Baju baru,Halalbihalal,Sarung,Macet,Zakat,Opor,Bedug,Sungkeman,Kapan nikah,Petasan,Khong Guan'),
-  T('keluarga', 'Bulan puasa', 'Sahur,Bukber,War takjil,Kolak,Imsak,Ngabuburit,Tarawih,Es buah,Kurma,Begadang,Mudik,Petasan,Sarung,Haus,Azan Magrib,Gorengan'),
-  T('keluarga', 'Kondangan', 'Prasmanan,Amplop,Pelaminan,Batik,Kebaya,Souvenir,Penghulu,Organ tunggal,Undangan,Janur,Mantan,Antre,Es buah,Kambing guling,Siomay,Foto'),
-  T('keluarga', 'Pertanyaan tante', 'Kapan lulus,Kapan nikah,Kerja di mana,Gaji berapa,Gemukan ya,Pacar mana,Ranking berapa,Kuliah apa,Kok diem,Umur berapa,Anak siapa,Kok kurus,Ingat Tante,Kapan nyusul,Kok sendiri,Udah makan'),
-  T('keluarga', 'Tujuh belasan', 'Balap karung,Panjat pinang,Makan kerupuk,Tarik tambang,Upacara,Bendera,Tumpeng,Karnaval,Kelereng,Egrang,Joget balon,Umbul-umbul,Gapura,Pak RT,Hadiah,Jalan sehat'),
-  T('keluarga', 'Hari raya', 'Lebaran,Natal,Nyepi,Imlek,Waisak,Angpao,Ketupat,Pohon Natal,Barongsai,Ogoh-ogoh,THR,Lampion,Kue keranjang,Nastar,Kurban,Baju baru'),
+  T('keluarga', 'Lebaran', 'Ketupat,Opor,Rendang,Sambal goreng, Nastar,Kastengel,Putri salju,Khong Guan, Mudik,Macet,Tiket,Arus balik, Sungkeman,Halalbihalal,THR,Takbiran'),
+  T('keluarga', 'Bulan puasa', 'Sahur,Imsak,Buka,Azan Magrib, Kolak,Es buah,Kurma,Gorengan, Tarawih,Tadarus,Pesantren kilat,Itikaf, Ngabuburit,Bukber,War takjil,Petasan'),
+  T('keluarga', 'Kondangan', 'Batik,Kebaya,Gaun,Jas, Amplop,Souvenir,Kado,Undangan, Prasmanan,Kambing guling,Siomay,Es buah, Pelaminan,Ijab kabul,Foto bareng,Organ tunggal'),
+  T('keluarga', 'Pertanyaan tante', 'Kapan lulus,Kapan sidang,Ranking berapa,Kuliah apa, Kapan nikah,Kapan nyusul,Pacar mana,Kok sendiri, Kerja di mana,Gaji berapa,Udah PNS,Kapan mapan, Udah makan,Nambah lagi,Kok gemukan,Kok kurus'),
+  T('keluarga', 'Tujuh belasan', 'Balap karung,Balap kelereng,Balap bakiak,Egrang, Panjat pinang,Tarik tambang,Joget balon,Makan kerupuk, Upacara,Bendera,Indonesia Raya,Paskibra, Karnaval,Tumpeng,Malam puncak,Gapura'),
+  T('keluarga', 'Hari raya', 'Lebaran,Idul Adha,Natal,Imlek, Nyepi,Waisak,Galungan,Tahun baru, Ketupat,Nastar,Kue keranjang,Opor, Angpao,THR,Kado,Parsel'),
 
-  T('nostalgia', 'Mainan bocah', 'Layangan,Kelereng,Tamiya,Beyblade,Tazos,Bekel,Congklak,PS2,Yoyo,Sepeda,Petak umpet,Gasing,Lompat tali,Monopoli,Tamagotchi,Egrang'),
-  T('nostalgia', 'Jajanan SD', 'Cilok,Permen karet,Telur gulung,Es lilin,Cakwe,Arum manis,Kue cubit,Mi lidi,Gulali,Es mambo,Cokelat koin,Makaroni,Es potong,Rambut nenek,Permen susu,Kerupuk'),
-  T('nostalgia', 'Zaman BBM', 'SMS,Miscall,Nokia,BBM,Invite PIN,Nada dering,Pulsa,Snake,Bluetooth,Antena,Casing,Infrared,Friendster,Facebook,Warnet,MP3'),
+  T('nostalgia', 'Mainan bocah', 'Layangan,Kelereng,Gasing,Egrang, Tamiya,Beyblade,Yoyo,Tazos, Congklak,Bekel,Lompat tali,Masak-masakan, Petak umpet,Petak jongkok,Gobak sodor,Polisi maling'),
+  T('nostalgia', 'Jajanan SD', 'Es lilin,Es mambo,Es potong,Es serut, Permen karet,Gulali,Arum manis,Permen susu, Telur gulung,Cilok,Sosis goreng,Mi lidi, Kue cubit,Rambut nenek,Kue leker,Cakwe'),
+  T('nostalgia', 'Zaman BBM', 'BBM,SMS,Facebook,Friendster, Nokia,BlackBerry,Sony Ericsson,Esia, Pulsa,Miscall,Nada dering,Invite PIN, Warnet,MP3,Snake,Rental PS'),
+  T('nostalgia', 'Kartun Minggu pagi', 'Doraemon,Shinchan,Detektif Conan,Ninja Hatori, Dragon Ball,Naruto,One Piece,Inuyasha, Digimon,Pokemon,Beyblade,Yu-Gi-Oh, SpongeBob,Tom and Jerry,Scooby Doo,Popeye'),
 ];
 
 // Intel nggak sadar: two words close enough that the odd one out may not notice.
 const pairs = (cat, list) => list.split(',').map(p => ({ cat, words: p.split('/') }));
 export const PAIRS = [
   ...pairs('sekolah', 'Guru BK/Wali kelas,Bolos/Izin,Remedial/Susulan,Kantin/Koperasi,Study tour/Kemah,OSIS/Pramuka,PR/Ulangan,Upacara/Senam pagi'),
-  ...pairs('kampus', 'Skripsi/Tesis,UTS/UAS,Kating/Maba,KKN/Magang,Kosan/Kontrakan,Wisuda/Sidang,Dosen/Guru,Perpus/Kafe'),
+  ...pairs('kampus', 'Skripsi/Tesis,UTS/UAS,Kating/Maba,KKN/Magang,Kosan/Kontrakan,Wisuda/Sidang,Dosen/Guru,Perpus/Toko buku'),
   ...pairs('kantor', 'Gajian/THR,Bos/HRD,Resign/Cuti,Lembur/Begadang,UMR/Uang saku,Kasbon/Paylater,Zoom/Video call,Interview/Sidang,CV/Portofolio'),
   ...pairs('jajan', 'Cilok/Cimol,Cireng/Bakwan,Bakso/Siomay,Matcha/Thai tea,Kopi susu/Americano,Pecel lele/Ayam geprek,Warteg/Nasi Padang,Es teh/Es jeruk,Martabak/Kue cubit,Seblak/Mi ayam'),
   ...pairs('jakarta', 'KRL/MRT,Blok M/SCBD,Ancol/Dufan,Ojol/Taksi,Macet/Banjir,Monas/Bundaran HI,Angkot/Bajaj,Tanah Abang/Pasar Senen,Ondel-ondel/Badut,Satpam/Tukang parkir'),
@@ -107,9 +112,9 @@ export const PAIRS = [
   ...pairs('cinta', 'Mantan/Gebetan,PDKT/HTS,Jomblo/LDR,Bucin/Baper,Nembak/Melamar,Cemburu/Posesif,Ghosting/Putus,Move on/Healing,Kencan/Nongkrong'),
   ...pairs('horor', 'Pocong/Kuntilanak,Tuyul/Babi ngepet,Kuburan/Rumah kosong,Kesurupan/Ketindihan,Santet/Pelet,Dukun/Peramal,Mimpi buruk/Film horor,Jelangkung/Boneka'),
   ...pairs('nusantara', 'Rendang/Gulai,Pempek/Otak-otak,Rawon/Soto,Angklung/Gamelan,Batik/Songket,Bromo/Rinjani,Barong/Reog,Malin Kundang/Sangkuriang,Kuta/Ancol,Wayang/Ondel-ondel'),
-  ...pairs('sejarah', 'Majapahit/Sriwijaya,Borobudur/Prambanan,Proklamasi/Sumpah Pemuda,Batavia/Jayakarta,Kartini/Cut Nyak Dien,Keris/Bambu runcing,Becak/Delman'),
+  ...pairs('sejarah', 'Majapahit/Sriwijaya,Borobudur/Prambanan,Proklamasi/Sumpah Pemuda,Batavia/Jayakarta,Kartini/Cut Nyak Dien,Keris/Bambu runcing,Becak/Delman,Soekarno/Hatta,Diponegoro/Pattimura'),
   ...pairs('keluarga', 'Mudik/Liburan,Kondangan/Arisan,Ketupat/Lontong,THR/Angpao,Batik/Kebaya,Nastar/Kastengel,Amplop/Kado,Sahur/Bukber,Takjil/Gorengan,Lebaran/Natal'),
-  ...pairs('nostalgia', 'Layangan/Pesawat kertas,Kelereng/Bekel,Warnet/Rental PS,Congklak/Monopoli,Petak umpet/Polisi maling,SMS/BBM,Tamiya/Beyblade,Permen karet/Gulali'),
+  ...pairs('nostalgia', 'Layangan/Pesawat kertas,Kelereng/Bekel,Warnet/Rental PS,Congklak/Monopoli,Petak umpet/Polisi maling,SMS/BBM,Tamiya/Beyblade,Permen karet/Gulali,Doraemon/Shinchan,Naruto/One Piece'),
 ];
 
 const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
@@ -119,11 +124,11 @@ const fail = m => { throw new Error(m); };
 const clean = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().replace(/\s+/g, ' ').slice(0, n);
 
 // Goes up whenever TOPICS changes, so a game saved on a phone never points at the wrong words.
-const EDITION = 2;
+const EDITION = 3;
 
 // An open game is a public room: it has no host, and the server moves it along on a clock.
 export const newGame = (host, open = false) => ({
-  edition: EDITION, host, open, rev: 1, phase: 'lobby', mode: 'classic', cats: [], choose: 'vote', players: [], nextId: 1, round: 0,
+  edition: EDITION, host, open, rev: 1, phase: 'lobby', mode: 'classic', laps: 2, cats: [], choose: 'vote', players: [], nextId: 1, round: 0,
   used: [], usedPairs: [], dealer: null, pick: null, r: null,
 });
 
@@ -139,7 +144,9 @@ export function resume(g) {
 export const present = g => g.players.filter(p => !p.gone);
 const isGone = (g, id) => !present(g).some(p => p.id === id);
 const isDone = g => g.phase === 'result' || g.phase === 'over';
-const turn = r => r.order[r.clues.length % r.order.length];
+// Every lap starts one seat further on, so nobody has to go first twice.
+const lap = r => Math.floor(r.clues.length / r.order.length);
+const turn = r => r.order[(r.clues.length + lap(r)) % r.order.length];
 const cats = g => g.cats.length ? g.cats : Object.keys(CATS);
 const freeColors = g => [...Array(MAX).keys()].filter(c => !g.players.some(p => p.color === c));
 
@@ -151,25 +158,40 @@ function unused(g, key, all, cat) {
   return left;
 }
 
-// Up to three things to vote on: topics, or just categories when a topic name would give too much away.
-function offers(g) {
-  if (g.mode === 'blind') return shuffle(cats(g)).slice(0, 3);
-  const mixed = shuffle(unused(g, 'used', TOPICS, cats(g)));
-  const fresh = mixed.filter((t, i) => mixed.findIndex(u => TOPICS[u].cat === TOPICS[t].cat) === i);
-  return [...fresh, ...mixed.filter(t => !fresh.includes(t))].slice(0, 3);
+// What could come up: topics, or just categories when a topic name would give too much away.
+const pool = g => g.mode === 'blind' ? cats(g) : unused(g, 'used', TOPICS, cats(g));
+
+// Three to vote on, from different categories if possible. Ones the table has already turned down come last.
+function offers(g, shown = []) {
+  const left = shuffle(pool(g)), out = [];
+  const fresh = t => !shown.includes(t), apart = t => g.mode === 'blind' || !out.some(o => TOPICS[o].cat === TOPICS[t].cat);
+  while (out.length < 3 && left.length) {
+    const at = [t => fresh(t) && apart(t), fresh, apart, () => true].map(ok => left.findIndex(ok)).find(i => i >= 0);
+    out.push(...left.splice(at, 1));
+  }
+  return out;
 }
 
 function start(g) {
-  g.players = present(g);
-  if (g.players.length < MIN) fail(`Butuh minimal ${MIN} pemain.`);
+  const here = present(g);
+  if (here.length < MIN) fail(`Butuh minimal ${MIN} pemain.`);
+  g.players = here;
   g.r = null;
   const options = offers(g);
   if (g.choose === 'random' || options.length < 2) return deal(g, options[0]);
-  g.pick = { options, votes: {} };
+  g.pick = { options, shown: options, votes: {}, draws: 0 };
   g.phase = 'pick';
 }
 
-// Most votes wins. A tie, or no votes at all, is settled at random.
+// Nobody likes these: three others. Strangers get two redraws, friends as many as they want.
+const canRedraw = g => pool(g).length > g.pick.options.length && (!g.open || g.pick.draws < 2);
+function redraw(g) {
+  const { options: was, shown, draws } = g.pick, seen = pool(g).every(t => shown.includes(t)) ? was : shown;
+  const options = offers(g, seen);
+  g.pick = { options, shown: [...seen, ...options], votes: {}, draws: draws + 1 };
+}
+
+// Most votes wins. A tie, or no votes at all, is settled at random. A vote of -1 asked for other topics.
 function decide(g) {
   const { options, votes } = g.pick, n = options.map((_, i) => Object.values(votes).filter(v => v === i).length);
   deal(g, options[pick(n.flatMap((v, i) => v === Math.max(...n) ? [i] : []))]);
@@ -182,13 +204,16 @@ function deal(g, choice) {
   const at = Math.max(0, g.players.findIndex(p => p.id === g.dealer));
   const from = g.round === 0 ? rnd(g.players.length) : at;
   const order = g.players.map((_, i) => g.players[(from + i) % g.players.length].id);
+  const laps = !g.open ? g.laps : g.players.length < 7 ? 2 : 1;
   g.pick = null;
   g.dealer = order[0];
   g.round++;
   g.r = {
-    // Classic: secret is the word's place in the topic. Blind: which of the pair the warga hold.
-    blind, laps: blind && g.players.length < 7 ? 2 : 1, topic, secret: rnd(blind ? 2 : 16), imp: pick(g.players).id, order, seen: [], clues: [], ready: [], votes: {},
-    tied: [], accused: null, guesses: [], left: g.players.length === 3 ? 2 : 1, outcome: null, points: {},
+    // Classic: a new secret word for every lap of clues, as places in the topic. More clues about one word would give it away.
+    // Blind: which of the pair the warga hold, for the whole round.
+    blind, laps, topic, secrets: blind ? [rnd(2)] : shuffle([...Array(16).keys()]).slice(0, laps), imp: pick(g.players).id, order, seen: [], clues: [], ready: [], votes: {},
+    // The intel has to name every secret word: how many are done, wrong guesses at the next one, and mistakes left.
+    tied: [], accused: null, named: 0, guesses: [], left: g.players.length === 3 ? 2 : 1, outcome: null, points: {},
   };
   g.phase = 'reveal';
 }
@@ -226,8 +251,10 @@ function count(g) {
 // Move on as soon as nobody still at the table is being waited for.
 function settle(g) {
   if (g.phase === 'pick') {
-    if (present(g).length < MIN) { g.phase = 'lobby'; g.pick = null; }
-    else if (present(g).every(p => g.pick.votes[p.id] != null)) decide(g);
+    const here = present(g), votes = here.map(p => g.pick.votes[p.id]);
+    if (here.length < MIN) { g.phase = 'lobby'; g.pick = null; }
+    else if (votes.filter(v => v === -1).length * 2 > here.length) redraw(g);
+    else if (votes.every(v => v != null)) decide(g);
     return;
   }
   const r = g.r, here = r.order.filter(id => !isGone(g, id));
@@ -317,6 +344,7 @@ export function act(g, client, a) {
       break;
     }
     case 'mode': host(); phase('lobby', 'result'); g.mode = a.mode === 'blind' ? 'blind' : 'classic'; break;
+    case 'laps': host(); phase('lobby', 'result'); g.laps = [1, 2, 3].includes(a.n) ? a.n : 2; break;
     case 'choose': host(); phase('lobby', 'result'); g.choose = a.by === 'random' ? 'random' : 'vote'; break;
     // Tap to add or remove a category. An empty list means all of them.
     case 'cat': {
@@ -336,6 +364,17 @@ export function act(g, client, a) {
       break;
     }
     case 'pick-close': host(); phase('pick'); decide(g); break;
+    // Other topics, please. The host just gets them, anyone else needs more than half the table.
+    case 'redraw': {
+      phase('pick');
+      const own = present(g).filter(p => p.client === client);
+      if (!own.length || !canRedraw(g)) fail('Topiknya nggak bisa dikocok lagi.');
+      for (const p of own) { g.pick.votes[p.id] = -1; p.idle = 0; }
+      if (isHost) redraw(g); else settle(g);
+      break;
+    }
+    // The topic falls flat after all: drop this round and choose again. Nobody scores.
+    case 'swap': host(); phase('reveal', 'clues', 'discuss'); start(g); break;
     case 'seen': phase('reveal'); seat(a.id); if (!r.seen.includes(a.id)) r.seen.push(a.id); settle(g); break;
     case 'clue': {
       phase('clues'); seat(a.id);
@@ -345,6 +384,15 @@ export function act(g, client, a) {
       break;
     }
     case 'vote-open': host(); phase('discuss'); g.phase = 'vote'; break;
+    // Still arguing: another lap of clues, with a new word to look at first.
+    case 'more': {
+      host(); phase('discuss');
+      if (r.laps >= 3) fail('Petunjuknya udah cukup. Voting aja.');
+      r.laps++;
+      if (!r.blind) { r.secrets.push(pick([...Array(16).keys()].filter(i => !r.secrets.includes(i)))); r.seen = []; }
+      g.phase = r.blind ? 'clues' : 'reveal';
+      break;
+    }
     // In open games the vote starts once more than half are ready.
     case 'ready': {
       phase('discuss'); seat(a.id);
@@ -363,9 +411,10 @@ export function act(g, client, a) {
     case 'tie': phase('tie'); seat(r.order[0]); r.tied.includes(a.for) && !isGone(g, a.for) || fail('Pilih salah satu yang seri.'); accuse(g, a.for); break;
     case 'guess': {
       phase('guess'); seat(r.imp);
-      if (!Number.isInteger(a.word) || a.word < 0 || a.word > 15 || r.guesses.includes(a.word)) fail('Pilih kata lain.');
-      r.guesses.push(a.word); r.left--;
-      if (a.word === r.secret) finish(g, 'stolen'); else if (!r.left) finish(g, 'caught');
+      if (!Number.isInteger(a.word) || a.word < 0 || a.word > 15 || r.guesses.includes(a.word) || r.secrets.slice(0, r.named).includes(a.word)) fail('Pilih kata lain.');
+      if (a.word !== r.secrets[r.named]) { r.guesses.push(a.word); if (!--r.left) finish(g, 'caught'); }
+      else if (++r.named === r.secrets.length) finish(g, 'stolen');
+      else r.guesses = [];
       break;
     }
     case 'lobby': host(); g.phase = 'lobby'; g.r = null; g.pick = null; break;
@@ -379,23 +428,23 @@ export function act(g, client, a) {
 export function view(g, client, online = () => true) {
   const r = g.r, done = isDone(g);
   const v = {
-    rev: g.rev, phase: g.phase, open: !!g.open, mode: g.mode, cats: g.cats, choose: g.choose, round: g.round, host: client === g.host,
+    rev: g.rev, phase: g.phase, open: !!g.open, mode: g.mode, laps: g.laps, cats: g.cats, choose: g.choose, round: g.round, host: client === g.host,
     players: g.players.map(p => ({ id: p.id, name: p.name, score: p.score, color: p.color, mine: p.client === client && !p.gone, host: p.client === g.host, gone: !!p.gone, online: !p.gone && online(p.client) })),
   };
   if (g.pick) v.pick = {
     options: g.pick.options.map(o => g.mode === 'blind' ? { name: CATS[o] } : { name: TOPICS[o].name, cat: CATS[TOPICS[o].cat] }),
-    votes: g.pick.votes,
+    votes: g.pick.votes, draws: g.pick.draws, more: canRedraw(g),
   };
   if (!r) return v;
   const cards = {}, pair = r.blind && PAIRS[r.topic].words, topic = !r.blind && TOPICS[r.topic];
-  for (const p of present(g)) if (p.client === client && r.order.includes(p.id)) cards[p.id] = pair ? { word: pair[p.id === r.imp ? 1 - r.secret : r.secret] } : p.id === r.imp ? { imp: true } : { secret: r.secret };
+  for (const p of present(g)) if (p.client === client && r.order.includes(p.id)) cards[p.id] = pair ? { word: pair[p.id === r.imp ? 1 - r.secrets[0] : r.secrets[0]] } : p.id === r.imp ? { imp: true } : { secrets: r.secrets };
   v.r = {
     // In blind mode nothing here may hint at whose word is the odd one. The category is known to all.
     ...(pair ? { blind: true, topic: CATS[PAIRS[r.topic].cat] } : { topic: topic.name, words: topic.words }),
-    turn: turn(r), lap: Math.floor(r.clues.length / r.order.length) + 1, laps: r.laps, order: r.order, seen: r.seen, clues: r.clues, ready: r.ready, cards,
-    voted: Object.keys(r.votes).map(Number), tied: r.tied, accused: r.accused, guesses: r.guesses, left: r.left,
+    turn: turn(r), lap: Math.min(lap(r) + 1, r.laps), laps: r.laps, order: r.order, seen: r.seen, clues: r.clues, ready: r.ready, cards,
+    voted: Object.keys(r.votes).map(Number), tied: r.tied, accused: r.accused, named: pair ? [] : r.secrets.slice(0, r.named), guesses: r.guesses, left: r.left,
   };
   if (g.phase === 'guess' || done) v.r.imp = r.imp;
-  if (done) Object.assign(v.r, { word: pair ? pair[r.secret] : topic.words[r.secret], decoy: pair ? pair[1 - r.secret] : null, votes: r.votes, outcome: r.outcome, points: r.points });
+  if (done) Object.assign(v.r, { answers: r.secrets.map(i => (pair || topic.words)[i]), decoy: pair ? pair[1 - r.secrets[0]] : null, votes: r.votes, outcome: r.outcome, points: r.points });
   return v;
 }

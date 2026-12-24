@@ -113,6 +113,7 @@ const all = {
   caught: () => { drum(0, 150, .6); gong(0, 196, .42); radio(.12); [784, 659, 523].forEach((f, i) => tone(.5 + i * .13, f, .26, { type: 'square', g: .13 })); },
   escaped: () => { radio(0); tone(.28, 420, .7, { to: 1700, g: .32, type: 'triangle' }); [0, .1, .26, .36].forEach(t => wood(.95 + t, 700, .4)); },
   stolen: () => { tone(0, 988, .1, { type: 'square', g: .17 }); tone(.09, 1319, .6, { type: 'square', g: .17 }); },
+  right: () => { tone(0, 784, .12, { type: 'square', g: .15 }); tone(.11, 1047, .34, { type: 'square', g: .15 }); },
   wrong: () => { tone(0, 330, .2, { type: 'square', g: .17 }); tone(.2, 233, .42, { type: 'square', g: .17 }); },
   stop: () => { drum(0, 120, .5); tone(.12, 300, .5, { to: 110, g: .2, type: 'triangle' }); },
   win: () => { [523, 587, 659, 784, 880, 1047].forEach((f, i) => angklung(i * .14, f)); angklung(.98, 1047); angklung(.98, 784); angklung(.98, 659); gong(.98, 196, .35); },

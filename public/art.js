@@ -117,8 +117,11 @@ ${CROWD.map(([i, x, y, k, back]) => back ? guest(i, x, y, k) : '').join('')}${le
 /* ---------- small icons ---------- */
 const icon = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 export const CROWN = `<svg class="crown" viewBox="0 0 44 30" aria-hidden="true"><path d="M5 26L2.500 8l10 7L22 2.500 31.500 15l10-7L39 26z" fill="#ffc765" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/></svg>`;
+// For the bit of trivia: one of the bulbs from the string of lights.
+export const BULB = `<svg viewBox="0 0 48 58" aria-hidden="true"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 3C13 3 5 11 5 21c0 7 4 11 7 15 2 3 3 5 3 8h18c0-3 1-5 3-8 3-4 7-8 7-15C43 11 35 3 24 3z" fill="#ffc765"/><path d="M17 23l7 5 7-5M24 28v15" fill="none"/><path d="M15 44h18v7a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4zM15 49h18" fill="#d19c55"/></g><path d="M12 20c1-5 4-8 9-9" fill="none" stroke="#fff3c9" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 export const IC = {
   back: icon('M15 5l-7 7 7 7'), help: icon('M9 9.500a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18v.01'),
   loud: icon('M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11'), mute: icon('M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5'),
+  dice: icon('M5 5h14v14H5zM9 9v.01M15 9v.01M12 12v.01M9 15v.01M15 15v.01'),
   share: icon('M12 15V4M8 7.500L12 3.500l4 4M5 12v7h14v-7'),
 };
