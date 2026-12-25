@@ -1,0 +1,686 @@
+/* =============================================================================
+   PORTFOLIO LANDING — the public-work index
+   Loaded only on /. Tokens come from css/tokens.css; no colour literals.
+   ========================================================================== */
+
+body[data-page="home"] {
+    background: var(--bg-primary);
+}
+
+/* ---------------------------------------------------------------- hero ---- */
+
+.pf-hero {
+    padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--border);
+}
+
+.pf-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+}
+
+.pf-display {
+    max-width: 13ch;
+    margin: .6rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 7.4vw, 6.2rem);
+    font-weight: 500;
+    line-height: .92;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+.pf-lede {
+    max-width: 58ch;
+    margin: 1.6rem 0 0;
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 1.5vw, 1.18rem);
+    line-height: 1.65;
+}
+
+.pf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 2rem;
+}
+
+.pf-actions .btn {
+    min-height: 44px;
+}
+
+.pf-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--border);
+    background: var(--border);
+}
+
+.pf-stat {
+    padding: 1.1rem 1rem 0 0;
+    background: var(--bg-primary);
+}
+
+.pf-stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.pf-stat span {
+    display: block;
+    margin-top: .45rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    line-height: 1.45;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.pf-now {
+    padding: 1.5rem 0 0 1.75rem;
+    border-left: 1px solid var(--border);
+}
+
+.pf-now > p:not(.ed-eyebrow) {
+    margin: .8rem 0 1.4rem;
+    color: var(--text-secondary);
+    font-size: .97rem;
+    line-height: 1.65;
+}
+
+.pf-now dl {
+    display: grid;
+    gap: .9rem;
+    margin: 0;
+}
+
+.pf-now dt {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.pf-now dd {
+    margin: .2rem 0 0;
+    font-size: .92rem;
+    line-height: 1.5;
+}
+
+.pf-now__link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    margin-top: 1.5rem;
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .05em;
+    text-decoration: none;
+}
+
+.pf-now__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* -------------------------------------------------------------- section ---- */
+
+.pf-section {
+    scroll-margin-top: 96px;
+    padding: clamp(3.5rem, 7vw, 6rem) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.pf-section__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.pf-section__head h2 {
+    max-width: 20ch;
+    margin: .45rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -.035em;
+}
+
+.pf-section__head p:not(.ed-eyebrow) {
+    max-width: 44ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: .98rem;
+    line-height: 1.6;
+}
+
+/* -------------------------------------------------------------- products --- */
+
+.pf-products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--border);
+}
+
+.pf-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background var(--dur-hover) var(--ease-out);
+}
+
+.pf-card:hover {
+    background: var(--bg-elevated);
+}
+
+.pf-card__media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elevated);
+}
+
+.pf-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    filter: saturate(.88);
+    transition: transform var(--dur-panel) var(--ease-out), filter var(--dur-panel) var(--ease-out);
+}
+
+.pf-card:hover .pf-card__media img {
+    transform: scale(1.025);
+    filter: saturate(1);
+}
+
+.pf-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .7rem;
+    padding: clamp(1.15rem, 2vw, 1.55rem);
+}
+
+.pf-card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.pf-card h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -.025em;
+}
+
+.pf-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.pf-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin: .1rem 0 0;
+}
+
+.pf-tags span {
+    padding: .25rem .45rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .04em;
+    line-height: 1.3;
+}
+
+.pf-card__open {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 32px;
+    margin-top: auto;
+    padding-top: .9rem;
+    border-top: 1px solid var(--border);
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .03em;
+}
+
+.pf-card__open > span:first-child {
+    font-weight: 600;
+}
+
+.pf-card__host {
+    color: var(--text-muted);
+    font-size: .7rem;
+    white-space: nowrap;
+    transition: color var(--dur-hover) var(--ease-out);
+}
+
+.pf-card:hover .pf-card__host {
+    color: var(--text-secondary);
+}
+
+.pf-card__host span {
+    display: inline-block;
+    font-size: .9rem;
+    transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.pf-card:hover .pf-card__host span {
+    transform: translate(2px, -2px);
+}
+
+/* The one full-width card. */
+.pf-card--feature {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    background: var(--bg-elevated);
+}
+
+.pf-card--feature .pf-card__media {
+    aspect-ratio: auto;
+    min-height: 340px;
+    border-right: 1px solid var(--border);
+    border-bottom: 0;
+}
+
+.pf-card--feature .pf-card__body {
+    justify-content: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.pf-card--feature h3 {
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+}
+
+.pf-card--feature p {
+    max-width: 44ch;
+    font-size: 1rem;
+}
+
+.pf-card__feature-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    width: fit-content;
+    margin-bottom: .2rem;
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.pf-card__feature-label::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--status-online);
+    content: "";
+}
+
+.pf-footnote {
+    margin: 1.5rem 0 0;
+    color: var(--text-muted);
+    font-size: .82rem;
+    line-height: 1.65;
+}
+
+.pf-footnote a {
+    color: var(--text-secondary);
+    text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------- capabilities --- */
+
+.pf-capabilities {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.pf-capability {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-strong);
+}
+
+.pf-capability__num {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: .62rem;
+    letter-spacing: .08em;
+}
+
+.pf-capability h3 {
+    margin: .9rem 0 .55rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+}
+
+.pf-capability p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+/* ----------------------------------------------------------- work / CTA --- */
+
+.pf-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    padding: clamp(1.5rem, 4vw, 2.8rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-secondary);
+}
+
+.pf-work h2 {
+    max-width: 18ch;
+    margin: .5rem 0 .9rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -.03em;
+}
+
+.pf-work p {
+    max-width: 56ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: .95rem;
+    line-height: 1.65;
+}
+
+.pf-work__meta {
+    display: inline-block;
+    margin-top: 1.2rem !important;
+    padding-top: .9rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted) !important;
+    font-family: var(--font-mono);
+    font-size: .72rem !important;
+    letter-spacing: .03em;
+}
+
+.pf-work__links {
+    display: grid;
+    align-content: start;
+    border-top: 1px solid var(--border-strong);
+}
+
+.pf-work__links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 48px;
+    padding: .7rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: .9rem;
+    text-decoration: none;
+}
+
+.pf-work__links a:hover {
+    color: var(--accent-text);
+}
+
+.pf-work__links span {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+}
+
+/* -------------------------------------------------------------- contact --- */
+
+.pf-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+}
+
+.pf-contact h2 {
+    max-width: 16ch;
+    margin: .5rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 500;
+    line-height: .98;
+    letter-spacing: -.04em;
+}
+
+.pf-contact p {
+    max-width: 52ch;
+    margin: 1rem 0 0;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+.pf-contact__links {
+    display: grid;
+    gap: .7rem;
+}
+
+.pf-contact__links .btn {
+    justify-content: center;
+    min-height: 44px;
+}
+
+.pf-contact__fine {
+    margin: 0;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    line-height: 1.6;
+    letter-spacing: .03em;
+}
+
+/* --------------------------------------------------------------- more ------ */
+
+.pf-more {
+    margin-top: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-secondary);
+}
+
+.pf-more summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .8rem;
+    align-items: center;
+    min-height: 58px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.pf-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.pf-more summary:hover {
+    background: var(--bg-elevated);
+}
+
+.pf-more summary span:first-child {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -.02em;
+}
+
+.pf-more summary span:nth-child(2) {
+    overflow: hidden;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pf-more__plus {
+    color: var(--accent-text);
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.pf-more[open] .pf-more__plus {
+    transform: rotate(45deg);
+}
+
+.pf-products--more {
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+}
+
+/* Visible keyboard focus on the portfolio's own interactive surfaces. */
+.pf-card:focus-visible,
+.pf-more summary:focus-visible,
+.pf-work__links a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------- responsive - */
+
+@media (max-width: 1020px) {
+    .pf-hero__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .pf-now {
+        padding: 1.5rem 0 0;
+        border-top: 1px solid var(--border);
+        border-left: 0;
+    }
+
+    .pf-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pf-card--feature {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr;
+    }
+
+    .pf-card--feature .pf-card__media {
+        min-height: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        aspect-ratio: 16 / 9;
+    }
+
+    .pf-capabilities,
+    .pf-work,
+    .pf-contact {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .pf-display {
+        font-size: clamp(3rem, 15vw, 4.6rem);
+    }
+
+    .pf-section__head {
+        display: block;
+    }
+
+    .pf-section__head p:not(.ed-eyebrow) {
+        margin-top: .7rem;
+    }
+
+    .pf-products {
+        grid-template-columns: 1fr;
+    }
+
+    .pf-stat {
+        padding-right: .5rem;
+    }
+
+    .pf-stat span {
+        font-size: .68rem;
+    }
+
+    .pf-more summary {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .pf-more summary span:nth-child(2) {
+        display: none;
+    }
+
+    .pf-card--feature .pf-card__body {
+        padding: 1.3rem;
+    }
+
+    .pf-work {
+        padding: 1.25rem;
+    }
+
+    .pf-contact h2 {
+        font-size: clamp(2.2rem, 11vw, 3.2rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-card,
+    .pf-card__media img,
+    .pf-card__open span:last-child {
+        transition: none;
+    }
+}

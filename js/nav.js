@@ -10,10 +10,19 @@
     // Themes are defined in css/tokens.css. Keep this list in step with the
     // palette blocks there, and with the bootstrap in each page's <head>.
     var THEMES = ['dark', 'light'];
-    var LABELS = { dark: 'dark', light: 'light', contrast: 'high contrast' };
+    var LABELS = { dark: 'dark', light: 'light' };
 
     function currentTheme() {
         return document.documentElement.getAttribute('data-theme') || 'dark';
+    }
+
+    function storedTheme() {
+        try {
+            var saved = localStorage.getItem('theme');
+            return THEMES.indexOf(saved) === -1 ? null : saved;
+        } catch (e) {
+            return null;
+        }
     }
 
     function applyTheme(theme) {
@@ -43,6 +52,9 @@
             toggles.forEach(function (el) {
                 el.setAttribute('title', 'Switch to ' + LABELS[upcoming] + ' theme');
                 el.setAttribute('aria-label', 'Switch to ' + LABELS[upcoming] + ' theme');
+                if (el.id === 'themeToggleMobile') {
+                    el.textContent = 'Switch to ' + LABELS[upcoming] + ' theme';
+                }
             });
         }
 
@@ -56,6 +68,16 @@
             el.addEventListener('click', advance);
         });
 
+        // With no manual choice, follow the OS when it changes mid-session.
+        var media = window.matchMedia('(prefers-color-scheme: light)');
+        if (media.addEventListener) {
+            media.addEventListener('change', function (event) {
+                if (storedTheme()) return;
+                root.setAttribute('data-theme', event.matches ? 'light' : 'dark');
+                describe();
+            });
+        }
+
         describe();
     }
 
@@ -64,19 +86,34 @@
         var menu = document.getElementById('mobile-menu');
         if (!btn || !menu) return;
 
+        function closeMenu(returnFocus) {
+            btn.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            menu.hidden = true;
+            if (returnFocus) btn.focus();
+        }
+
         btn.addEventListener('click', function () {
             var isOpen = btn.classList.toggle('open');
             btn.setAttribute('aria-expanded', String(isOpen));
             menu.hidden = !isOpen;
         });
 
-        // Close after choosing a destination
+        // Close after choosing a destination.
         menu.querySelectorAll('a').forEach(function (link) {
             link.addEventListener('click', function () {
-                btn.classList.remove('open');
-                btn.setAttribute('aria-expanded', 'false');
-                menu.hidden = true;
+                closeMenu(false);
             });
+        });
+
+        // Escape and outside-click close the panel; both return focus to the trigger.
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !menu.hidden) closeMenu(true);
+        });
+        document.addEventListener('click', function (event) {
+            if (menu.hidden) return;
+            if (menu.contains(event.target) || btn.contains(event.target)) return;
+            closeMenu(false);
         });
     }
 
@@ -84,7 +121,7 @@
     function initActiveLink() {
         var path = window.location.pathname;
         var section = path.indexOf('/blog') === 0 ? 'blog'
-            : path.indexOf('/projects') === 0 ? 'work'
+            : path.indexOf('/referensi') === 0 ? 'referensi'
             : null;
 
         document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(function (link) {
@@ -93,7 +130,7 @@
 
             var isMatch =
                 (section === 'blog' && href === '/blog/') ||
-                (section === 'work' && href === '/projects');
+                (section === 'referensi' && href === '/referensi/');
 
             if (isMatch) {
                 link.classList.add('active');

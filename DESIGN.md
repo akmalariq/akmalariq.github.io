@@ -15,6 +15,14 @@ what ships. Supporting detail lives in `docs/STYLE-GUIDE.md`,
 
 ---
 
+> **2026-11-19 — one system.** The neubrutalist landing world described in
+> §1–§8 is retired. The homepage, `/audit/` and `/sample/` now use the same
+> editorial ledger as every other page: EB Garamond display, Manrope text,
+> JetBrains Mono labels, warm ground, hairline rules, 16px panels, indigo as the
+> only signal colour. `css/landing.css` is deleted. The current system, the
+> measured before/after and the reference board live in `docs/UI-REVAMP.md`.
+> The material below is kept as history, not as an instruction.
+
 ## 1. Visual Theme & Atmosphere
 
 **The site is a stamped print artefact in a dark room.**

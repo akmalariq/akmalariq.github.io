@@ -2419,7 +2419,7 @@ body {
 
    Colours come from tokens only — see DESIGN.md rule #1. Error red is derived
    from the existing --status-offline rather than a new literal, so it stays
-   consistent across all three themes.
+   consistent across both themes.
    ========================================================================== */
 
 .consult-form {
@@ -2817,7 +2817,7 @@ body {
 .pipeline-title { font-size: 0.82rem; }
 
 /* The availability badges used to lead with a green dot — the most recognisable
-   tell of a generated page, and it appeared in all three themes on six
+   tell of a generated page, and it appeared in both themes on six
    headings. The sentence beside it already said everything, so the dot was pure
    decoration. The signal it carried survives as one word in the accent colour,
    which is the same information in a form that looks chosen. */

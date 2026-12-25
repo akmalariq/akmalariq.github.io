@@ -238,7 +238,9 @@
       .sort(function (a, b) { return b.v.net - a.v.net; });
 
     tableHost.textContent = '';
-    var tbody = document.createElement('tbody');
+    // `tableHost` is already the <tbody>. Appending a second <tbody> inside it
+    // produced invalid markup and made the header and body columns drift apart;
+    // rows go straight into the host.
     ranked.forEach(function (r) {
       var tr = document.createElement('tr');
       [
@@ -250,9 +252,8 @@
         var td = el('td', i === 0 ? 'opsdash__cat' : null, cell);
         tr.appendChild(td);
       });
-      tbody.appendChild(tr);
+      tableHost.appendChild(tr);
     });
-    tableHost.appendChild(tbody);
   }
 
   function render() {

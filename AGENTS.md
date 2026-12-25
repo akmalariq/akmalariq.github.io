@@ -4,6 +4,13 @@ Static portfolio + a data-engineering blog, built to `dist/` and served by
 Cloudflare Pages (`akmalariq`). Two build inputs: hand-written HTML at the
 repo root, and an Astro blog in `blog-src/` that outputs to `blog/`.
 
+**2026-11-19 revamp: one system.** The homepage, `/audit/` and `/sample/` no
+longer use the neubrutalist `landing.css` (deleted). They load
+`css/editorial.css` after `nav.css` and share the ledger: EB Garamond display,
+Manrope body, JetBrains Mono labels, warm ground, 1px rules, 16px panels, one
+indigo accent. Read `docs/UI-REVAMP.md` for the measured audit, references and
+what is still open. The two-world material later in this file is historical.
+
 **Design system rule #1: structure and theme are separate.** Components read
 design tokens; they never hardcode a colour, radius, font or duration. If you
 are typing a colour value into a component, stop and add a token instead.
@@ -41,7 +48,7 @@ Always prefix shell commands with `rtk` (see the parent `projects/AGENTS.md`).
 
 ```
 1. primitives   fonts · spacing · shape · motion · layout   ← never themed
-2. palettes     [data-theme="dark"] · ["light"] · ["contrast"]   ← colour only
+2. palettes     [data-theme="dark"] · ["light"]                ← colour only
 ```
 
 - `css/style.css` and `css/site.css` contain **zero token declarations**. If
@@ -52,7 +59,7 @@ Always prefix shell commands with `rtk` (see the parent `projects/AGENTS.md`).
 
 ### Themes are attributes, not classes
 
-The theme lives on `<html data-theme="dark|light|contrast">`.
+The theme lives on `<html data-theme="dark|light">`; it defaults to the OS preference and follows the OS until someone toggles it.
 
 - Never write `html.light` or `html.dark` — both were fully migrated away.
   Use `[data-theme="…"]`.
@@ -122,6 +129,8 @@ css/tokens.css        ALL design tokens + every theme palette
 css/nav.css           shared header (the only place navbar CSS belongs)
 css/style.css         legacy base + components (no tokens)
 css/site.css          current components, loads after style.css (no tokens)
+css/editorial.css     page shell for /, /audit/, /sample/ (no tokens)
+css/portfolio.css     / only: public-product gallery, hero stats, work-with-me panel (no tokens)
 js/nav.js             theme cycle, mobile menu, active nav state
 js/app.js             page behaviour: projects grid, reveals, tabs
 data/projects.json    project cards. stats/highlights/tags/flow are REQUIRED keys

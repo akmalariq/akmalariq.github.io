@@ -1,3 +1,7 @@
+> **Historical (pre-2026-11-19).** This audit describes the neubrutalist landing
+> world, which has been retired. See `docs/UI-REVAMP.md` for the current one-system
+> audit and the changes that followed.
+
 # UI audit — akmalariq.dev vs `neubrutalism.com/#anatomy`
 
 **Audit date**: 2026-10-16 in Portuguese  *Live: akmalariq.dev (commit 6ed6437 + 371aade)* | **Sources**: index.html, css/{landing,style,site,tokens,nav}.css, js/{app,nav}.js | **Cross refs**: `docs/STYLE-GUIDE.md`, `docs/STYLE-ROLLOUT.md`, `neubrutalism.com/#anatomy`.

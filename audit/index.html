@@ -12,12 +12,9 @@
             var THEMES = ['dark', 'light'];
             try {
                 var saved = localStorage.getItem('theme') || localStorage.getItem('akmal-portfolio-theme');
-                if (!saved) {
-                    saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-                }
-                if (THEMES.indexOf(saved) === -1) saved = 'dark';
-                root.setAttribute('data-theme', saved);
-                localStorage.setItem('theme', saved);
+                var system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                var theme = THEMES.indexOf(saved) === -1 ? system : saved;
+                root.setAttribute('data-theme', theme);
             } catch (e) {
                 root.setAttribute('data-theme', 'dark');
             }
@@ -49,52 +46,57 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/nav.css">
-    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/editorial.css">
     <script src="/js/nav.js" defer></script>
     <script src="/js/app.js" defer></script>
 </head>
-<body class="home">
+<body data-page="audit">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="header" role="banner">
-    <div class="container">
-        <div class="header-content">
-            <div class="header-logo">
-                <a href="/" class="header-logo-link" aria-label="Akmal Ariq — home">
-                    <span class="name">Akmal Ariq</span>
-                    <span class="title">Data Analytics &amp; AI Engineer</span>
-                </a>
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <a href="/" class="header-logo" aria-label="Akmal Ariq - Home">
+                        <span class="name">Akmal Ariq</span>
+                        <span class="title">Data Analytics &amp; AI Engineer</span>
+                    </a>
+                </div>
+                <nav class="nav" aria-label="Main navigation">
+                    <a href="/#work" class="nav-link">Products</a>
+                    
+                    <a href="/#about" class="nav-link">About</a>
+                    <span class="nav-divider" aria-hidden="true"></span>
+                    <a href="/blog/" class="nav-link">Writing</a>
+                    <a href="/referensi/" class="nav-link">Referensi</a>
+                    
+                    <a href="/#contact" class="btn btn-primary nav-cta">Get in touch</a>
+                    <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme mode">
+                        <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                </nav>
+                <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
-            <nav class="nav" aria-label="Main navigation">
-                <a class="nav-link" href="/#services">Services</a>
-                <a class="nav-link" href="/#pricing">Pricing</a>
-                <a class="nav-link" href="/#about">About</a>
-                <span class="nav-divider" aria-hidden="true"></span>
-                <a class="nav-link" href="/projects">Work</a>
-                <a class="nav-link" href="/blog/">Blog</a>
-                <a class="nav-link" href="/referensi/">Referensi</a>
-                <a class="btn btn-primary nav-cta" href="/#consult">Get in touch</a>
-                <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle theme mode">
-                    <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-4.93-4.93M19.07 4.93l-1.41 1.41"></path></svg>
-                    <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+                <a href="/#work" class="mobile-nav-link">Products</a>
+                
+                <a href="/#about" class="mobile-nav-link">About</a>
+                <a href="/blog/" class="mobile-nav-link">Writing</a>
+                <a href="/referensi/" class="mobile-nav-link">Referensi</a>
+                
+                <a href="/#contact" class="mobile-nav-link">Get in touch</a>
+                <button id="themeToggleMobile" class="mobile-nav-link" style="text-align: left; background: none; border: none; cursor: pointer;">
+                    Toggle Dark/Light Mode
                 </button>
             </nav>
-            <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-                <span></span><span></span><span></span>
-            </button>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-            <a class="mobile-nav-link" href="/#services">Services</a>
-            <a class="mobile-nav-link" href="/#pricing">Pricing</a>
-            <a class="mobile-nav-link" href="/#about">About</a>
-            <a class="mobile-nav-link" href="/projects">Work</a>
-            <a class="mobile-nav-link" href="/blog/">Blog</a>
-            <a class="mobile-nav-link" href="/referensi/">Referensi</a>
-            <a class="mobile-nav-link" href="/#consult">Get in touch</a>
-        </nav>
-    </div>
-</header>
+    </header>
 
 <main id="main">
 
@@ -373,29 +375,26 @@
 
 </main>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-about">
-                <span class="footer-name">Akmal Ariq</span>
-                <p class="footer-text">
-                    Data engineer in Jakarta. I build the monthly report for small retailers and
-                    then keep it running.
-                </p>
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p class="footer-availability">
+                <span class="availability-word">Available</span> for freelance work &middot; Jakarta or remote
+            </p>
+            <div class="footer-content">
+                <p>&copy; <span id="footer-year">2026</span> Akmal Ariq &middot; Data platforms &amp; reporting</p>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/projects/">Work</a>
+                    <a href="/product/">Product</a>
+                    <a href="/guides/">Guides</a>
+                    <a href="/blog/">Blog</a>
+                    <a href="/privacy/">Privacy</a>
+                    <a href="/terms/">Terms</a>
+                    <a href="mailto:akmalariqs@gmail.com">Email</a>
+                </div>
             </div>
-            <nav class="footer-links" aria-label="Footer">
-                <a href="/">Home</a>
-                <a href="/sample/">Free sample report</a>
-                <a href="/audit/">Paid audit</a>
-                <a href="/projects">Work</a>
-                <a href="mailto:akmalariq@protonmail.com">Email</a>
-            </nav>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; <span id="currentYear">2026</span> Akmal Ariq.</p>
-        </div>
-    </div>
-</footer>
+    </footer>
 
 </body>
 </html>

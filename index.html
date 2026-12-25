@@ -4,177 +4,111 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Instant theme + JS flag. Runs before paint.
-         Theme key and default match the blog (shared 'theme' key, OS preference
-         as the default) so the choice carries across akmalariq.dev/blog. -->
+    <!-- Instant theme + JS flag. Runs before paint. Same block as every page. -->
     <script>
         (function () {
             var root = document.documentElement;
             root.classList.add('js');
-            // Themes are enumerated in css/tokens.css; keep this list in step.
             var THEMES = ['dark', 'light'];
             try {
                 var saved = localStorage.getItem('theme') || localStorage.getItem('akmal-portfolio-theme');
-                if (!saved) {
-                    saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-                }
-                if (THEMES.indexOf(saved) === -1) saved = 'dark';
-                root.setAttribute('data-theme', saved);
-                localStorage.setItem('theme', saved);
+                var system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                var theme = THEMES.indexOf(saved) === -1 ? system : saved;
+                root.setAttribute('data-theme', theme);
             } catch (e) {
                 root.setAttribute('data-theme', 'dark');
             }
         })();
     </script>
 
-    <!-- Primary SEO Meta Tags -->
-    <title>Akmal Ariq | Data & AI Engineer — Jakarta</title>
-    <meta name="description" content="I'm Akmal, a data engineer in Jakarta. Four years across banking and retail building pipelines, warehouses and reporting. Available for freelance.">
-    <meta name="keywords" content="Data Analytics Engineer, AI Engineer, Data Engineer, Analytics Engineer, Data Platform, Data Pipeline, dbt, Dagster, Airflow, Debezium, Kafka, ClickHouse, Databricks, BigQuery, SQL Server, Data Warehouse, Dashboard, SQL, Python, Jakarta, Indonesia">
+    <title>Akmal Ariq — data &amp; AI engineer building public tools</title>
+    <meta name="description" content="Data and AI engineer in Jakarta. Twelve live products across maps, data, receipts, events, ERP and pixel art. Open, usable, no waitlist.">
     <meta name="author" content="Akmal Ariq">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0d0d0c">
+    <link rel="canonical" href="https://akmalariq.dev/">
 
-    <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="FWijDq5BVxzjVvjH6AxL6bZFjRF_DcqNKN8E13kg21Y">
     <meta name="google-site-verification" content="google34ffb1b424b5af23">
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://akmalariq.dev/">
-
-    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://akmalariq.dev/">
-    <meta property="og:title" content="Akmal Ariq | Data Analytics &amp; AI Engineer">
-    <meta property="og:description" content="Hi, I'm Akmal &mdash; a data engineer in Jakarta building pipelines, warehouses and the reporting your team actually opens. Fixed-scope freelance work.">
-    <meta property="og:image" content="https://akmalariq.dev/og.png">
-    <meta property="og:site_name" content="Akmal Ariq Portfolio">
-
-    <!-- Twitter Card -->
+    <meta property="og:title" content="Akmal Ariq — data &amp; AI engineer building public tools">
+    <meta property="og:description" content="Twelve live products across maps, data, receipts, events, ERP and pixel art. Built and run in public.">
+    <meta property="og:image" content="https://akmalariq.dev/og-products.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Akmal Ariq — I build small products that do real work">
+    <meta property="og:site_name" content="Akmal Ariq">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://akmalariq.dev/">
-    <meta name="twitter:title" content="Akmal Ariq | Data Analytics &amp; AI Engineer">
-    <meta name="twitter:description" content="Data Analytics &amp; AI Engineer in Jakarta. Cloud data platforms, lakehouses, and automated business dashboards.">
-    <meta name="twitter:image" content="https://akmalariq.dev/og.png">
+    <meta name="twitter:title" content="Akmal Ariq — data &amp; AI engineer building public tools">
+    <meta name="twitter:description" content="Twelve live products across maps, data, receipts, events, ERP and pixel art.">
+    <meta name="twitter:image" content="https://akmalariq.dev/og-products.png">
+    <meta name="twitter:image:alt" content="Akmal Ariq — I build small products that do real work">
     <meta name="twitter:creator" content="@akmalariq">
 
-    <!-- Stylesheets -->
-    <link rel="preload" href="css/style.css" as="style">
-    <!-- Fonts: self-hosted, preloaded, latin subset -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/fonts/ebgaramond-roman.woff2" crossorigin>
     <link rel="stylesheet" href="/css/fonts.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/landing.css" />
     <link rel="stylesheet" href="/css/tokens.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/nav.css">
+    <link rel="stylesheet" href="/css/editorial.css">
+    <link rel="stylesheet" href="/css/portfolio.css">
+    <script src="/js/nav.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/product-order.js" defer></script>
+<!-- analytics:akmal -->
 
-
-    <!-- Structured Data: Person -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Akmal Ariq",
-      "jobTitle": "Data Analytics & AI Engineer",
-      "url": "https://akmalariq.dev",
+      "jobTitle": "Data Engineer",
+      "url": "https://akmalariq.dev/",
       "email": "akmalariqs@gmail.com",
       "sameAs": [
         "https://github.com/akmalariq",
-        "https://linkedin.com/in/akmalariq",
-        "https://twitter.com/akmalariq"
+        "https://linkedin.com/in/akmalariq"
       ],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Kanmo Group"
-      },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Jakarta",
         "addressCountry": "Indonesia"
       },
-      "knowsAbout": [
-        "Data Engineering",
-        "Analytics Engineering",
-        "Data Pipelines",
-        "ETL/ELT",
-        "dbt",
-        "Dagster",
-        "Apache Airflow",
-        "ClickHouse",
-        "Databricks",
-        "SQL Server",
-        "Python",
-        "SQL",
-        "Data Warehousing",
-        "Business Dashboards",
-        "AI Agents"
-      ]
-    }
-    </script>
-
-    <!-- Structured Data: ItemList of Projects -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "Akmal Ariq's Data Engineering Projects",
-      "description": "Portfolio of production-grade data engineering and AI projects",
-      "url": "https://akmalariq.dev/projects",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "SoftwareSourceCode",
-            "name": "Earthquake Analytics Pipeline",
-            "description": "End-to-end data pipeline analyzing 10+ years of global earthquake activity using GCP, BigQuery, dbt, and Kestra",
-            "programmingLanguage": ["Python", "SQL"],
-            "codeRepository": "https://github.com/akmalariq/earthquake-analytics",
-            "author": {
-              "@type": "Person",
-              "name": "Akmal Ariq"
-            }
-          }
-        }
-      ]
+      "knowsAbout": ["Data Engineering", "Analytics Engineering", "dbt", "Dagster", "ClickHouse", "SQL Server", "Python", "Data Warehousing", "Business Reporting"]
     }
     </script>
 </head>
-<body class="home">
+<body data-page="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Header -->
     <header class="header" role="banner">
         <div class="container">
             <div class="header-content">
                 <div class="header-left">
-                    <a href="#" class="header-logo" aria-label="Akmal Ariq - Home">
+                    <a href="/" class="header-logo" aria-label="Akmal Ariq - Home">
                         <span class="name">Akmal Ariq</span>
                         <span class="title">Data Analytics &amp; AI Engineer</span>
                     </a>
                 </div>
                 <nav class="nav" aria-label="Main navigation">
-                    <a href="#solutions" class="nav-link">Services</a>
-                    <a href="#pricing" class="nav-link">Pricing</a>
-                    <a href="#about" class="nav-link">About</a>
+                    <a href="/#work" class="nav-link">Products</a>
+                    
+                    <a href="/#about" class="nav-link">About</a>
                     <span class="nav-divider" aria-hidden="true"></span>
-                    <a href="/demos/" class="nav-link">Work</a>
-                    <a href="/blog/" class="nav-link">Blog</a>
+                    <a href="/blog/" class="nav-link">Writing</a>
                     <a href="/referensi/" class="nav-link">Referensi</a>
+                    
                     <a href="#contact" class="btn btn-primary nav-cta">Get in touch</a>
                     <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme mode">
                         <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                         <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-                        <svg class="contrast-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg>
                     </button>
                 </nav>
                 <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -183,14 +117,13 @@
                     <span></span>
                 </button>
             </div>
-            <!-- Mobile Menu -->
             <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-                <a href="#solutions" class="mobile-nav-link">Services</a>
-                <a href="#pricing" class="mobile-nav-link">Pricing</a>
-                <a href="#about" class="mobile-nav-link">About</a>
-                <a href="/demos/" class="mobile-nav-link">Work</a>
-                <a href="/blog/" class="mobile-nav-link">Blog</a>
+                <a href="/#work" class="mobile-nav-link">Products</a>
+                
+                <a href="/#about" class="mobile-nav-link">About</a>
+                <a href="/blog/" class="mobile-nav-link">Writing</a>
                 <a href="/referensi/" class="mobile-nav-link">Referensi</a>
+                
                 <a href="#contact" class="mobile-nav-link">Get in touch</a>
                 <button id="themeToggleMobile" class="mobile-nav-link" style="text-align: left; background: none; border: none; cursor: pointer;">
                     Toggle Dark/Light Mode
@@ -199,1165 +132,301 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
     <main id="main">
-    <section class="hero" aria-label="Introduction" data-funnel="hero">
-        <div class="container hero-container">
-            <div class="hero-text">
-                <div class="hero-badge">
-                        <span class="availability-word">Available</span> for freelance work &middot; Jakarta or remote
-                </div>
-                <h1 class="hero-title">Hi, I&rsquo;m Akmal.</h1>
-                <p class="hero-subtitle">A data engineer in Jakarta &mdash; pipelines, warehouses, and the reporting your team actually opens.</p>
-                <p class="hero-description">
-                    Four years across banking and retail. I move the spreadsheets, marketplace exports
-                    and disconnected systems onto one cloud database that updates itself, so the numbers
-                    agree and nobody has to reconcile them by hand on a Friday.
-                </p>
-                <p class="hero-note">
-                    And once the numbers agree, the same foundation is ready for the next thing
-                    &mdash; forecasting, demand planning, or a question interface &mdash; without
-                    starting from zero. The reconciliation is the first workload, not the only one.
-                </p>
-                <ul class="proof" aria-label="Selected results">
-                    <li><strong>20+</strong> production pipelines migrated with zero downtime</li>
-                    <li><strong>83%</strong> cut to a regulatory report&rsquo;s runtime</li>
-                    <li><strong>100%</strong> accuracy maintained on OJK / BI submissions</li>
-                </ul>
-
-                <!-- Testimonial slot: populate from TESTIMONIAL_STRATEGY.md, then remove `hidden`.
-                     Never publish a quote that is not real. -->
-                <figure class="testimonial" hidden>
-                    <blockquote><p>Quote goes here.</p></blockquote>
-                    <figcaption><strong>Name</strong><span>Role, Company</span></figcaption>
-                </figure>
-                <div class="hero-actions">
-                    <a href="/sample/" class="btn btn-primary">See a sample report</a>
-                    <a href="/projects" class="btn btn-secondary">See my work</a>
-                </div>
-            </div>
-            <div class="hero-aside">
-                <!-- Medallion Data Pipeline Flow Visual -->
-                <div class="pipeline-card">
-                    <div class="pipeline-header">
-                        <span class="pipeline-title">How the work gets done</span>
-                        <span class="pipeline-status">
-                            Runs daily
-                        </span>
-                    </div>
-
-                    <div class="pipeline-flow">
-                        <!-- 1. Gather -->
-                        <div class="pipeline-node">
-                            <div class="node-meta">
-                                <span class="node-label">Gather</span>
-                                <span class="node-value">Everything you already have &mdash; sales, stock, payments, your spreadsheets</span>
-                            </div>
-                        </div>
-
-                        <div class="pipeline-connector">
-                            <div class="connector-pulse"></div>
-                        </div>
-
-                        <!-- 2. Combine -->
-                        <div class="pipeline-node">
-                            <div class="node-meta">
-                                <span class="node-label">Combine</span>
-                                <span class="node-value">One place, updated on its own. No more pasting exports into each other</span>
-                            </div>
-                        </div>
-
-                        <div class="pipeline-connector">
-                            <div class="connector-pulse"></div>
-                        </div>
-
-                        <!-- 3. Check -->
-                        <div class="pipeline-node">
-                            <div class="node-meta">
-                                <span class="node-label">Check</span>
-                                <span class="node-value">Numbers that don&rsquo;t match are flagged, not quietly averaged away</span>
-                            </div>
-                        </div>
-
-                        <div class="pipeline-connector">
-                            <div class="connector-pulse"></div>
-                        </div>
-
-                        <!-- 4. Hand over -->
-                        <div class="pipeline-node">
-                            <div class="node-meta">
-                                <span class="node-label">Hand over</span>
-                                <span class="node-value">A report or dashboard you read yourself &mdash; no data team required</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="pipeline-footer">
-                        <span class="pipeline-footer-label">Yours to keep</span>
-                        <span class="pipeline-footer-value">Documents included &middot; runs on your accounts</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Objection handler: most buyers think the dashboard IS the foundation.
-         This is the single highest-value paragraph on the page and it belongs
-         before the pricing, not inside a case study. -->
-    <section id="foundation" class="foundation-section" aria-labelledby="foundation-heading" data-funnel="foundation">
-        <div class="container">
-            <span class="section-subtitle">The difference</span>
-            <h2 class="section-title" id="foundation-heading">A dashboard answers today. A foundation answers next quarter.</h2>
-
-            <div class="foundation-compare">
-                <article class="foundation-col foundation-col--dashboard">
-                    <h3 class="foundation-col__title">A dashboard</h3>
-                    <p class="foundation-col__lead">Answers one question, once.</p>
-                    <ul class="foundation-col__list">
-                        <li>Built for the report you asked for</li>
-                        <li>Quality checks live in the author's head</li>
-                        <li>Next question &rarr; someone rebuilds the pipeline</li>
-                        <li>Access control is "who has the login"</li>
-                        <li>You own a picture of your data</li>
-                    </ul>
-                </article>
-
-                <article class="foundation-col foundation-col--base">
-                    <h3 class="foundation-col__title">A governed foundation</h3>
-                    <p class="foundation-col__lead">Built once. Reused.</p>
-                    <ul class="foundation-col__list">
-                        <li>Built for the next question, not this one</li>
-                        <li>Assertions run on every load and fail the build</li>
-                        <li>Next question &rarr; a new model on the same base</li>
-                        <li>Access is a rule, not a shared password</li>
-                        <li>You own the data, the catalog and the tests</li>
-                    </ul>
-                </article>
-            </div>
-
-            <p class="foundation-closer">
-                This is the moment most projects go wrong. The report works, everyone is relieved,
-                and then someone asks for a forecast &mdash; and the data engineer says the pipeline
-                has to be rebuilt. A foundation is what makes that second question cheap.
-            </p>
-        </div>
-    </section>
-
-    <!-- Solutions Section (The Pain Point Matrix) -->
-    <section id="what-i-build" class="build-band" aria-labelledby="build-heading" data-funnel="build">
-        <div class="container">
-            <span class="section-subtitle">What I build</span>
-            <h2 class="section-title" id="build-heading">Three layers, not four tasks</h2>
-            <p class="section-description">
-                The reporting is the first workload. It is not the only one &mdash; the base it
-                runs on is the part you keep.
-            </p>
-
-            <ol class="layer-stack">
-                <li class="layer">
-                    <div class="layer__index" aria-hidden="true">01</div>
-                    <div class="layer__body">
-                        <h3 class="layer__title">The governed base</h3>
-                        <p class="layer__claim">One foundation, not one pipeline per question.</p>
-                        <p class="layer__text">
-                            Ingest from marketplaces, POS and accounting. Cleanse and test on the way
-                            in. Apply the access rules your accountant and your competitor-with-a-
-                            login require. Everything above this line is a workload on the same base.
-                        </p>
-                        <ul class="layer__specs">
-                            <li>Scheduled extract &rarr; columnar store &rarr; tested models</li>
-                            <li>Quality assertions that fail the pipeline when they should</li>
-                            <li>A catalog, so your team finds the right table without asking me</li>
-                        </ul>
-                    </div>
-                </li>
-
-                <li class="layer">
-                    <div class="layer__index" aria-hidden="true">02</div>
-                    <div class="layer__body">
-                        <h3 class="layer__title">The reporting layer</h3>
-                        <p class="layer__claim">The weekly report writes itself.</p>
-                        <p class="layer__text">
-                            Dashboards and reconciliation on top of the base. Every credit that cannot
-                            be placed is named rather than averaged away &mdash; because a report that
-                            smooths over its own errors is worse than no report.
-                        </p>
-                        <ul class="layer__specs">
-                            <li>Per branch, per channel, net of fees and refunds</li>
-                            <li>Bank reconciliation with a cause against every difference</li>
-                            <li>Refreshes on a schedule, not on someone's patience</li>
-                        </ul>
-                    </div>
-                </li>
-
-                <li class="layer">
-                    <div class="layer__index" aria-hidden="true">03</div>
-                    <div class="layer__body">
-                        <h3 class="layer__title">The decision layer</h3>
-                        <p class="layer__claim">Forecasts and governed self-service, on the same base.</p>
-                        <p class="layer__text">
-                            Reorder quantities, margin and demand forecasting &mdash; each scored
-                            against a naive baseline, so you can see whether it beat "last month plus
-                            a bit" before you trust it. Plus a question interface that answers within
-                            your access rules.
-                        </p>
-                        <ul class="layer__specs">
-                            <li>Forecasts scored walk-forward against a naive baseline</li>
-                            <li>Replenishment and margin models from your own history</li>
-                            <li>Ask-a-question interface that respects your access rules</li>
-                        </ul>
-                    </div>
-                </li>
-            </ol>
-
-            <p class="build-note">
-                Most engagements stop after layer 02, and that is a complete answer &mdash; the
-                weekly reconciliation stops being a Monday. Layer 03 is where the base stops being
-                rebuilt every time you ask a new question.
-            </p>
-        </div>
-    </section>
-
-    <section id="solutions" class="solutions" aria-labelledby="solutions-heading" data-funnel="services">
-        <div class="container">
-            <div class="solutions-header reveal">
-                <span class="section-subtitle">Consulting</span>
-                <h2 class="section-title" id="solutions-heading">What I can help with</h2>
-                <p class="section-description">I turn manual spreadsheets, marketplace silos, and disconnected systems into one reporting layer your team trusts.</p>
-            </div>
-            
-            <div class="solutions-grid reveal-grid">
-                <article class="solution-card">
-                    <div class="solution-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                    </div>
-                    <h3 class="solution-title">You reconcile marketplaces and bank statements by hand</h3>
-                    <p class="solution-text">I move those spreadsheets into one cloud database that updates itself, so the numbers agree by Monday morning.</p>
-                    <a class="solution-cta" href="#contact">Sounds like your week? &rarr;</a>
-                </article>
-
-                <article class="solution-card">
-                    <div class="solution-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                    </div>
-                    <h3 class="solution-title">Your reports live in CSV exports and chat messages</h3>
-                    <p class="solution-text">I connect Tokopedia, Shopee, TikTok Shop, your POS and your accounting into one dashboard that refreshes on a schedule.</p>
-                    <a class="solution-cta" href="#contact">Sounds like your week? &rarr;</a>
-                </article>
-
-                <article class="solution-card">
-                    <div class="solution-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-                    </div>
-                    <h3 class="solution-title">You check competitors&rsquo; prices manually</h3>
-                    <p class="solution-text">I build scheduled extractors that collect pricing and catalog data for you, so you read a report instead of browsing listings.</p>
-                    <a class="solution-cta" href="#contact">Sounds like your week? &rarr;</a>
-                </article>
-            </div>
-
-            <!-- Interactive Transformation Specimen Showcase (Before/After) -->
-            <div class="showcase-card reveal">
-                <div class="showcase-header">
-                    <span class="showcase-subtitle">Interactive Product Specimen</span>
-                    <h3 class="showcase-title">Spreadsheet-to-Platform Showcase</h3>
-                    <div class="showcase-tabs" role="tablist" aria-label="Before and after comparison">
-                        <button type="button" class="tab-btn active" data-tab="excel" id="tab-excel" role="tab" aria-selected="true" aria-controls="pane-excel">Before (Excel Chaos)</button>
-                        <button type="button" class="tab-btn" data-tab="cloud" id="tab-cloud" role="tab" aria-selected="false" aria-controls="pane-cloud">After (Cloud Enablement)</button>
-                    </div>
-                </div>
-
-                <div class="showcase-content">
-                    <!-- Before Tab: Excel Chaos -->
-                    <div class="tab-pane active" id="pane-excel" role="tabpanel" aria-labelledby="tab-excel">
-                        <div class="excel-view">
-                            <div class="excel-title">master_sales_rekon_v4_FINAL_copy.xlsx</div>
-                            <div class="excel-table-wrapper">
-                                <table class="excel-table">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Timestamp</th>
-                                            <th scope="col">Trx ID</th>
-                                            <th scope="col">Channel</th>
-                                            <th scope="col">Branch</th>
-                                            <th scope="col">Gross Sales</th>
-                                            <th scope="col">Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr class="excel-row-error">
-                                            <td>29-05-2026</td>
-                                            <td>TX9923</td>
-                                            <td>Shopee</td>
-                                            <td>Jakarta</td>
-                                            <td>Rp 1.250.000</td>
-                                            <td class="status-warning">Pending (Manual BCA Check)</td>
-                                        </tr>
-                                        <tr>
-                                            <td>29-05-2026</td>
-                                            <td>TX9924</td>
-                                            <td>Tokopedia</td>
-                                            <td>Bandung</td>
-                                            <td>Rp 850.000</td>
-                                            <td class="status-success">Success</td>
-                                        </tr>
-                                        <tr class="excel-row-corrupt">
-                                            <td>NULL</td>
-                                            <td>ERR_REF</td>
-                                            <td>Offline</td>
-                                            <td>Jakarta</td>
-                                            <td>#VALUE!</td>
-                                            <td class="status-danger">Format Error (Manual Entry)</td>
-                                        </tr>
-                                        <tr>
-                                            <td>29-05-2026</td>
-                                            <td>TX9925</td>
-                                            <td>Shopee</td>
-                                            <td>Surabaya</td>
-                                            <td>Rp 3.100.000</td>
-                                            <td class="status-success">Success</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="excel-footer-alert">
-                                <strong>Silo Alert:</strong> 2 data schema errors detected. Manual BCA bank mutation reconciliation required.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- After Tab: Clean Cloud Platform -->
-                    <div class="tab-pane" id="pane-cloud" role="tabpanel" aria-labelledby="tab-cloud">
-                        <div class="cloud-view">
-                            <div class="cloud-title-bar">
-                                <div class="cloud-logo">AKMAL_BI_MUTASI</div>
-                                <div class="cloud-badge"><span class="cloud-dot-active"></span> Pipeline Online</div>
-                            </div>
-                            <div class="cloud-grid">
-                                <div class="cloud-metric-card">
-                                    <span class="cloud-metric-label">Ingested Mutations</span>
-                                    <span class="cloud-metric-value">154,231</span>
-                                    <span class="cloud-metric-sub text-green">▲ +12.4% vs yesterday</span>
-                                </div>
-                                <div class="cloud-metric-card">
-                                    <span class="cloud-metric-label">Data Quality Check</span>
-                                    <span class="cloud-metric-value">100% Passed</span>
-                                    <span class="cloud-metric-sub text-green">dbt testing: 24 active assertions</span>
-                                </div>
-                                <div class="cloud-metric-card">
-                                    <span class="cloud-metric-label">Auto-Reconciled</span>
-                                    <span class="cloud-metric-value">Rp 128.450.000</span>
-                                    <span class="cloud-metric-sub text-green">Reconciliation accuracy: 100%</span>
-                                </div>
-                            </div>
-                            <div class="cloud-log-terminal">
-                                <div>&gt; dbt run --select recon_bank_mutation</div>
-                                <div class="text-green">[OK] Ingested Tokopedia &amp; Shopee mutation streams in 2.4s</div>
-                                <div class="text-green">[OK] Auto-matched BCA bank transfers to invoice database</div>
-                                <div class="text-green">[OK] Database single version of truth (Postgres) successfully compiled</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sample ops dashboard: what you would actually receive -->
-    <section id="opsdash-section" class="opsdash-section" aria-labelledby="opsdash-heading" data-funnel="proof">
-        <div class="container">
-            <span class="section-subtitle">What you receive</span>
-            <h2 class="section-title" id="opsdash-heading">A report that answers the question you were about to ask</h2>
-            <p class="section-description">
-                Filter it. It is the same shape as the report I hand over &mdash; sales by
-                branch and channel, refunds called out, nothing to reconcile by hand.
-            </p>
-
-            <div class="opsdash" id="opsdash">
-                <div class="opsdash__controls">
-                    <div class="opsdash__control" role="group" aria-label="Date range">
-                        <span class="opsdash__control-label">Period</span>
-                        <div class="opsdash__pills">
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="weeks" data-value="4" aria-pressed="false">4 weeks</button>
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="weeks" data-value="8" aria-pressed="true">8 weeks</button>
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="weeks" data-value="12" aria-pressed="false">12 weeks</button>
-                        </div>
-                    </div>
-
-                    <div class="opsdash__control" role="group" aria-label="Branch">
-                        <span class="opsdash__control-label">Branch</span>
-                        <div class="opsdash__pills">
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="branch" data-value="all" aria-pressed="true">All</button>
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="branch" data-value="jakarta" aria-pressed="false">Jakarta</button>
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="branch" data-value="bandung" aria-pressed="false">Bandung</button>
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="branch" data-value="surabaya" aria-pressed="false">Surabaya</button>
-                        </div>
-                    </div>
-
-                    <div class="opsdash__control" role="group" aria-label="Channel">
-                        <span class="opsdash__control-label">Channel</span>
-                        <div class="opsdash__pills">
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="channel" data-value="all" aria-pressed="true">All</button>
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="channel" data-value="shopee" aria-pressed="false">Shopee</button>
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="channel" data-value="tokopedia" aria-pressed="false">Tokopedia</button>
-                            <button type="button" class="opsdash__pill" data-opsdash-filter="channel" data-value="offline" aria-pressed="false">Offline</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="opsdash__kpis" data-opsdash-kpis>
-                    <noscript>
-                        <div class="opsdash__kpi">
-                            <p class="opsdash__kpi-label">Net sales</p>
-                            <p class="opsdash__kpi-value">Enable JS for the interactive version</p>
-                        </div>
-                    </noscript>
-                </div>
-
-                <div class="opsdash__chart" data-opsdash-chart></div>
-
-                <table class="opsdash__table">
-                    <caption class="opsdash__caption">By category, for the selected filters</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Category</th>
-                            <th scope="col">Orders</th>
-                            <th scope="col">Net sales</th>
-                            <th scope="col">Refunds</th>
-                        </tr>
-                    </thead>
-                    <tbody data-opsdash-table></tbody>
-                </table>
-
-                <p class="opsdash__summary" data-opsdash-summary></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Mid-page CTA -->
-    <section class="cta-band" aria-label="Work with me">
-        <div class="container">
-            <div class="cta-band__inner reveal">
-                <p class="cta-band__title">Your weekly reconciliation could be a report that builds itself.</p>
-                <div class="cta-band__actions">
-                    <a class="btn btn-primary" href="#consult">Send me three exports</a>
-                    <a class="btn btn-secondary" href="/sample/">See a sample report &rarr;</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How it works -->
-    <section id="process" class="process" aria-labelledby="process-heading" data-funnel="process">
-        <div class="container">
-            <span class="section-subtitle">How it works</span>
-            <h2 class="section-title" id="process-heading">From first call to handover</h2>
-            <p class="section-description">A small, legible process. You always know what happens next and what it costs.</p>
-            <ol class="process-list reveal-grid">
-                <li class="process-step">
-                    <span class="process-num">01</span>
-                    <h3 class="process-title">Free consult</h3>
-                    <p class="process-text">Twenty minutes. You describe the pain; I tell you honestly whether I can help.</p>
-                </li>
-                <li class="process-step">
-                    <span class="process-num">02</span>
-                    <h3 class="process-title">Fixed-scope proposal</h3>
-                    <p class="process-text">What I&rsquo;ll deliver, when, and what it costs &mdash; in writing, before anything starts.</p>
-                </li>
-                <li class="process-step">
-                    <span class="process-num">03</span>
-                    <h3 class="process-title">Build</h3>
-                    <p class="process-text">Weekly updates in plain language. No black box, no silence.</p>
-                </li>
-                <li class="process-step">
-                    <span class="process-num">04</span>
-                    <h3 class="process-title">Handover</h3>
-                    <p class="process-text">
-                        Documentation included, and everything runs on accounts you own. No copy is kept
-                        on my side; say the word and I will delete anything I have seen.
-                    </p>
-                </li>
-            </ol>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects" aria-labelledby="projects-heading" data-funnel="work">
-        <div class="container">
-            <h2 class="section-title" id="projects-heading">Featured Projects</h2>
-
-            <!-- Projects Grid -->
-            <div class="projects-grid reveal-grid" id="projectsGrid">
-                <!-- SEO: Fallback content for search engines and users without JavaScript -->
-                <noscript>
-                    <div class="project-card" data-accent="sky">
-                        <div class="project-content">
-                            <h3 class="project-title">Demand-Driven Replenishment Optimization</h3>
-                            <p class="project-description">An ML demand forecast feeding safety-stock and reorder-point decisions, scored in an inventory simulation. Fill rate rose from 81% to 98% and total cost fell 88% against a naive days-of-supply policy.</p>
-                            <div class="project-flow" role="img" aria-label="Pipeline: Demand history to ML forecast to reorder point to inventory simulation to service-level optimization to budget allocation">
-                                <span class="flow-step">Demand history</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">ML forecast</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Reorder point</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Inventory simulation</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Service-level optimization</span>
-                            </div>
-                            <div class="project-tags">
-                                <span class="tag">Inventory Optimization</span>
-                                <span class="tag">Demand Forecasting</span>
-                                <span class="tag">Simulation</span>
-                                <span class="tag">Operations Research</span>
-                                <span class="tag">Python</span>
-                                <span class="tag">Dagster</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="/projects/retail-replenishment-optimization/" class="btn btn-case-study">Read case study</a>
-                                <a href="https://github.com/akmalariq/retail-replenishment-optimization" target="_blank" rel="noopener noreferrer" class="btn btn-github">View on GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card" data-accent="orange">
-                        <div class="project-content">
-                            <h3 class="project-title">Promotion Lift and Trade Optimization</h3>
-                            <p class="project-description">Estimating incremental promotion lift with a counterfactual baseline, controlled price elasticity, and incremental margin, then planning a promotion calendar under a fixed trade budget with mixed-integer programming.</p>
-                            <div class="project-flow" role="img" aria-label="Pipeline: Store-week panel to counterfactual baseline to lift and elasticity to incremental margin to MILP calendar">
-                                <span class="flow-step">Store-week panel</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Counterfactual baseline</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Lift + elasticity</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Incremental margin</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">MILP calendar</span>
-                            </div>
-                            <div class="project-tags">
-                                <span class="tag">Causal Inference</span>
-                                <span class="tag">Promotion Lift</span>
-                                <span class="tag">Price Elasticity</span>
-                                <span class="tag">Mixed-Integer Programming</span>
-                                <span class="tag">FMCG</span>
-                                <span class="tag">Python</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="/projects/promotion-lift-optimization/" class="btn btn-case-study">Read case study</a>
-                                <a href="https://github.com/akmalariq/promotion-lift-optimization" target="_blank" rel="noopener noreferrer" class="btn btn-github">View on GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card" data-accent="green">
-                        <div class="project-content">
-                            <h3 class="project-title">Retail Demand Forecasting with AI</h3>
-                            <p class="project-description">Store-level demand forecasting for multi-branch retail: gradient-boosted daily sales prediction with walk-forward validation, an honest naive-baseline comparison, and a GenAI layer that turns forecasts into store recommendations.</p>
-                            <div class="project-flow" role="img" aria-label="Pipeline: Sales history to feature engineering to gradient boosting to walk-forward evaluation to 30-day forecast to GenAI insights">
-                                <span class="flow-step">Sales history</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Feature engineering</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Gradient boosting</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">30-day forecast</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">GenAI insights</span>
-                            </div>
-                            <div class="project-tags">
-                                <span class="tag">Demand Forecasting</span>
-                                <span class="tag">Machine Learning</span>
-                                <span class="tag">Gradient Boosting</span>
-                                <span class="tag">Walk-Forward Validation</span>
-                                <span class="tag">GenAI</span>
-                                <span class="tag">Python</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="/projects/retail-demand-forecasting-ai/" class="btn btn-case-study">Read case study</a>
-                                <a href="https://github.com/akmalariq/retail-demand-forecasting-ai" target="_blank" rel="noopener noreferrer" class="btn btn-github">View on GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card" data-accent="neutral">
-                        <div class="project-content">
-                            <h3 class="project-title">Earthquake Analytics Pipeline</h3>
-                            <p class="project-description">End-to-end Google Cloud data platform over approximately 500,000 earthquake events (2015-2025): Terraform-provisioned infrastructure, Kestra orchestration, a partitioned and clustered BigQuery warehouse, dbt models, and an interactive Looker Studio dashboard.</p>
-                            <div class="project-flow" role="img" aria-label="Pipeline: GCS to Kestra to BigQuery to dbt to Looker Studio">
-                                <span class="flow-step">GCS</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Kestra</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">BigQuery</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">dbt</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Looker Studio</span>
-                            </div>
-                            <div class="project-tags">
-                                <span class="tag">Google Cloud</span>
-                                <span class="tag">BigQuery</span>
-                                <span class="tag">Terraform</span>
-                                <span class="tag">dbt</span>
-                                <span class="tag">Kestra</span>
-                                <span class="tag">Looker Studio</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="/projects/earthquake/" class="btn btn-case-study">Read case study</a>
-                                <a href="https://github.com/akmalariq/earthquake-analytics" target="_blank" rel="noopener noreferrer" class="btn btn-github">View on GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div class="project-content">
-                            <h3 class="project-title">E-commerce Data Analysis</h3>
-                            <p class="project-description">End-to-end analysis of a public e-commerce dataset: SQL exploration and cleaning, RFM customer segmentation, and a Power BI dashboard of sales trends.</p>
-                            <div class="project-flow" role="img" aria-label="Pipeline: Raw dataset to SQL cleaning to RFM segments to Power BI">
-                                <span class="flow-step">Raw dataset</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">SQL cleaning</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">RFM segments</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Power BI</span>
-                            </div>
-                            <div class="project-tags">
-                                <span class="tag">SQL</span>
-                                <span class="tag">Power BI</span>
-                                <span class="tag">RFM Analysis</span>
-                                <span class="tag">Data Cleaning</span>
-                                <span class="tag">Data Visualization</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/akmalariq/ecommerce-data-analysis" target="_blank" rel="noopener noreferrer" class="btn btn-github">
-                                    <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                                    View on GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div class="project-content">
-                            <h3 class="project-title">Modern Data Warehouse with DuckDB</h3>
-                            <p class="project-description">Bronze → Silver → Gold data pipeline built with DuckDB and Python, demonstrating the Medallion Architecture end-to-end.</p>
-                            <div class="project-flow" role="img" aria-label="Pipeline: Raw files to Bronze to Silver to Gold to DuckDB">
-                                <span class="flow-step">Raw files</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Bronze</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Silver</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">Gold</span><span class="flow-arrow" aria-hidden="true">&rarr;</span><span class="flow-step">DuckDB</span>
-                            </div>
-                            <div class="project-tags">
-                                <span class="tag">DuckDB</span>
-                                <span class="tag">Python</span>
-                                <span class="tag">Medallion Architecture</span>
-                                <span class="tag">Data Modeling</span>
-                                <span class="tag">Star Schema</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/akmalariq/duckdb-medallion-warehouse" target="_blank" rel="noopener noreferrer" class="btn btn-github">
-                                    <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                                    View on GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </noscript>
-            </div>
-
-            <!-- The full list lives on its own page, like the blog. -->
-            <p class="projects-more">
-                <a href="/projects" class="btn btn-secondary">View all projects &rarr;</a>
-            </p>
-        </div>
-    </section>
-
-    <!-- Live products: the proof that the work runs, not just photographs well. -->
-    <section id="live" class="live" aria-labelledby="live-heading" data-funnel="proof">
-        <div class="container">
-            <span class="section-subtitle">Live, not screenshots</span>
-            <h2 class="section-title" id="live-heading">Tools you can open right now</h2>
-            <p class="section-description">Ten working products. The free ones need no login; the payroll bureau has a client login.</p>
-            <div class="live-grid">
-                <a class="live-card" href="https://duit.akmalariq.dev">
-                    <span class="live-name">Duit</span>
-                    <span class="live-desc">Kalkulator gaji, THR, pesangon, PPh 21, KPR, dan utang.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a class="live-card" href="https://rain.akmalariq.dev">
-                    <span class="live-name">Hujan</span>
-                    <span class="live-desc">Hujan Jakarta: 44 kecamatan, 24 jam terakhir.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a class="live-card" href="https://langit.akmalariq.dev">
-                    <span class="live-name">Langit</span>
-                    <span class="live-desc">Radar pesawat langsung di atas Jakarta.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a class="live-card" href="https://studio.akmalariq.dev">
-                    <span class="live-name">Studio</span>
-                    <span class="live-desc">Pixel art, gerak, ASCII, dan sprite stack.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a class="live-card" href="https://tabel.akmalariq.dev">
-                    <span class="live-name">Tabel</span>
-                    <span class="live-desc">CSV ke DuckDB, lalu EDA dalam satu halaman.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a class="live-card" href="https://hris.akmalariq.dev">
-                    <span class="live-name">HRIS</span>
-                    <span class="live-desc">HRIS dan payroll untuk perusahaan 20–200 karyawan.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a class="live-card" href="https://rampung.akmalariq.dev/jasa-payroll">
-                    <span class="live-name">Rampung</span>
-                    <span class="live-desc">Biro payroll bulanan; layanan dan harganya terbuka.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a class="live-card" href="https://referensi.akmalariq.dev">
-                    <span class="live-name">Referensi</span>
-                    <span class="live-desc">Catatan referensi desain dan rekayasa, dengan mekanismenya.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a class="live-card" href="https://kurator.akmalariq.dev">
-                    <span class="live-name">Kurator</span>
-                    <span class="live-desc">MCP untuk pola desain: cari, lalu ambil.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a class="live-card" href="https://analytics.akmalariq.dev">
-                    <span class="live-name">Analytics</span>
-                    <span class="live-desc">MCP untuk analisis data: tabel masuk, temuan keluar.</span>
-                    <span class="live-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing" aria-labelledby="pricing-heading" data-funnel="pricing">
-        <div class="container">
-            <span class="section-subtitle">Pricing</span>
-            <h2 class="section-title" id="pricing-heading">What it costs</h2>
-            <p class="section-description">Fixed prices and a written scope, so you never sign a blank cheque. Every engagement starts with a free 20-minute consult.</p>
-
-            <div class="pricing-grid reveal-grid">
-                <article class="pricing-card pricing-card--featured">
-                    <span class="pricing-badge">Start here</span>
-                    <h3 class="pricing-title">The report that builds itself</h3>
-                    <p class="pricing-for">For a business drowning in one manual report.</p>
-                    <p class="pricing-price"><s>Rp 10.000.000</s> <strong>Rp 7.500.000</strong></p>
-                    <p class="pricing-note">for the first three founding clients</p>
-                    <ul class="pricing-includes">
-                        <li>Point me at your most painful weekly report</li>
-                        <li>I automate it end to end: data in, report out, on a schedule</li>
-                        <li>Runs on accounts you own</li>
-                        <li>Documentation included</li>
-                        <li>Two weeks of support after handover</li>
-                    </ul>
-                    <p class="pricing-founding">Founding rate &mdash; in exchange I&rsquo;ll ask for a short testimonial and permission to publish the case study.</p>
-                    <p class="pricing-payback">Pays for itself within one to two quarters of reclaimed hours.</p>
-                    <p class="pricing-step">Not sure yet? <a href="/audit/">Start with a paid audit</a> &mdash; Rp 2.500.000, credited back if you continue.</p>
-                    <a class="btn btn-primary pricing-cta" href="#consult">Send me three exports</a>
-                    <a class="pricing-demo" href="/sample/">See a sample report first &rarr;</a>
-                    <a class="pricing-demo" href="/product/">Or have me keep it running monthly &rarr;</a>
-                </article>
-
-                <article class="pricing-card">
-                    <h3 class="pricing-title">One platform for all your numbers</h3>
-                    <p class="pricing-for">For POS, marketplaces, ads, and accounting living in separate worlds.</p>
-                    <p class="pricing-price pricing-price--quote">Fixed quote after the free consult</p>
-                    <ul class="pricing-includes">
-                        <li>Pipelines from every source into one warehouse</li>
-                        <li>A reporting layer and dashboards your team can actually read</li>
-                        <li>Weekly plain-language updates while I build</li>
-                        <li>Handover with documentation; the accounts stay yours</li>
-                    </ul>
-                    <p class="pricing-payback">Typical engagements run one to three weeks.</p>
-                    <a class="btn btn-secondary pricing-cta" href="#consult">Ask about this one</a>
-                </article>
-
-                <article class="pricing-card">
-                    <h3 class="pricing-title">Your data person, on call</h3>
-                    <p class="pricing-for">For teams whose reports are now load-bearing.</p>
-                    <p class="pricing-price">from <strong>Rp 4.000.000</strong> <span class="pricing-per">/ month</span></p>
-                    <table class="pricing-tiers">
-                        <caption class="visually-hidden">Retainer tiers</caption>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Lite<span>Rp 4jt / mo</span></th>
-                                <td>Monitoring &middot; 4 hours of changes &middot; 2 requests a month</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Standard<span>Rp 8jt / mo</span></th>
-                                <td>12 hours &middot; 5 requests &middot; quarterly health check</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Dedicated<span>Rp 15jt / mo</span></th>
-                                <td>25 hours &middot; unlimited in-scope requests &middot; monthly health check and a small roadmap</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p class="pricing-note">Every tier, the same reply promise: one business day. 3-month initial term, then rolling; 30 days&rsquo; notice; unused hours don&rsquo;t roll over.</p>
-                    <p class="pricing-payback">A senior data person for less than the cost of a junior hire.</p>
-                    <a class="btn btn-secondary pricing-cta" href="#consult">Ask about this one</a>
-                </article>
-            </div>
-
-            <p class="pricing-smallprint">
-                Every engagement starts with a free 20-minute consult and a fixed written scope. Starter: 50% to start,
-                50% at handover &mdash; or three instalments (founding: 3 &times; Rp 2.500.000; standard: 3 &times; Rp 3.500.000).
-                Projects: 30/40/30 across signing, working demo, and handover. Retainers are billed monthly in advance &mdash;
-                prepay three months for 10% off. Founding clients: if the first deliverable misses the brief, you don&rsquo;t pay the balance.
-            </p>
-
-            <div class="guides-strip">
+        <section class="pf-hero" aria-labelledby="hero-title">
+            <div class="container pf-hero__grid">
                 <div>
-                    <p class="guides-strip__kicker">Guides &middot; PDF</p>
-                    <p class="guides-strip__title">Not hiring yet? Learn the path first.</p>
-                    <p class="guides-strip__text">Three guides from zero to production. From Rp 69.000 &mdash; or Rp 239.000 for all three.</p>
+                    <p class="ed-eyebrow">Data &amp; AI engineer &middot; Jakarta &middot; building in public</p>
+                    <h1 class="pf-display" id="hero-title">I build small products that do real work.</h1>
+                    <p class="pf-lede">
+                        Twelve live tools across maps, data, receipts, events, ERP and pixel art.
+                        Each one is a real app you can open now &mdash; not a slide, a mockup or a waitlist.
+                    </p>
+                    <div class="pf-actions">
+                        <a class="btn btn-primary" href="#work">Explore the live products</a>
+                        <a class="btn btn-secondary" href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+                    </div>
+                    <div class="pf-stats" aria-label="At a glance">
+                        <div class="pf-stat"><strong>12</strong><span>public builds</span></div>
+                        <div class="pf-stat"><strong>1</strong><span>VPS running them</span></div>
+                        <div class="pf-stat"><strong>4 yrs</strong><span>data engineering</span></div>
+                    </div>
                 </div>
-                <div class="guides-strip__actions">
-                    <a class="btn btn-primary" href="/guides/">See the guides</a>
-                    <a class="btn btn-secondary" href="/guides/sample.pdf" target="_blank" rel="noopener">Free sample</a>
+                <aside class="pf-now" aria-labelledby="now-title">
+                    <p class="ed-eyebrow" id="now-title">Now</p>
+                    <p>I&rsquo;m in Jakarta, building data products and small interfaces. Most of what I learn ends up as a live tool on this page.</p>
+                    <dl>
+                        <div><dt>Based</dt><dd>Jakarta, UTC+7 &middot; remote-friendly</dd></div>
+                        <div><dt>Focus</dt><dd>Data products, maps, agent tools</dd></div>
+                        <div><dt>Status</dt><dd>Open to select freelance work</dd></div>
+                    </dl>
+                    <a class="pf-now__link" href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a>
+                </aside>
+            </div>
+        </section>
+
+        <section class="pf-section" id="work" aria-labelledby="work-title">
+            <div class="container">
+                <div class="pf-section__head">
+                    <div>
+                        <p class="ed-eyebrow">Live products</p>
+                        <h2 id="work-title">Twelve things I built. All running now.</h2>
+                    </div>
+                    <p>Every card opens the real domain. No private dashboards, no mockups, no &ldquo;coming soon&rdquo;. The code lives on one VPS behind Cloudflare.</p>
+                </div>
+<div class="pf-products">
+                    <a class="pf-card" href="https://duit.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Duit at duit.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/patungan.jpg" alt="Duit receipt-splitting app home screen" width="1200" height="750" loading="eager" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>01</span><span>Consumer tool</span></div>
+                            <h3>Duit</h3>
+                            <p>Patungan: photograph a receipt, assign who had what, and split the bill fairly — tax and service included. No account.</p>
+                            <div class="pf-tags"><span>Receipt OCR</span><span>Split bill</span><span>No login</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">duit.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    <a class="pf-card" href="https://studio.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Studio at studio.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/studio.jpg" alt="Studio home page with a Goyang cat animation sample" width="1200" height="750" loading="eager" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>02</span><span>Creative tool</span></div>
+                            <h3>Studio</h3>
+                            <p>Turn a sentence, a photo or a blank canvas into a pixel sprite, a scene or a GIF. Renders in the browser, free, no account.</p>
+                            <div class="pf-tags"><span>Canvas</span><span>Sprites</span><span>GIF export</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">studio.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    <a class="pf-card" href="https://hris.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open HRIS at hris.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/hris.jpg" alt="HRIS and payroll service page" width="1200" height="750" loading="eager" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>03</span><span>HR &amp; payroll</span></div>
+                            <h3>HRIS</h3>
+                            <p>HR and payroll for Indonesian teams of 20–200: THR, overtime, severance, PPh 21 and BPJS on one calculation engine.</p>
+                            <div class="pf-tags"><span>PPh 21</span><span>THR</span><span>Fixed scope</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">hris.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    <a class="pf-card" href="https://rain.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Hujan Jakarta at rain.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/rain.jpg" alt="Hujan Jakarta 24-hour forecast map" width="1200" height="750" loading="eager" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>04</span><span>Public data</span></div>
+                            <h3>Hujan Jakarta</h3>
+                            <p>A 24-hour rain forecast for 44 Jakarta kecamatan, three-hour columns, straight from BMKG. No login, no ads.</p>
+                            <div class="pf-tags"><span>BMKG</span><span>44 kecamatan</span><span>Forecast</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">rain.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    <a class="pf-card" href="https://langit.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Langit at langit.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/langit.jpg" alt="Langit live aircraft radar map" width="1200" height="750" loading="eager" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>05</span><span>Public data</span></div>
+                            <h3>Langit</h3>
+                            <p>Live aircraft over Jakarta, Surabaya, Bali and more. Public ADS-B data, refreshed every minute.</p>
+                            <div class="pf-tags"><span>ADS-B</span><span>Live map</span><span>Indonesia</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">langit.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+
+                    <a class="pf-card" href="https://rally.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Rally at rally.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/rally.jpg" alt="Rally private event hosting landing page with a host dashboard preview" width="1200" height="750" loading="eager" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>06</span><span>Event tool</span></div>
+                            <h3>Rally</h3>
+                            <p>Host community sports without a marketplace: a private event page, direct QRIS or bank payment, waitlist, and tournament scoring.</p>
+                            <div class="pf-tags"><span>Event hosting</span><span>QRIS / bank</span><span>Private by default</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">rally.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                </div>
+                <details class="pf-more">
+                    <summary><span>Six more builds</span><span>Tabel, SQL, Quake, Sinar Kopi, Kurator and Analitik</span><span class="pf-more__plus" aria-hidden="true">＋</span></summary>
+                    <div class="pf-products pf-products--more">
+                    <a class="pf-card" href="https://tabel.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Tabel at tabel.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/tabel.jpg" alt="Tabel CSV upload and question screen" width="1200" height="750" loading="lazy" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>07</span><span>Data tool</span></div>
+                            <h3>Tabel</h3>
+                            <p>Drop in CSV or Excel, ask a question in plain language, and get the answer with the SQL it used. DuckDB underneath.</p>
+                            <div class="pf-tags"><span>DuckDB</span><span>CSV / Excel</span><span>SQL shown</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">tabel.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    <a class="pf-card" href="https://sql.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open SQL Playground at sql.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/sql.jpg" alt="SQL playground over NYC taxi trips" width="1200" height="750" loading="lazy" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>08</span><span>Data playground</span></div>
+                            <h3>SQL Playground</h3>
+                            <p>A read-only SQL playground over 2.77 million NYC yellow-taxi trips, shaped bronze → silver → gold in DuckDB.</p>
+                            <div class="pf-tags"><span>2.77M trips</span><span>Read-only</span><span>Sub-second</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">sql.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    <a class="pf-card" href="https://quake.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Quake at quake.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/quake.jpg" alt="World map of earthquakes in the last 24 hours" width="1200" height="750" loading="lazy" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>09</span><span>Data view</span></div>
+                            <h3>Quake</h3>
+                            <p>Every USGS earthquake from the last 24 hours, drawn on a world map by magnitude and depth.</p>
+                            <div class="pf-tags"><span>USGS</span><span>World map</span><span>24 hours</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">quake.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    <a class="pf-card" href="https://sistem.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Sinar Kopi at sistem.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/sistem.jpg" alt="Sinar Kopi ERP dashboard" width="1200" height="750" loading="lazy" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>10</span><span>Product demo</span></div>
+                            <h3>Sinar Kopi</h3>
+                            <p>A working ERP demo for a fictional coffee business: dashboard, stock, purchasing, sales and a ledger.</p>
+                            <div class="pf-tags"><span>ERP demo</span><span>Inventory</span><span>Synthetic data</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">sistem.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    <a class="pf-card" href="https://kurator.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Kurator at kurator.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/kurator.jpg" alt="Kurator design MCP landing page" width="1200" height="750" loading="lazy" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>11</span><span>Agent tool</span></div>
+                            <h3>Kurator</h3>
+                            <p>Design taste as a tool: an MCP server that gives agents UI patterns, tokens and copy rules for Indonesian products.</p>
+                            <div class="pf-tags"><span>MCP server</span><span>Design system</span><span>Agent-ready</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">kurator.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    <a class="pf-card" href="https://analytics.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Analitik at analytics.akmalariq.dev">
+                        <div class="pf-card__media">
+                            <img src="/images/products/analytics.jpg" alt="Analitik data analysis MCP landing page" width="1200" height="750" loading="lazy" decoding="async">
+                        </div>
+                        <div class="pf-card__body">
+                            <div class="pf-card__meta"><span>12</span><span>Agent tool</span></div>
+                            <h3>Analitik</h3>
+                            <p>An MCP server for data analysis: CSV and Excel into DuckDB, profiling, validated SQL, charts and cleaning.</p>
+                            <div class="pf-tags"><span>MCP server</span><span>DuckDB</span><span>Charts</span></div>
+                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">analytics.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
+                        </div>
+                    </a>
+                    </div>
+                </details>
+                                <p class="pf-footnote">
+                    Prefer the long-form? <a href="/projects/">17 data case studies</a> &middot;
+                    <a href="/referensi/">the reading ledger</a> &middot;
+                    <a href="/blog/">writing</a>.
+                    Some client work stays behind a login and is not listed here.
+                </p>
+            </div>
+        </section>
+
+        <section class="pf-section" id="solutions" aria-labelledby="solutions-title">
+            <div class="container">
+                <div class="pf-section__head">
+                    <div>
+                        <p class="ed-eyebrow">What I work on</p>
+                        <h2 id="solutions-title">Data products, interfaces, and tools for agents.</h2>
+                    </div>
+                </div>
+                <div class="pf-capabilities">
+                    <article class="pf-capability">
+                        <span class="pf-capability__num">01</span>
+                        <h3>Data products</h3>
+                        <p>Pipelines that end in a decision: warehouses, models, and the map, calculator or report someone actually opens on Monday. DuckDB, BigQuery, dbt, SQL Server and Python.</p>
+                    </article>
+                    <article class="pf-capability">
+                        <span class="pf-capability__num">02</span>
+                        <h3>Product interfaces</h3>
+                        <p>The screen is part of the build. Mobile-first forms, maps, loading, empty and error states, and copy that explains what to do next instead of &ldquo;something went wrong&rdquo;.</p>
+                    </article>
+                    <article class="pf-capability">
+                        <span class="pf-capability__num">03</span>
+                        <h3>Agent tooling</h3>
+                        <p>MCP servers and small AI workflows that call real tools, return inspectable output, and fail honestly when the data is not there. Kurator and Analitik are two of them.</p>
+                    </article>
                 </div>
             </div>
+        </section>
 
-            <!-- Testimonial slot: populate from TESTIMONIAL_STRATEGY.md, then remove `hidden`.
-                 Never publish a quote that is not real. -->
-            <figure class="testimonial" hidden>
-                <blockquote><p>Quote goes here.</p></blockquote>
-                <figcaption><strong>Name</strong><span>Role, Company</span></figcaption>
-            </figure>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills" aria-labelledby="skills-heading" data-funnel="skills">
-        <div class="container">
-            <h2 class="section-title" id="skills-heading">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category reveal">
-                    <h3 class="skill-category-title">Cloud &amp; Data Engineering</h3>
-                    <ul class="skill-list" role="list">
-                        <li>
-                            <span class="skill-name">SQL</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="SQL proficiency 95%">
-                                <div class="skill-bar-fill" style="--skill-width: 95%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">ClickHouse</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="ClickHouse proficiency 88%">
-                                <div class="skill-bar-fill" style="--skill-width: 88%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Databricks</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Databricks proficiency 82%">
-                                <div class="skill-bar-fill" style="--skill-width: 82%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">dbt</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="dbt proficiency 85%">
-                                <div class="skill-bar-fill" style="--skill-width: 85%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Object Storage (S3)</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Object Storage proficiency 85%">
-                                <div class="skill-bar-fill" style="--skill-width: 85%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Data Modeling</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Data Modeling proficiency 90%">
-                                <div class="skill-bar-fill" style="--skill-width: 90%"></div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <div class="skill-category reveal">
-                    <h3 class="skill-category-title">Data Orchestration &amp; Tools</h3>
-                    <ul class="skill-list" role="list">
-                        <li>
-                            <span class="skill-name">Apache Airflow</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Apache Airflow proficiency 90%">
-                                <div class="skill-bar-fill" style="--skill-width: 90%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Dagster</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Dagster proficiency 88%">
-                                <div class="skill-bar-fill" style="--skill-width: 88%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Docker</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Docker proficiency 85%">
-                                <div class="skill-bar-fill" style="--skill-width: 85%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Grafana</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Grafana proficiency 80%">
-                                <div class="skill-bar-fill" style="--skill-width: 80%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">GitHub Actions CI/CD</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="CI/CD proficiency 85%">
-                                <div class="skill-bar-fill" style="--skill-width: 85%"></div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <div class="skill-category reveal">
-                    <h3 class="skill-category-title">Programming &amp; Analytics</h3>
-                    <ul class="skill-list" role="list">
-                        <li>
-                            <span class="skill-name">Python</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Python proficiency 95%">
-                                <div class="skill-bar-fill" style="--skill-width: 95%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">SQL Server / T-SQL</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="SQL Server proficiency 90%">
-                                <div class="skill-bar-fill" style="--skill-width: 90%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">PostgreSQL</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="PostgreSQL proficiency 90%">
-                                <div class="skill-bar-fill" style="--skill-width: 90%"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="skill-name">DuckDB</span>
-                            <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="DuckDB proficiency 80%">
-                                <div class="skill-bar-fill" style="--skill-width: 80%"></div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about" aria-labelledby="about-heading" data-funnel="about">
-        <div class="container">
-            <h2 class="section-title" id="about-heading">About</h2>
-            <div class="about-grid reveal">
-                <div class="about-mark" aria-hidden="true">
-                    <svg width="112" height="112" viewBox="0 0 112 112" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="0.5" y="0.5" width="111" height="111" rx="24" fill="var(--bg-secondary)" stroke="var(--border)"/>
-                        <text x="52" y="80" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="68" font-weight="600" fill="var(--accent)">a</text>
-                        <circle cx="80" cy="74" r="6" fill="var(--accent)"/>
-                    </svg>
-                </div>
-                <div class="about-content">
-                <p>
-                    I'm a Data Analytics &amp; AI Engineer with 4 years across banking and retail, building production pipelines
-                    and analytics platforms end to end — from profiling and data modeling to quality assurance and reporting.
-                </p>
-                <p>
-                    My stack spans modern data engineering: orchestration with Dagster and Airflow, transformations with dbt,
-                    and warehouse/lakehouse layers on ClickHouse, Databricks, and SQL Server (plus S3-compatible object
-                    storage). I've led a zero-downtime migration of 20+ production pipelines and cut a key regulatory
-                    report's runtime by 83% while keeping 100% accuracy on OJK/BI submissions.
-                </p>
-                <p>
-                    Currently at Kanmo Group as a Senior Analytics Engineer, I'm building a modern lakehouse for multiple
-                    retail brands and applying AI/agentic workflows to data quality and analytics. I also help growing
-                    brands turn fragmented systems into dashboards and automated reports.
-                </p>
-                <ul class="about-timeline">
-                    <li><span class="timeline-when">2026 &mdash; now</span><span class="timeline-what">Senior Analytics Engineer &middot; Kanmo Group</span></li>
-                    <li><span class="timeline-when">2025 &mdash; 2026</span><span class="timeline-what">Senior Data Engineer &middot; Kanmo Group</span></li>
-                    <li><span class="timeline-when">2023 &mdash; 2025</span><span class="timeline-what">Data Engineer &middot; PT Bank SMBC Indonesia</span></li>
-                    <li><span class="timeline-when">earlier</span><span class="timeline-what">PT Bank Sinarmas &middot; PT Bank Mandiri</span></li>
-                </ul>
-                <p class="about-languages">Languages: English (IELTS 7.5) &middot; Bahasa Indonesia (native).</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="faq" aria-labelledby="faq-heading" data-funnel="faq">
-        <div class="container">
-            <span class="section-subtitle">Questions</span>
-            <h2 class="section-title" id="faq-heading">Before you get in touch</h2>
-            <div class="faq-list reveal">
-                <details class="faq-item">
-                    <summary>What does something cost?</summary>
-                    <p>The Starter report is Rp 7.5jt for founding clients. Bigger work gets a fixed quote after the free consult &mdash; so you know the number before anything starts.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>How long does a project take?</summary>
-                    <p>Most engagements land in one to three weeks. The Starter report is typically live within two.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Do you work with my existing tools?</summary>
-                    <p>Yes. Excel exports, SQL Server, POS systems, and marketplace reports are the usual starting point. I don&rsquo;t require you to replace anything.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Who owns the code and data?</summary>
-                    <p>You do. Always. Everything runs on accounts you own, from day one.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>What happens after handover?</summary>
-                    <p>You get documentation, and the Starter includes two weeks of support. Ongoing changes and monitoring are the retainer.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>What happens to my data when we&rsquo;re done?</summary>
+        <section class="pf-section" id="about" aria-labelledby="about-title">
+            <div class="container ed-about">
+                <div>
+                    <p class="ed-eyebrow">About</p>
+                    <h2 class="ed-h2" id="about-title">Four years of making data useful &mdash; then shipping the thing that uses it.</h2>
+                    <p style="margin-top:1.25rem">
+                        I&rsquo;m a data engineer in Jakarta. I&rsquo;ve spent four years across banking and
+                        retail, building the pipelines and reports that finance and operations actually
+                        open &mdash; not the dashboard nobody logs into.
+                    </p>
                     <p>
-                        It stays yours and it stays put. I work in your accounts, so there is no copy
-                        on my side to look after. If you would rather I had nothing at all, say so and
-                        I will confirm in writing &mdash; and if you ask me to delete something I have
-                        seen, I will, and tell you when it is gone.
+                        Lately I&rsquo;ve been turning that work into public products: small enough to
+                        finish, real enough to use, and honest about what they do. This page is the index.
                     </p>
-                </details>
-                <details class="faq-item">
-                    <summary>Can you sign an NDA?</summary>
-                    <p>Yes &mdash; before we discuss anything sensitive. I&rsquo;ve worked with regulated banking data under OJK and Bank Indonesia reporting rules.</p>
-                </details>
+                    <div class="ed-about__links">
+                        <a href="/cv.pdf">Download CV (PDF) &rarr;</a>
+                        <a href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/akmalariq" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="/referensi/">Referensi</a>
+                    </div>
+                </div>
+                <dl class="ed-facts">
+                    <div><dt>Based</dt><dd>Jakarta, UTC+7 &middot; remote-friendly</dd></div>
+                    <div><dt>Experience</dt><dd>4 years &middot; banking and retail</dd></div>
+                    <div><dt>Stack</dt><dd>SQL &middot; dbt &middot; Dagster &middot; DuckDB &middot; BigQuery &middot; Python</dd></div>
+                    <div><dt>Currently</dt><dd>Open to freelance work and retainers</dd></div>
+                </dl>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact" aria-labelledby="contact-heading" data-funnel="contact">
-        <div class="container">
-            <span class="section-subtitle">Contact</span>
-            <h2 class="section-title" id="contact-heading">Let&rsquo;s talk</h2>
-            <div class="contact-content reveal">
-                <p class="contact-text">
-                    Tell me the report you dread every week. I reply within a business day, then send a
-                    written scope and fixed price within two to three &mdash; and a working report
-                    shortly after.
-                </p>
-
-                <form id="consult"  class="consult-form" method="post" action="/api/contact" novalidate>
-                    <input type="hidden" name="lead_id" value="" />
-                    <!-- Honeypot: a person never sees this, a bot fills everything.
-                         aria-hidden and tabindex -1 keep it out of the a11y tree. -->
-                    <div class="consult-trap" aria-hidden="true">
-                        <label for="cf-website">Website</label>
-                        <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        <section class="pf-section" id="pricing" aria-labelledby="work-with-me-title">
+            <div class="container">
+                <div class="pf-work">
+                    <div>
+                        <p class="ed-eyebrow">Work with me</p>
+                        <h2 id="work-with-me-title">A small number of fixed-scope builds.</h2>
+                        <p>Data products, internal tools, maps and AI workflows. We agree the scope, the price and the handover before anything starts &mdash; then I build the version that works.</p>
+                        <p class="pf-work__meta">Engagements from Rp 7.500.000 &middot; written scope before work</p>
                     </div>
-
-                    <!-- Qualification used to be three required radio fieldsets
-                         (segment, exports, cadence) before the visitor gave up
-                         anything. They are now one optional question, and the
-                         real filtering happens on the reply. FUNNEL.md: cut a
-                         field before you blame the copy. -->
-
-                    <div class="consult-field">
-                        <label for="cf-pain">Which report do you dread making?</label>
-                        <textarea id="cf-pain" name="pain" rows="3" required
-                                  placeholder="e.g. reconciling Shopee payouts against the bank every Monday"
-                                  data-error-id="cf-pain-err" aria-describedby="cf-pain-err"></textarea>
-                        <span class="consult-error" id="cf-pain-err" data-error="pain" role="alert"></span>
+                    <div class="pf-work__links">
+                        <a href="/product/">Managed reporting <span aria-hidden="true">→</span></a>
+                        <a href="/audit/">A paid data audit <span aria-hidden="true">→</span></a>
+                        <a href="mailto:akmalariqs@gmail.com">Tell me what you&rsquo;re building <span aria-hidden="true">→</span></a>
                     </div>
-
-                    <details class="consult-more">
-                        <summary>Two quick questions, if you have a minute</summary>
-                        <div class="consult-more__body">
-                            <fieldset class="consult-chips" data-field="segment">
-                                <legend>Which best describes you?</legend>
-                                <div class="consult-chip-row">
-                                    <label class="consult-chip">
-                                        <input type="radio" name="segment" value="business" />
-                                        <span>I run a business</span>
-                                    </label>
-                                    <label class="consult-chip">
-                                        <input type="radio" name="segment" value="freelancer" />
-                                        <span>Freelancer or agency</span>
-                                    </label>
-                                    <label class="consult-chip">
-                                        <input type="radio" name="segment" value="work" />
-                                        <span>Looking for work</span>
-                                    </label>
-                                    <label class="consult-chip">
-                                        <input type="radio" name="segment" value="other" />
-                                        <span>Something else</span>
-                                    </label>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="consult-chips" data-field="exports">
-                                <legend>What can you export today?</legend>
-                                <div class="consult-chip-row">
-                                    <label class="consult-chip">
-                                        <input type="radio" name="exports" value="full" />
-                                        <span>Marketplaces + POS + bank</span>
-                                    </label>
-                                    <label class="consult-chip">
-                                        <input type="radio" name="exports" value="pos" />
-                                        <span>POS or accounting only</span>
-                                    </label>
-                                    <label class="consult-chip">
-                                        <input type="radio" name="exports" value="sheets" />
-                                        <span>Spreadsheets only</span>
-                                    </label>
-                                    <label class="consult-chip">
-                                        <input type="radio" name="exports" value="none" />
-                                        <span>Nothing exportable</span>
-                                    </label>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="consult-chips" data-field="cadence">
-                                <legend>How often does a decision ride on it?</legend>
-                                <div class="consult-chip-row">
-                                    <label class="consult-chip">
-                                        <input type="radio" name="cadence" value="daily" />
-                                        <span>Daily</span>
-                                    </label>
-                                    <label class="consult-chip">
-                                        <input type="radio" name="cadence" value="weekly" />
-                                        <span>Weekly</span>
-                                    </label>
-                                    <label class="consult-chip">
-                                        <input type="radio" name="cadence" value="monthly" />
-                                        <span>Monthly</span>
-                                    </label>
-                                    <label class="consult-chip">
-                                        <input type="radio" name="cadence" value="rarely" />
-                                        <span>Rarely</span>
-                                    </label>
-                                </div>
-                            </fieldset>
-                        </div>
-                    </details>
-
-                    <div class="consult-row">
-                        <div class="consult-field">
-                            <label for="cf-name">Your name</label>
-                            <input id="cf-name" name="name" type="text" required autocomplete="name"
-                                   data-error-id="cf-name-err" aria-describedby="cf-name-err" />
-                            <span class="consult-error" id="cf-name-err" data-error="name" role="alert"></span>
-                        </div>
-                        <div class="consult-field">
-                            <label for="cf-email">Email</label>
-                            <input id="cf-email" name="email" type="email" required autocomplete="email"
-                                   data-error-id="cf-email-err" aria-describedby="cf-email-err" />
-                            <span class="consult-error" id="cf-email-err" data-error="email" role="alert"></span>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary consult-submit">Send me a sample report</button>
-                    <p class="consult-fineprint">
-                        Goes straight to my inbox. No list, no forwarding &mdash; see the
-                        <a href="/privacy/">privacy policy</a>. Prefer to look first?
-                        <a href="/sample/">Here is a sample report</a> you can read without talking to anyone.
-                    </p>
-                </form>
-
-                <!-- Replaces the form on success; js/contact-form.js unhides it. -->
-                <div id="consult-status" class="consult-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
-
-                <p class="contact-email-line">
-                    Would rather not use a form?
-                    <a class="contact-email" href="mailto:akmalariqs@gmail.com" aria-label="Email akmalariqs at gmail dot com"><span>akmalariqs</span><span>@gmail.com</span></a>
-                </p>
-
-                <p class="response-promise">I reply within one business day (Jakarta, UTC+7).</p>
-
-                <p class="contact-email-line">
-                    Prefer email?
-                    <a class="contact-email" href="mailto:akmalariqs@gmail.com" aria-label="Email akmalariqs at gmail dot com"><span>akmalariqs</span><span>@gmail.com</span></a>
-                </p>
-
-                <ul class="risk-list">
-                    <li>Fixed scope and price before work starts</li>
-                    <li>You own all code, data, and infrastructure</li>
-                    <li>Handover includes documentation</li>
-                </ul>
-
-                <div class="contact-alt">
-                    <a href="https://github.com/akmalariq" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <section class="pf-section" id="contact" aria-labelledby="contact-title">
+            <div class="container pf-contact">
+                <div>
+                    <p class="ed-eyebrow">Contact</p>
+                    <h2 id="contact-title">Let&rsquo;s make the next one.</h2>
+                    <p>If you&rsquo;re hiring, commissioning a build, or just want to compare notes on data products, the fastest way is LinkedIn or email.</p>
+                </div>
+                <div class="pf-contact__links">
+                    <a class="btn btn-primary" href="mailto:akmalariqs@gmail.com">Email me</a>
+                    <a class="btn btn-secondary" href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+                    <p class="pf-contact__fine">Jakarta, UTC+7 &middot; I reply within one business day &middot; <a href="/privacy/">privacy</a></p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Section index: appears once the reader is past the hero, where the
-         eleven screens stop being skimmable. Static markup with real anchors, so
-         it navigates before JS runs and works if it never does. -->
-    <nav class="section-index" aria-label="Page sections" data-section-index hidden>
-        <ol class="section-index__list">
-            <li><a href="#what-i-build"><span class="section-index__tick" aria-hidden="true"></span><span class="section-index__label">What I build</span></a></li>
-            <li><a href="#solutions"><span class="section-index__tick" aria-hidden="true"></span><span class="section-index__label">What I can help with</span></a></li>
-            <li><a href="#process"><span class="section-index__tick" aria-hidden="true"></span><span class="section-index__label">How it works</span></a></li>
-            <li><a href="#projects"><span class="section-index__tick" aria-hidden="true"></span><span class="section-index__label">Featured projects</span></a></li>
-            <li><a href="#pricing"><span class="section-index__tick" aria-hidden="true"></span><span class="section-index__label">What it costs</span></a></li>
-            <li><a href="#about"><span class="section-index__tick" aria-hidden="true"></span><span class="section-index__label">About</span></a></li>
-            <li><a href="#contact"><span class="section-index__tick" aria-hidden="true"></span><span class="section-index__label">Let&rsquo;s talk</span></a></li>
-        </ol>
-    </nav>
-
-    <!-- Footer -->
     <footer class="footer" role="contentinfo">
         <div class="container">
             <p class="footer-availability">
@@ -1366,11 +435,13 @@
             <div class="footer-content">
                 <p>&copy; <span id="footer-year">2026</span> Akmal Ariq &middot; Data platforms &amp; reporting</p>
                 <div class="footer-links">
-                    <a href="#consult">Book a consult</a>
-                    <a href="mailto:akmalariqs@gmail.com">Email</a>
+                    <a href="/projects/">Work</a>
+                    <a href="/product/">Product</a>
+                    <a href="/guides/">Guides</a>
+                    <a href="/blog/">Blog</a>
                     <a href="/privacy/">Privacy</a>
                     <a href="/terms/">Terms</a>
-                    <a href="/blog/">Blog</a>
+                    <a href="mailto:akmalariqs@gmail.com">Email</a>
                     <a href="https://github.com/akmalariq" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </div>
@@ -1378,14 +449,8 @@
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
-
-    <script src="/js/contact-form.js" defer></script>
-    <script src="/js/nav.js" defer></script>
-    <script src="js/app.js"></script>
-    <script src="/js/sample-dashboard.js" defer></script>
 </body>
 </html>

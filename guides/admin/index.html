@@ -8,15 +8,12 @@
         (function () {
             var root = document.documentElement;
             root.classList.add('js');
-            var THEMES = ['dark', 'light', 'contrast'];
+            var THEMES = ['dark', 'light'];
             try {
                 var saved = localStorage.getItem('theme') || localStorage.getItem('akmal-portfolio-theme');
-                if (!saved) {
-                    saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-                }
-                if (THEMES.indexOf(saved) === -1) saved = 'dark';
-                root.setAttribute('data-theme', saved);
-                localStorage.setItem('theme', saved);
+                var system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                var theme = THEMES.indexOf(saved) === -1 ? system : saved;
+                root.setAttribute('data-theme', theme);
             } catch (e) {
                 root.setAttribute('data-theme', 'dark');
             }
