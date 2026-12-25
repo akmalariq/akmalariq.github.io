@@ -152,6 +152,7 @@ h1, h2, h3 { font-weight: 600; text-wrap: balance; }
 .shot:nth-child(4n + 2), .shot:nth-child(4n + 3) { grid-column: span 5; }
 .shot img { width: 100%; height: clamp(250px, 32vw, 424px); object-fit: cover; object-position: 50% 0; border: 1px solid var(--border); border-radius: var(--radius-md); }
 .shot .from-left { object-position: 0 0; }
+.shot .fill { object-fit: fill; }
 .shot h3 { margin-top: 20px; font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.022em; }
 .shot p { max-width: 34em; margin-top: 4px; color: var(--text-secondary); }
 
@@ -228,6 +229,7 @@ h1, h2, h3 { font-weight: 600; text-wrap: balance; }
     .gallery { grid-template-columns: 1fr; gap: 40px; }
     .shot, .shot:nth-child(4n + 2), .shot:nth-child(4n + 3) { grid-column: auto; }
     .shot img { height: auto; aspect-ratio: 8 / 5; }
+    .shot .fill { object-fit: cover; }
     .shot h3 { margin-top: 14px; }
 
     .more { grid-template-columns: 1fr; }
