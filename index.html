@@ -21,11 +21,11 @@
         })();
     </script>
 
-    <title>Akmal Ariq — data &amp; AI engineer building public tools</title>
-    <meta name="description" content="Data and AI engineer in Jakarta. Twelve live products across maps, data, receipts, events, ERP and pixel art. Open, usable, no waitlist.">
+    <title>Akmal Ariq, data and AI engineer in Jakarta</title>
+    <meta name="description" content="I build data tools and keep them running. Twenty of them are open right now: live flights, rain, SQL, spreadsheets, payroll and games.">
     <meta name="author" content="Akmal Ariq">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0d0d0c">
+    <meta name="theme-color" content="#0e4a96">
     <link rel="canonical" href="https://akmalariq.dev/">
 
     <meta name="google-site-verification" content="FWijDq5BVxzjVvjH6AxL6bZFjRF_DcqNKN8E13kg21Y">
@@ -36,32 +36,87 @@
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://akmalariq.dev/">
-    <meta property="og:title" content="Akmal Ariq — data &amp; AI engineer building public tools">
-    <meta property="og:description" content="Twelve live products across maps, data, receipts, events, ERP and pixel art. Built and run in public.">
-    <meta property="og:image" content="https://akmalariq.dev/og-products.png">
+    <meta property="og:title" content="Akmal Ariq, data and AI engineer in Jakarta">
+    <meta property="og:description" content="I build data tools and keep them running. Twenty of them are open right now.">
+    <meta property="og:image" content="https://akmalariq.dev/images/og-home.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Akmal Ariq — I build small products that do real work">
+    <meta property="og:image:alt" content="The mountains south of Jakarta under a blue sky, with the words: I build data tools and keep them running.">
     <meta property="og:site_name" content="Akmal Ariq">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Akmal Ariq — data &amp; AI engineer building public tools">
-    <meta name="twitter:description" content="Twelve live products across maps, data, receipts, events, ERP and pixel art.">
-    <meta name="twitter:image" content="https://akmalariq.dev/og-products.png">
-    <meta name="twitter:image:alt" content="Akmal Ariq — I build small products that do real work">
+    <meta name="twitter:title" content="Akmal Ariq, data and AI engineer in Jakarta">
+    <meta name="twitter:description" content="I build data tools and keep them running. Twenty of them are open right now.">
+    <meta name="twitter:image" content="https://akmalariq.dev/images/og-home.png">
+    <meta name="twitter:image:alt" content="The mountains south of Jakarta under a blue sky, with the words: I build data tools and keep them running.">
     <meta name="twitter:creator" content="@akmalariq">
 
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/ebgaramond-roman.woff2" crossorigin>
+    <!-- The colour of the sky: where the sun stands over Jakarta at this moment.
+         Inline so the page opens in the right light instead of changing to it.
+         js/home.js calls window.sky() again every minute. -->
+    <script>
+        (function () {
+            // sun altitude in degrees: sky top, sky middle, horizon, far, middle and near mountains, ground
+            var LIGHT = [
+                [-16, '050a18', '0b1634', '18274f', '111d40', '0c1631', '081026', '060c1c'],
+                [-8, '0a1840', '1a3469', '4f649f', '2f4378', '1e2f5c', '132146', '0d1834'],
+                [-3, '122a5c', '37508c', 'cf8f7c', '5c5783', '38406e', '1f2a50', '141d3c'],
+                [1, '153a74', '41639f', 'f0a86c', '85708c', '4f5380', '2c365f', '1b2748'],
+                [7, '134888', '3a6ca8', 'edc89a', '8695ad', '53708f', '2e4d73', '1c3657'],
+                [16, '0c4490', '2a70ba', '9fcbec', '74a3cf', '4378ac', '235486', '153a62']
+            ];
+            var NAMES = ['--sky-1', '--sky-2', '--sky-3', '--ridge-1', '--ridge-2', '--ridge-3', '--ground'];
+            var rad = Math.PI / 180;
+
+            function sun(ms) {
+                var d = ms / 864e5 - 10957.5;
+                var g = (357.529 + 0.98560028 * d) * rad;
+                var l = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad;
+                var tilt = 23.437 * rad;
+                var dec = Math.asin(Math.sin(tilt) * Math.sin(l));
+                var hour = ((18.697374558 + 24.06570982441908 * d) * 15 + 106.83) * rad - Math.atan2(Math.cos(tilt) * Math.sin(l), Math.cos(l));
+                var lat = -6.2 * rad;
+                return {
+                    height: Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(hour)) / rad,
+                    evening: Math.sin(hour) > 0
+                };
+            }
+
+            function mix(a, b, t) {
+                var out = '#';
+                for (var i = 0; i < 6; i += 2) {
+                    var v = Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t);
+                    out += (v < 16 ? '0' : '') + v.toString(16);
+                }
+                return out;
+            }
+
+            window.sky = function (ms) {
+                var s = sun(ms), h = s.height, i = 0, style = document.documentElement.style;
+                while (i < LIGHT.length - 2 && h > LIGHT[i + 1][0]) i++;
+                var a = LIGHT[i], b = LIGHT[i + 1], t = Math.min(1, Math.max(0, (h - a[0]) / (b[0] - a[0])));
+                var now = NAMES.map(function (name, n) {
+                    var colour = mix(a[n + 1], b[n + 1], t);
+                    style.setProperty(name, colour);
+                    return colour;
+                });
+                style.setProperty('--glow', Math.max(0, 1 - Math.abs(h - 1) / 9).toFixed(3));
+                style.setProperty('--glow-x', s.evening ? '88%' : '12%');
+                style.setProperty('--lamps', Math.min(1, Math.max(0, (-1 - h) / 6)).toFixed(3));
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.content = now[0];
+                return now;
+            };
+            window.sky(Date.now());
+        })();
+    </script>
+
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/plusjakartasans-roman.woff2" crossorigin>
     <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/tokens.css">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/nav.css">
-    <link rel="stylesheet" href="/css/editorial.css">
-    <link rel="stylesheet" href="/css/portfolio.css">
+    <link rel="stylesheet" href="/css/home.css">
     <script src="/js/nav.js" defer></script>
-    <script src="/js/app.js" defer></script>
-    <script src="/js/product-order.js" defer></script>
+    <script src="/js/home.js" defer></script>
 <!-- analytics:akmal -->
 
     <script type="application/ld+json">
@@ -69,7 +124,7 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Akmal Ariq",
-      "jobTitle": "Data Engineer",
+      "jobTitle": "Data and AI Engineer",
       "url": "https://akmalariq.dev/",
       "email": "akmalariqs@gmail.com",
       "sameAs": [
@@ -91,366 +146,262 @@
     <header class="header" role="banner">
         <div class="container">
             <div class="header-content">
-                <div class="header-left">
-                    <a href="/" class="header-logo" aria-label="Akmal Ariq - Home">
-                        <span class="name">Akmal Ariq</span>
-                        <span class="title">Data Analytics &amp; AI Engineer</span>
-                    </a>
-                </div>
+                <a href="/" class="header-logo" aria-label="Akmal Ariq, home"><span class="name">Akmal Ariq</span></a>
                 <nav class="nav" aria-label="Main navigation">
-                    <a href="/#work" class="nav-link">Products</a>
-                    
-                    <a href="/#about" class="nav-link">About</a>
-                    <span class="nav-divider" aria-hidden="true"></span>
+                    <a href="/#tools" class="nav-link">Tools</a>
+                    <a href="/projects/" class="nav-link">Case studies</a>
                     <a href="/blog/" class="nav-link">Writing</a>
-                    <a href="/referensi/" class="nav-link">Referensi</a>
-                    
-                    <a href="#contact" class="btn btn-primary nav-cta">Get in touch</a>
-                    <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme mode">
-                        <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                        <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <a href="/#about" class="nav-link">About</a>
+                    <a href="/#contact" class="btn btn-primary nav-cta">Contact</a>
+                    <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Switch theme">
+                        <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                     </button>
                 </nav>
-                <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-                    <span></span>
+                <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                     <span></span>
                     <span></span>
                 </button>
             </div>
             <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-                <a href="/#work" class="mobile-nav-link">Products</a>
-                
-                <a href="/#about" class="mobile-nav-link">About</a>
+                <a href="/#tools" class="mobile-nav-link">Tools</a>
+                <a href="/projects/" class="mobile-nav-link">Case studies</a>
                 <a href="/blog/" class="mobile-nav-link">Writing</a>
-                <a href="/referensi/" class="mobile-nav-link">Referensi</a>
-                
-                <a href="#contact" class="mobile-nav-link">Get in touch</a>
-                <button id="themeToggleMobile" class="mobile-nav-link" style="text-align: left; background: none; border: none; cursor: pointer;">
-                    Toggle Dark/Light Mode
-                </button>
+                <a href="/#about" class="mobile-nav-link">About</a>
+                <a href="/#contact" class="mobile-nav-link">Contact</a>
+                <button id="themeToggleMobile" class="mobile-nav-link" type="button">Switch theme</button>
             </nav>
         </div>
     </header>
 
     <main id="main">
-        <section class="pf-hero" aria-labelledby="hero-title">
-            <div class="container pf-hero__grid">
-                <div>
-                    <p class="ed-eyebrow">Data &amp; AI engineer &middot; Jakarta &middot; building in public</p>
-                    <h1 class="pf-display" id="hero-title">I build small products that do real work.</h1>
-                    <p class="pf-lede">
-                        Twelve live tools across maps, data, receipts, events, ERP and pixel art.
-                        Each one is a real app you can open now &mdash; not a slide, a mockup or a waitlist.
-                    </p>
-                    <div class="pf-actions">
-                        <a class="btn btn-primary" href="#work">Explore the live products</a>
-                        <a class="btn btn-secondary" href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
-                    </div>
-                    <div class="pf-stats" aria-label="At a glance">
-                        <div class="pf-stat"><strong>12</strong><span>public builds</span></div>
-                        <div class="pf-stat"><strong>1</strong><span>VPS running them</span></div>
-                        <div class="pf-stat"><strong>4 yrs</strong><span>data engineering</span></div>
+        <!-- The view south from above the Java Sea. Left is east, right is west.
+             Mountains: the highest ground in three strips of West Java, from SRTM
+             elevation, 1 unit = 0.001 degree across and 10 metres up. Aircraft are
+             placed on the same height scale by js/home.js. -->
+        <section class="sky" id="sky" aria-labelledby="hero-title">
+            <div class="sky__glow" aria-hidden="true"></div>
+            <div class="sky__cloud" aria-hidden="true"></div>
+            <div class="sky__scene" aria-hidden="true">
+                <svg class="sky__land" id="skyLand" viewBox="0 0 5630 1250" preserveAspectRatio="none" focusable="false">
+                    <path class="ridge-1" d="M4 1250V1101l14 10l22-6l13 14l6 3l5-4l11-17l3-1l3 2l11 15l5 2l11-5l11 10l36 14l16-9l11 7l11-3l11 6l11-7l3 1l14 19l14 6l8-2l14-16l5-3l6 5l11 16l5 5l14-4l19 0l14-15l2-1l11 9l6 0l14-7l11-19l2-2l14-1l6-3l13-16l6-9l5-13l6-20l14-67l13-59l3-11l3-6l3 0l2 5l11 40l11 22l14 35l8 13l28 17l22 35l5 4l11 1l8 7l9 13l13 34l17 35l11 16l11 6l16-3l20 6l32-1l17-13l5-2l9 1l16 7l17-15l11 4l5-7l8-16l14-16l17-8l5 2l19 25l14 13l8 0l22-10l25 2l8-3l17-16l19-27l16-7l36 7l22 12l11-1l14 12l5 0l9-5l11 1l5 4l16 22l9 4l24-3l42-11l22 7l13-2l11 8l20-3l11-6l11 6l11-2l13 5l22-18l17-28l8-9l8 0l14 11l8 1l6-8l11-28l5-8l6-4l11 2l8-2l5 4l11 22l14 20l11 31l3 5l5 2l20-9l8-8l13-19l11-24l6-5l11 14l3 0l8-5l5 1l11 21l6 3l5-11l11-36l17-40l3-5l5-3l6 6l11 33l13 14l9 2l11 18l2 0l11-16l11-12l11-7l6 4l11 27l5 10l6 1l11-6l13 5l14-10l14-6l5-8l3-6l6-18l11-50l5-20l6-13l2 0l3 6l8 31l3 6l22 24l11 8l14 13l19-1l11 9l5-2l9-17l5-17l8-36l3-9l3-5l16-7l6 0l8 8l6 12l13 37l9 15l8 9l3 0l5-6l8-21l6-10l11-10l8-2l11 8l8 11l11 18l11 11l11 16l11 7l17 4l5-2l3-4l11-28l3-2l8 7l5-1l17-23l11-4l16 8l14-6l11 9l11-12l14 6l5-5l11-20l3-2l3 1l8 20l6 10l13 8l8 12l11 5l9 9l5 1l11-14l6-4l11 3l11-5l13 7l14-3l6 5l19 24l33 20l11 4l16-1l33 9l14 8l3 1l13-8l47-2l17 5l13-2l25 4l19 9l63 2l31 22l22 12l5 2l19-4l42 12l13-1l22-12l14-1l14 3l35-10l20 5l16-1l22-11l41 12l31-3l19 7l24 5l25 13l25 2l27 18l20 15l16 3l22-6l55 21l829 0l20-4l19 3l30-3l25 4l1373 0V1250z"/>
+                    <path class="ridge-2" d="M4 1250V1225l22 10l16 1l14-2l47 9l30-2l22 6l16-1l22-7l11 4l11-5l17 3l14-2l57 2l30-5l14-10l19 7l25-10l14 9l8 1l14-10l30-3l6 2l8 8l11 3l27 1l8-5l11 6l9-1l71 9l63 2l11-3l9 4l13 2l44-5l25 2l16-3l17 3l11-3l33 0l8-6l8 4l3-1l8-19l6-2l11 16l5 5l8-1l14 3l14-11l8-3l11 6l6-1l5-4l6-7l5-2l14 1l25 14l11-2l19 1l47-10l13 2l11-6l14 0l11-7l8-8l11 1l28-11l16-14l17-5l8-9l3-4l5-15l19-71l11-57l6-25l5-16l6-5l3 1l5 12l6 19l13 63l6 20l8 22l5 9l6 4l8 1l3 4l8 18l6 7l13 2l9 4l5-3l6-9l2-2l3 3l8 17l3 2l11 1l11 5l33-4l28-9l11-1l13-15l8-15l14-33l6-9l2-1l11 4l6 6l5 12l20 50l5 10l11 12l14 6l25-7l5-3l17-19l19-30l19-18l8-15l17-6l11 6l8 10l11 7l11-3l8 5l11 3l6-2l11-23l2-2l11 5l3 3l14 36l5 7l3 0l6-5l8 1l5-9l14-31l6-6l5 0l8 13l3 2l3-2l3-6l8-22l2-1l9 5l19-17l8 8l3-4l5-21l3-5l3 4l5 21l3 7l8 13l11 8l9 9l11 2l5-1l11 7l11-5l8-1l6-5l14-22l11-26l5-6l6 1l2 5l11 28l6 8l5 3l3-2l3-6l5-16l3-6l8-7l6 5l11 20l5 13l8 26l6 15l5 9l9 6l19-11l11-14l30 0l6-4l8-9l3 1l8 15l5-1l9 5l8-7l8-2l6-5l30-6l13 11l11 13l31-7l24-3l22 9l14 11l39 4l11 9l8-9l8 2l11-1l11-9l8 0l8-12l3-1l11 12l17 1l8-2l8-14l3-2l5 5l9-3l11 4l24-6l9-14l5-14l6-18l8-36l11-55l3-11l5-9l6-1l2 3l6 14l2 3l9-24l2 3l6 21l3 7l8 5l3 5l11 29l2 10l9 39l5 21l6 12l13 22l36 35l14 8l58 17l5-1l44-46l25-14l2-5l3-8l6-21l2-7l3-3l8 10l28 24l16 24l6 3l11 1l16-7l11-1l14-10l3-3l8-17l5-4l9-15l5-7l6 2l13 17l3-1l8-16l6-3l3 3l5 11l6 5l5-2l11-10l6 4l8-2l8 7l8 3l9 8l11-7l19 12l14 5l8 7l8-4l17 25l16 14l33-13l14 10l8 0l8 15l8-2l6 2l11-13l8-3l17 5l19 19l14 5l13 3l17 9l5 0l8-4l17 3l11 5l11 2l14 8l44 5l24 8l20 0l24 11l33 6l11 0l14-4l8 4l8-36l6 21l3 5l5-5l8 17l86-1l8-7l8-21l8 26l83-4l22-6l19 1l30-8l19 0l36-18l14-12l22 2l11-5l11 5l11 27l11 19l66 3l13-3l17 2l47-2l10-4l3-6l6-17l2-14l6-15l3 17l5 26l3-2l8 10l17-7l13 1l6-5l16-23l14-2l6-3l2 3l3 8l6 1l2-4l9 32l8 1l8-15l8 23l1140 0V1250z"/>
+                    <path class="ridge-3" d="M4 1250V1250l1090 0l105-4l68 0l9-4l16-16l11-16l5-5l3 1l17 20l8 14l5 3l130 3l82-1l52-3l25-10l11-10l16 4l20-10l13-4l17-16l16-32l6-4l19 24l22 9l11 15l5 4l11-5l9-1l16-16l8-5l14 2l11 9l17-6l11 4l13-1l17 5l5-2l8-11l9 4l11 2l11-11l8-2l5-6l3 0l8 11l9-1l24-13l11-13l14-9l30-41l11-21l14-11l17-3l5 3l5 7l9 15l8 21l3 4l8 0l8 18l17 20l11 8l22 7l8-4l16 4l22 10l17 3l30 19l8 2l6-4l11-17l13-6l9-8l2 0l3 1l3 7l5 23l3 8l3 4l3 0l11-9l16 2l8-11l9-2l16-27l11-10l6-2l11-15l13-13l3 1l11 16l11 21l11 10l11-1l11 10l11-2l33-23l8 0l8 3l22-7l25-14l17-6l11-8l8-11l3-7l8-30l3-5l2 1l6 6l3-2l8-20l3 1l10 12l9 13l13-1l9 12l5 4l8 16l28 23l14 18l13 13l36 24l28 5l16-8l6-5l5-10l14-33l16-63l8-27l6-10l5-6l3 0l3 3l3 8l8 37l3 9l5 10l6 2l8-8l8 9l6-4l5 2l11 11l3 0l11-7l3 2l2 6l9 27l5 9l22-2l17-7l2-3l11-21l3-2l8 2l17 22l5 3l25-19l8-10l28-41l16-9l11 5l8-9l3 0l6 3l24 30l14 5l11 21l11 7l6 12l2 4l3 0l8-14l3-1l8 8l14 20l8 7l3-1l8-8l8-3l9-7l5 0l14 10l14 5l13-5l11 13l14 8l11 0l11 4l8-11l3-2l3 2l11 12l24 10l31 4l19 14l22 5l14 0l19 6l33 5l25-25l5-12l6-22l2-8l3-2l3 1l5 10l17 40l8 14l5 4l42 11l33-2l38 4l33 1l74-9l17-7l13-2l33 3l17-5l19 2l22-9l25-19l5-1l8 6l20 26l5 4l14 16l25 4l93 0l88-10l52 7l14-5l11-14l8 5l30 7l6-1l3-7l5-7l8 15l14-3l47 11l27-2l17 4l1013 0V1250z"/>
+                </svg>
+                <div class="sky__haze"></div>
+                <div class="sky__ground"></div>
+                <span class="sky__place sky__place--wide" style="--lon: 108.406; --m: 3078">Ciremai</span>
+                <span class="sky__place sky__place--wide" style="--lon: 107.607; --m: 2084">Tangkuban Parahu</span>
+                <span class="sky__place" style="--lon: 106.964; --m: 3019">Gede-Pangrango</span>
+                <span class="sky__place sky__place--wide" style="--lon: 106.734; --m: 2211">Salak</span>
+                <span class="sky__town sky__place--wide" style="--lon: 107.61">Bandung</span>
+                <span class="sky__town" style="--lon: 106.828">Jakarta</span>
+                <span class="sky__town sky__town--after" style="--lon: 106.655">Soekarno-Hatta</span>
+                <div class="sky__planes" id="skyPlanes"></div>
+            </div>
+            <div class="wrap sky__copy">
+                <div id="skyCopy">
+                    <h1 id="hero-title">I build data tools and keep them running.</h1>
+                    <p>Akmal Ariq, data and AI engineer in Jakarta. Four years on bank and retail pipelines. The 20 tools below are my own, and they are open right now.</p>
+                    <div class="sky__actions">
+                        <a class="button button--sky" href="#tools">See the tools</a>
+                        <a class="button button--glass" href="mailto:akmalariqs@gmail.com">Email me</a>
                     </div>
                 </div>
-                <aside class="pf-now" aria-labelledby="now-title">
-                    <p class="ed-eyebrow" id="now-title">Now</p>
-                    <p>I&rsquo;m in Jakarta, building data products and small interfaces. Most of what I learn ends up as a live tool on this page.</p>
-                    <dl>
-                        <div><dt>Based</dt><dd>Jakarta, UTC+7 &middot; remote-friendly</dd></div>
-                        <div><dt>Focus</dt><dd>Data products, maps, agent tools</dd></div>
-                        <div><dt>Status</dt><dd>Open to select freelance work</dd></div>
-                    </dl>
-                    <a class="pf-now__link" href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a>
-                </aside>
+            </div>
+            <p class="wrap sky__caption">
+                <span id="skyCaption">Looking south over Jakarta. The mountains stand at their real height.</span>
+                <a href="https://langit.akmalariq.dev/">Follow the planes</a>
+            </p>
+        </section>
+
+        <section class="band" id="tools" aria-labelledby="tools-title">
+            <div class="wrap">
+                <div class="band__head">
+                    <h2 id="tools-title">Open any of them.</h2>
+                    <p>No account needed to look around. Most of them speak Indonesian. <a class="up" id="appsUp" href="https://status.akmalariq.dev/">See what is up right now</a></p>
+                </div>
+
+                <div class="gallery">
+                    <a class="shot" href="https://rally.akmalariq.dev/">
+                        <img src="/images/tools/rally-1400.webp" srcset="/images/tools/rally-800.webp 800w, /images/tools/rally-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 700px" width="1400" height="875" alt="Rally: two large panels, play online and play on the court" loading="lazy" decoding="async">
+                        <h3>Rally</h3>
+                        <p>Registration for sport sessions. Players pay the host directly.</p>
+                    </a>
+                    <a class="shot" href="https://langit.akmalariq.dev/">
+                        <img src="/images/tools/langit-1400.webp" srcset="/images/tools/langit-800.webp 800w, /images/tools/langit-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 640px" width="1400" height="875" alt="Langit: a dark radar with aircraft and their flight numbers around Jakarta" loading="lazy" decoding="async">
+                        <h3>Langit</h3>
+                        <p>Aircraft over Jakarta and five more cities, read every minute. <span class="now" data-now="sky"></span></p>
+                    </a>
+                    <a class="shot" href="https://rain.akmalariq.dev/">
+                        <img src="/images/tools/rain-1400.webp" srcset="/images/tools/rain-800.webp 800w, /images/tools/rain-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 640px" width="1400" height="1313" alt="Hujan Jakarta: districts down the side, hours across, darker where more rain is expected" loading="lazy" decoding="async">
+                        <h3>Hujan Jakarta</h3>
+                        <p>When it will rain in each Jakarta district, from the BMKG forecast. <span class="now" data-now="rain"></span></p>
+                    </a>
+                    <a class="shot" href="https://sql.akmalariq.dev/">
+                        <img src="/images/tools/sql-1400.webp" srcset="/images/tools/sql-800.webp 800w, /images/tools/sql-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 700px" width="1400" height="875" alt="SQL Playground: a query, its result table, and a list of questions to try" loading="lazy" decoding="async">
+                        <h3>SQL Playground</h3>
+                        <p>2.77 million New York taxi trips. Pick a question or write your own SQL.</p>
+                    </a>
+                    <a class="shot" href="https://sopointel.akmalariq.dev/">
+                        <img src="/images/tools/sopointel-1400.webp" srcset="/images/tools/sopointel-800.webp 800w, /images/tools/sopointel-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 700px" width="1400" height="875" alt="Sopo Intel: cartoon animals around a night market stall run by a tiger in dark glasses" loading="lazy" decoding="async">
+                        <h3>Sopo Intel</h3>
+                        <p>A word game for 3 to 10 people. One is the spy, everyone else has to find out who.</p>
+                    </a>
+                    <a class="shot" href="https://tabel.akmalariq.dev/">
+                        <img class="from-left" src="/images/tools/tabel-1400.webp" srcset="/images/tools/tabel-800.webp 800w, /images/tools/tabel-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 640px" width="1400" height="875" alt="Tabel: a question about a sales file, the answer, and bars per branch" loading="lazy" decoding="async">
+                        <h3>Tabel</h3>
+                        <p>Drop in a CSV or Excel file, ask a question, check the SQL behind the answer.</p>
+                    </a>
+                </div>
+
+                <h3 class="more-title">And fourteen more</h3>
+                <ul class="more">
+                    <li><a href="https://duit.akmalariq.dev/"><img src="/images/tools/s/duit.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Duit</strong> Take-home pay, rent or mortgage, debt, tax and pension, worked out for Indonesia.</span></a></li>
+                    <li><a href="https://kit.akmalariq.dev/"><img src="/images/tools/s/kit.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Kit</strong> Ten small tools for images, PDF, data and text. Your files stay in the browser.</span></a></li>
+                    <li><a href="https://quake.akmalariq.dev/"><img src="/images/tools/s/quake.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Earthquakes</strong> Everything USGS recorded in the last 24 hours, on one map. <span class="now" data-now="quake"></span></span></a></li>
+                    <li><a href="https://studio.akmalariq.dev/"><img src="/images/tools/s/studio.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Studio</strong> Pixel art and small animations from a sentence or a photo.</span></a></li>
+                    <li><a href="https://kos.akmalariq.dev/"><img src="/images/tools/s/kos.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Juragan Kos</strong> Build a boarding house, fill the rooms, survive the tenants.</span></a></li>
+                    <li><a href="https://bareng.akmalariq.dev/"><img src="/images/tools/s/bareng.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Bareng</strong> Party games played from your phones: tug of war and majority.</span></a></li>
+                    <li><a href="https://sistem.akmalariq.dev/"><img src="/images/tools/s/sistem.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Sinar Kopi</strong> A demo coffee chain: staff, payroll, till and stock in one database.</span></a></li>
+                    <li><a href="https://rampung.akmalariq.dev/"><img src="/images/tools/s/rampung.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Rampung</strong> Payroll prepared by an agent and signed by a person.</span></a></li>
+                    <li><a href="https://hris.akmalariq.dev/"><img src="/images/tools/s/hris.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>HRIS</strong> HR and payroll for companies with 20 to 200 employees.</span></a></li>
+                    <li><a href="https://roblox.akmalariq.dev/"><img src="/images/tools/s/roblox.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Studwork</strong> Describe a Roblox game, get the plan and the scripts.</span></a></li>
+                    <li><a href="https://analytics.akmalariq.dev/"><img src="/images/tools/s/analytics.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Analitik</strong> Lets an AI assistant analyse your data with DuckDB, over MCP.</span></a></li>
+                    <li><a href="https://kurator.akmalariq.dev/"><img src="/images/tools/s/kurator.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Kurator</strong> Design references for Indonesian products, for AI assistants, over MCP.</span></a></li>
+                    <li><a href="https://deck.akmalariq.dev/"><img src="/images/tools/s/deck.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Decks</strong> Market maps, vehicle comparisons and five-year decisions, as slides.</span></a></li>
+                    <li><a href="https://referensi.akmalariq.dev/"><img src="/images/tools/s/referensi.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Referensi</strong> Notes on the design, products and engineering that shaped this work.</span></a></li>
+                </ul>
             </div>
         </section>
 
-        <section class="pf-section" id="work" aria-labelledby="work-title">
-            <div class="container">
-                <div class="pf-section__head">
-                    <div>
-                        <p class="ed-eyebrow">Live products</p>
-                        <h2 id="work-title">Twelve things I built. All running now.</h2>
-                    </div>
-                    <p>Every card opens the real domain. No private dashboards, no mockups, no &ldquo;coming soon&rdquo;. The code lives on one VPS behind Cloudflare.</p>
+        <section class="band band--tint" id="cases" aria-labelledby="cases-title">
+            <div class="wrap">
+                <div class="band__head">
+                    <h2 id="cases-title">Five questions, answered with data.</h2>
+                    <p>Each one shows the method and what it cannot tell you, and links to the code. <a href="/projects/">See all 17 case studies</a></p>
                 </div>
-<div class="pf-products">
-                    <a class="pf-card" href="https://duit.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Duit at duit.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/patungan.jpg" alt="Duit receipt-splitting app home screen" width="1200" height="750" loading="eager" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>01</span><span>Consumer tool</span></div>
-                            <h3>Duit</h3>
-                            <p>Patungan: photograph a receipt, assign who had what, and split the bill fairly — tax and service included. No account.</p>
-                            <div class="pf-tags"><span>Receipt OCR</span><span>Split bill</span><span>No login</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">duit.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    <a class="pf-card" href="https://studio.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Studio at studio.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/studio.jpg" alt="Studio home page with a Goyang cat animation sample" width="1200" height="750" loading="eager" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>02</span><span>Creative tool</span></div>
-                            <h3>Studio</h3>
-                            <p>Turn a sentence, a photo or a blank canvas into a pixel sprite, a scene or a GIF. Renders in the browser, free, no account.</p>
-                            <div class="pf-tags"><span>Canvas</span><span>Sprites</span><span>GIF export</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">studio.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    <a class="pf-card" href="https://hris.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open HRIS at hris.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/hris.jpg" alt="HRIS and payroll service page" width="1200" height="750" loading="eager" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>03</span><span>HR &amp; payroll</span></div>
-                            <h3>HRIS</h3>
-                            <p>HR and payroll for Indonesian teams of 20–200: THR, overtime, severance, PPh 21 and BPJS on one calculation engine.</p>
-                            <div class="pf-tags"><span>PPh 21</span><span>THR</span><span>Fixed scope</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">hris.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    <a class="pf-card" href="https://rain.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Hujan Jakarta at rain.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/rain.jpg" alt="Hujan Jakarta 24-hour forecast map" width="1200" height="750" loading="eager" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>04</span><span>Public data</span></div>
-                            <h3>Hujan Jakarta</h3>
-                            <p>A 24-hour rain forecast for 44 Jakarta kecamatan, three-hour columns, straight from BMKG. No login, no ads.</p>
-                            <div class="pf-tags"><span>BMKG</span><span>44 kecamatan</span><span>Forecast</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">rain.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    <a class="pf-card" href="https://langit.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Langit at langit.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/langit.jpg" alt="Langit live aircraft radar map" width="1200" height="750" loading="eager" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>05</span><span>Public data</span></div>
-                            <h3>Langit</h3>
-                            <p>Live aircraft over Jakarta, Surabaya, Bali and more. Public ADS-B data, refreshed every minute.</p>
-                            <div class="pf-tags"><span>ADS-B</span><span>Live map</span><span>Indonesia</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">langit.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-
-                    <a class="pf-card" href="https://rally.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Rally at rally.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/rally.jpg" alt="Rally private event hosting landing page with a host dashboard preview" width="1200" height="750" loading="eager" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>06</span><span>Event tool</span></div>
-                            <h3>Rally</h3>
-                            <p>Host community sports without a marketplace: a private event page, direct QRIS or bank payment, waitlist, and tournament scoring.</p>
-                            <div class="pf-tags"><span>Event hosting</span><span>QRIS / bank</span><span>Private by default</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">rally.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                </div>
-                <details class="pf-more">
-                    <summary><span>Six more builds</span><span>Tabel, SQL, Quake, Sinar Kopi, Kurator and Analitik</span><span class="pf-more__plus" aria-hidden="true">＋</span></summary>
-                    <div class="pf-products pf-products--more">
-                    <a class="pf-card" href="https://tabel.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Tabel at tabel.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/tabel.jpg" alt="Tabel CSV upload and question screen" width="1200" height="750" loading="lazy" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>07</span><span>Data tool</span></div>
-                            <h3>Tabel</h3>
-                            <p>Drop in CSV or Excel, ask a question in plain language, and get the answer with the SQL it used. DuckDB underneath.</p>
-                            <div class="pf-tags"><span>DuckDB</span><span>CSV / Excel</span><span>SQL shown</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">tabel.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    <a class="pf-card" href="https://sql.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open SQL Playground at sql.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/sql.jpg" alt="SQL playground over NYC taxi trips" width="1200" height="750" loading="lazy" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>08</span><span>Data playground</span></div>
-                            <h3>SQL Playground</h3>
-                            <p>A read-only SQL playground over 2.77 million NYC yellow-taxi trips, shaped bronze → silver → gold in DuckDB.</p>
-                            <div class="pf-tags"><span>2.77M trips</span><span>Read-only</span><span>Sub-second</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">sql.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    <a class="pf-card" href="https://quake.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Quake at quake.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/quake.jpg" alt="World map of earthquakes in the last 24 hours" width="1200" height="750" loading="lazy" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>09</span><span>Data view</span></div>
-                            <h3>Quake</h3>
-                            <p>Every USGS earthquake from the last 24 hours, drawn on a world map by magnitude and depth.</p>
-                            <div class="pf-tags"><span>USGS</span><span>World map</span><span>24 hours</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">quake.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    <a class="pf-card" href="https://sistem.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Sinar Kopi at sistem.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/sistem.jpg" alt="Sinar Kopi ERP dashboard" width="1200" height="750" loading="lazy" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>10</span><span>Product demo</span></div>
-                            <h3>Sinar Kopi</h3>
-                            <p>A working ERP demo for a fictional coffee business: dashboard, stock, purchasing, sales and a ledger.</p>
-                            <div class="pf-tags"><span>ERP demo</span><span>Inventory</span><span>Synthetic data</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">sistem.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    <a class="pf-card" href="https://kurator.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Kurator at kurator.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/kurator.jpg" alt="Kurator design MCP landing page" width="1200" height="750" loading="lazy" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>11</span><span>Agent tool</span></div>
-                            <h3>Kurator</h3>
-                            <p>Design taste as a tool: an MCP server that gives agents UI patterns, tokens and copy rules for Indonesian products.</p>
-                            <div class="pf-tags"><span>MCP server</span><span>Design system</span><span>Agent-ready</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">kurator.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    <a class="pf-card" href="https://analytics.akmalariq.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Analitik at analytics.akmalariq.dev">
-                        <div class="pf-card__media">
-                            <img src="/images/products/analytics.jpg" alt="Analitik data analysis MCP landing page" width="1200" height="750" loading="lazy" decoding="async">
-                        </div>
-                        <div class="pf-card__body">
-                            <div class="pf-card__meta"><span>12</span><span>Agent tool</span></div>
-                            <h3>Analitik</h3>
-                            <p>An MCP server for data analysis: CSV and Excel into DuckDB, profiling, validated SQL, charts and cleaning.</p>
-                            <div class="pf-tags"><span>MCP server</span><span>DuckDB</span><span>Charts</span></div>
-                            <span class="pf-card__open"><span>Open live</span><span class="pf-card__host">analytics.akmalariq.dev <span aria-hidden="true">↗</span></span></span>
-                        </div>
-                    </a>
-                    </div>
-                </details>
-                                <p class="pf-footnote">
-                    Prefer the long-form? <a href="/projects/">17 data case studies</a> &middot;
-                    <a href="/referensi/">the reading ledger</a> &middot;
-                    <a href="/blog/">writing</a>.
-                    Some client work stays behind a login and is not listed here.
-                </p>
+                <a class="feature" href="/projects/jakarta-geomarketing/">
+                    <img src="/images/projects/jakarta-map-1600.webp" srcset="/images/projects/jakarta-map-900.webp 900w, /images/projects/jakarta-map-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 1160px" width="1600" height="800" alt="Jakarta divided into hexagons, orange where a new shop has the best chance" loading="lazy" decoding="async">
+                    <span class="feature__text">
+                        <strong>Where should the next shop open?</strong>
+                        <span>Every hexagon of Jakarta scored on demand, variety and competition, from 289,000 mapped places.</span>
+                    </span>
+                    <small>&copy; CARTO, &copy; OpenStreetMap contributors</small>
+                </a>
+                <ul class="questions">
+                    <li><a href="/projects/retail-replenishment-optimization/"><strong>How much stock is enough?</strong><span>A forecast sets the reorder point. In a simulation of 30 stores, the share of demand met from the shelf went from 81% to 98%.</span></a></li>
+                    <li><a href="/projects/promotion-lift-optimization/"><strong>Which promotions lose money?</strong><span>In a simulated chain of 40 stores, 55% of them did. A new calendar spends the same budget at a profit.</span></a></li>
+                    <li><a href="/projects/retail-demand-forecasting-ai/"><strong>What will each store sell next month?</strong><span>Thirty daily forecasts per store, on simulated sales, with 45% less error than repeating last week.</span></a></li>
+                    <li><a href="/projects/earthquake/"><strong>How do you keep eleven years of earthquakes in order?</strong><span>About 500,000 USGS events in a warehouse on Google Cloud, with every piece of it created from code.</span></a></li>
+                </ul>
             </div>
         </section>
 
-        <section class="pf-section" id="solutions" aria-labelledby="solutions-title">
-            <div class="container">
-                <div class="pf-section__head">
-                    <div>
-                        <p class="ed-eyebrow">What I work on</p>
-                        <h2 id="solutions-title">Data products, interfaces, and tools for agents.</h2>
-                    </div>
-                </div>
-                <div class="pf-capabilities">
-                    <article class="pf-capability">
-                        <span class="pf-capability__num">01</span>
-                        <h3>Data products</h3>
-                        <p>Pipelines that end in a decision: warehouses, models, and the map, calculator or report someone actually opens on Monday. DuckDB, BigQuery, dbt, SQL Server and Python.</p>
-                    </article>
-                    <article class="pf-capability">
-                        <span class="pf-capability__num">02</span>
-                        <h3>Product interfaces</h3>
-                        <p>The screen is part of the build. Mobile-first forms, maps, loading, empty and error states, and copy that explains what to do next instead of &ldquo;something went wrong&rdquo;.</p>
-                    </article>
-                    <article class="pf-capability">
-                        <span class="pf-capability__num">03</span>
-                        <h3>Agent tooling</h3>
-                        <p>MCP servers and small AI workflows that call real tools, return inspectable output, and fail honestly when the data is not there. Kurator and Analitik are two of them.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="pf-section" id="about" aria-labelledby="about-title">
-            <div class="container ed-about">
-                <div>
-                    <p class="ed-eyebrow">About</p>
-                    <h2 class="ed-h2" id="about-title">Four years of making data useful &mdash; then shipping the thing that uses it.</h2>
-                    <p style="margin-top:1.25rem">
-                        I&rsquo;m a data engineer in Jakarta. I&rsquo;ve spent four years across banking and
-                        retail, building the pipelines and reports that finance and operations actually
-                        open &mdash; not the dashboard nobody logs into.
-                    </p>
-                    <p>
-                        Lately I&rsquo;ve been turning that work into public products: small enough to
-                        finish, real enough to use, and honest about what they do. This page is the index.
-                    </p>
-                    <div class="ed-about__links">
-                        <a href="/cv.pdf">Download CV (PDF) &rarr;</a>
+        <section class="band" id="about" aria-labelledby="about-title">
+            <div class="wrap split">
+                <div class="split__text">
+                    <h2 id="about-title">Four years in banking and retail.</h2>
+                    <p>I build the pipelines and reports that finance and operations actually open. Lately I turn what I learn into public tools, small enough to finish and real enough to use.</p>
+                    <p>I work with SQL, dbt, Dagster, ClickHouse, DuckDB, BigQuery and Python.</p>
+                    <div class="links">
+                        <a href="/cv.pdf">Download the CV</a>
                         <a href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="https://github.com/akmalariq" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a href="/referensi/">Referensi</a>
                     </div>
                 </div>
-                <dl class="ed-facts">
-                    <div><dt>Based</dt><dd>Jakarta, UTC+7 &middot; remote-friendly</dd></div>
-                    <div><dt>Experience</dt><dd>4 years &middot; banking and retail</dd></div>
-                    <div><dt>Stack</dt><dd>SQL &middot; dbt &middot; Dagster &middot; DuckDB &middot; BigQuery &middot; Python</dd></div>
-                    <div><dt>Currently</dt><dd>Open to freelance work and retainers</dd></div>
-                </dl>
+                <ol class="jobs">
+                    <li>
+                        <span class="jobs__when">Mar 2026 to now</span>
+                        <strong>Senior Analytics Engineer, retail group</strong>
+                        <span>One lakehouse for several brands: tills, marketplaces, ads and accounting in one place.</span>
+                    </li>
+                    <li>
+                        <span class="jobs__when">Nov 2025 to Mar 2026</span>
+                        <strong>Senior Data Engineer, same group</strong>
+                        <span>Ran the production pipelines and brought in dbt, Dagster and data-quality checks.</span>
+                    </li>
+                    <li>
+                        <span class="jobs__when">2023 to 2025</span>
+                        <strong>Data Engineer, banking</strong>
+                        <span>Moved more than 20 production pipelines without downtime, and cut the run time of a key regulatory report by 83%.</span>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <section class="pf-section" id="pricing" aria-labelledby="work-with-me-title">
-            <div class="container">
-                <div class="pf-work">
-                    <div>
-                        <p class="ed-eyebrow">Work with me</p>
-                        <h2 id="work-with-me-title">A small number of fixed-scope builds.</h2>
-                        <p>Data products, internal tools, maps and AI workflows. We agree the scope, the price and the handover before anything starts &mdash; then I build the version that works.</p>
-                        <p class="pf-work__meta">Engagements from Rp 7.500.000 &middot; written scope before work</p>
-                    </div>
-                    <div class="pf-work__links">
-                        <a href="/product/">Managed reporting <span aria-hidden="true">→</span></a>
-                        <a href="/audit/">A paid data audit <span aria-hidden="true">→</span></a>
-                        <a href="mailto:akmalariqs@gmail.com">Tell me what you&rsquo;re building <span aria-hidden="true">→</span></a>
-                    </div>
+        <section class="band band--line" id="writing" aria-labelledby="writing-title">
+            <div class="wrap split">
+                <div class="split__text">
+                    <h2 id="writing-title">Notes on moving data without losing any.</h2>
+                    <p><a href="/blog/">Read everything</a></p>
                 </div>
+                <ul class="posts">
+                    <li><a href="/blog/late-arriving-data/"><strong>Late-arriving data: when the event shows up after the report closed</strong><time datetime="2026-10-13">13 October 2026</time></a></li>
+                    <li><a href="/blog/break-your-cdc-pipeline/"><strong>Break your CDC pipeline on purpose</strong><time datetime="2026-10-06">6 October 2026</time></a></li>
+                    <li><a href="/blog/effectively-once-cdc-clickhouse/"><strong>Effectively-once: making a Kafka to ClickHouse sink idempotent</strong><time datetime="2026-09-29">29 September 2026</time></a></li>
+                </ul>
             </div>
         </section>
 
-        <section class="pf-section" id="contact" aria-labelledby="contact-title">
-            <div class="container pf-contact">
-                <div>
-                    <p class="ed-eyebrow">Contact</p>
-                    <h2 id="contact-title">Let&rsquo;s make the next one.</h2>
-                    <p>If you&rsquo;re hiring, commissioning a build, or just want to compare notes on data products, the fastest way is LinkedIn or email.</p>
+        <section class="band band--tint" id="contact" aria-labelledby="contact-title">
+            <div class="wrap split">
+                <div class="split__text">
+                    <h2 id="contact-title">Tell me what your numbers should say.</h2>
+                    <p>We agree the scope, the price and the handover before anything starts. I reply within one business day.</p>
+                    <div class="contact__actions">
+                        <a class="button button--solid" href="mailto:akmalariqs@gmail.com">Email me</a>
+                        <a class="button button--line" href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    </div>
                 </div>
-                <div class="pf-contact__links">
-                    <a class="btn btn-primary" href="mailto:akmalariqs@gmail.com">Email me</a>
-                    <a class="btn btn-secondary" href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
-                    <p class="pf-contact__fine">Jakarta, UTC+7 &middot; I reply within one business day &middot; <a href="/privacy/">privacy</a></p>
-                </div>
+                <ul class="offers">
+                    <li><a href="/audit/"><strong>Data audit</strong><b>Rp 2.500.000</b><span>Send three exports. In five working days you get a written report of what does not add up and what it costs you.</span></a></li>
+                    <li><a href="mailto:akmalariqs@gmail.com?subject=A%20build"><strong>A build with a fixed scope</strong><b>from Rp 7.500.000</b><span>A pipeline, an internal tool, a map or an AI workflow. The audit fee comes off the price.</span></a></li>
+                    <li><a href="/product/"><strong>Managed reporting</strong><b>monthly</b><span>You send the exports, I keep the numbers current.</span></a></li>
+                </ul>
             </div>
         </section>
     </main>
 
     <footer class="footer" role="contentinfo">
         <div class="container">
-            <p class="footer-availability">
-                <span class="availability-word">Available</span> for freelance work &middot; Jakarta or remote
-            </p>
-            <div class="footer-content">
-                <p>&copy; <span id="footer-year">2026</span> Akmal Ariq &middot; Data platforms &amp; reporting</p>
-                <div class="footer-links">
-                    <a href="/projects/">Work</a>
-                    <a href="/product/">Product</a>
-                    <a href="/guides/">Guides</a>
-                    <a href="/blog/">Blog</a>
-                    <a href="/privacy/">Privacy</a>
-                    <a href="/terms/">Terms</a>
-                    <a href="mailto:akmalariqs@gmail.com">Email</a>
-                    <a href="https://github.com/akmalariq" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <div class="footer-top">
+                <div class="footer-about">
+                    <p class="footer-name">Akmal Ariq</p>
+                    <p>Data and AI engineer in Jakarta. Open to freelance work, here or remote.</p>
                 </div>
+                <nav class="footer-nav" aria-label="All sections">
+                    <div>
+                        <h2>Work</h2>
+                        <a href="/#tools">Tools</a>
+                        <a href="/projects/">Case studies</a>
+                        <a href="/demos/">Sample reports</a>
+                        <a href="https://status.akmalariq.dev/">Status</a>
+                    </div>
+                    <div>
+                        <h2>Services</h2>
+                        <a href="/audit/">Data audit</a>
+                        <a href="/product/">Managed reporting</a>
+                        <a href="/guides/">Guides</a>
+                    </div>
+                    <div>
+                        <h2>Reading</h2>
+                        <a href="/blog/">Writing</a>
+                        <a href="/referensi/">Referensi</a>
+                        <a href="/blog/rss.xml">RSS</a>
+                    </div>
+                    <div>
+                        <h2>Elsewhere</h2>
+                        <a href="mailto:akmalariqs@gmail.com">Email</a>
+                        <a href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/akmalariq" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="/cv.pdf">CV</a>
+                    </div>
+                </nav>
             </div>
+            <p class="footer-fine"><span>&copy; <span id="footer-year">2026</span> Akmal Ariq</span> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></p>
+            <p class="footer-fine">Set in Plus Jakarta Sans, drawn for this city. Elevation from SRTM, courtesy of the U.S. Geological Survey. Flights from ADSB.lol.</p>
         </div>
     </footer>
-
-    <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
 </body>
 </html>

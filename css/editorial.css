@@ -14,10 +14,8 @@
 .ed-eyebrow {
   margin: 0 0 0.9rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--accent-text);
 }
 
@@ -101,7 +99,7 @@
   display: block;
   margin-top: 0.25rem;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
 }
 
@@ -132,9 +130,7 @@
   gap: 0.35rem 1rem;
   margin-top: 0.65rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -191,7 +187,7 @@
 
 .ed-card__num {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.12em;
   color: var(--text-muted);
 }
@@ -214,9 +210,7 @@
 
 .ed-card__meta {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -273,9 +267,7 @@
 .ed-work-card__kicker {
   margin-top: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -444,9 +436,7 @@
 
 .ed-facts dt {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -561,9 +551,7 @@
   margin-bottom: 0.65rem;
   text-align: left;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -668,9 +656,7 @@ body[data-page="audit"] .audit-buy__aside-note {
 body[data-page="audit"] .audit-buy__aside-label {
   margin: 0 0 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -709,9 +695,7 @@ body[data-page="sample"] .opsdash__control {
 
 body[data-page="sample"] .opsdash__control-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -725,7 +709,7 @@ body[data-page="sample"] .opsdash__pill {
   min-height: 2.4rem;
   padding: 0.4rem 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.03em;
   color: var(--text-secondary);
   background: var(--bg-primary);
@@ -762,9 +746,7 @@ body[data-page="sample"] .opsdash__kpi {
 body[data-page="sample"] .opsdash__kpi-label {
   margin: 0 0 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -782,7 +764,7 @@ body[data-page="sample"] .opsdash__kpi-value {
 body[data-page="sample"] .opsdash__kpi-sub {
   margin: 0.2rem 0 0;
   color: var(--text-muted);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -814,16 +796,14 @@ body[data-page="sample"] .opsdash__table {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
 }
 
 body[data-page="sample"] .opsdash__caption {
   padding-bottom: 0.55rem;
   text-align: left;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -831,9 +811,7 @@ body[data-page="sample"] .opsdash__table th {
   padding: 0.5rem 0.7rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   white-space: nowrap;
   color: var(--text-muted);
 }
@@ -855,7 +833,7 @@ body[data-page="sample"] .opsdash__summary {
   padding-top: 0.85rem;
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   line-height: 1.55;
   color: var(--text-muted);
 }
@@ -905,7 +883,7 @@ body[data-page="sample"] .recon-card__head {
 
 body[data-page="sample"] .recon-card__title {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
 }
@@ -915,9 +893,7 @@ body[data-page="sample"] .recon-card__badge {
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--status-online);
 }
 

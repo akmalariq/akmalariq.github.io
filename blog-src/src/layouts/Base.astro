@@ -59,7 +59,7 @@ const blocks = [websiteSchema, ...(Array.isArray(structuredData) ? structuredDat
     <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
     <link rel="alternate" type="application/rss+xml" title="Akmal Ariq — Blog" href={url("rss.xml")} />
 
-    <meta name="theme-color" content="#0d0d0c" />
+    <meta name="theme-color" content="#0c4490" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Akmal Ariq — Blog" />
     <meta property="og:title" content={title} />
@@ -75,8 +75,7 @@ const blocks = [websiteSchema, ...(Array.isArray(structuredData) ? structuredDat
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/ebgaramond-roman.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/plusjakartasans-roman.woff2" crossorigin />
     <link rel="stylesheet" href="/css/fonts.css" />
 
     <!-- Shared site header, identical to the main site and /projects. -->
@@ -105,60 +104,78 @@ const blocks = [websiteSchema, ...(Array.isArray(structuredData) ? structuredDat
 
     <!-- Canonical header: same markup, links and classes as the main site. -->
     <header class="header" role="banner">
-      <div class="container">
-        <div class="header-content">
-          <div class="header-left">
-            <a href="https://akmalariq.dev/" class="header-logo" aria-label="Akmal Ariq - Home">
-              <span class="name">Akmal Ariq</span>
-              <span class="title">Data Analytics &amp; AI Engineer</span>
-            </a>
-          </div>
-          <nav class="nav" aria-label="Main navigation">
-            <a href="/#work" class="nav-link">Products</a>
-            
-            <a href="/#about" class="nav-link">About</a>
-            <span class="nav-divider" aria-hidden="true"></span>
-            <a href="/blog/" class="nav-link">Writing</a>
-            <a href="/referensi/" class="nav-link">Referensi</a>
-            <a href="https://akmalariq.dev/#contact" class="btn btn-primary nav-cta">Get in touch</a>
-            <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle theme mode">
-              <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-              <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            </button>
-          </nav>
-          <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="header-logo" aria-label="Akmal Ariq, home"><span class="name">Akmal Ariq</span></a>
+                <nav class="nav" aria-label="Main navigation">
+                    <a href="/#tools" class="nav-link">Tools</a>
+                    <a href="/projects/" class="nav-link">Case studies</a>
+                    <a href="/blog/" class="nav-link">Writing</a>
+                    <a href="/#about" class="nav-link">About</a>
+                    <a href="/#contact" class="btn btn-primary nav-cta">Contact</a>
+                    <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Switch theme">
+                        <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                </nav>
+                <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+                <a href="/#tools" class="mobile-nav-link">Tools</a>
+                <a href="/projects/" class="mobile-nav-link">Case studies</a>
+                <a href="/blog/" class="mobile-nav-link">Writing</a>
+                <a href="/#about" class="mobile-nav-link">About</a>
+                <a href="/#contact" class="mobile-nav-link">Contact</a>
+                <button id="themeToggleMobile" class="mobile-nav-link" type="button">Switch theme</button>
+            </nav>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-          <a href="/#work" class="mobile-nav-link">Products</a>
-          
-          <a href="/#about" class="mobile-nav-link">About</a>
-          <a href="/blog/" class="mobile-nav-link">Writing</a>
-          <a href="/referensi/" class="mobile-nav-link">Referensi</a>
-          <a href="https://akmalariq.dev/#contact" class="mobile-nav-link">Get in touch</a>
-          <button id="themeToggleMobile" class="mobile-nav-link" type="button" style="text-align:left;background:none;border:none;cursor:pointer;">
-            Switch theme
-          </button>
-        </nav>
-      </div>
     </header>
 
     <main id="main">
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="container site-footer__inner">
-        <p>© {new Date().getFullYear()} Akmal Ariq · Data engineering notes</p>
-        <p>
-          <a href="https://akmalariq.dev/">akmalariq.dev</a> ·
-          <a href={url("rss.xml")}>RSS</a> ·
-          <a href="https://www.linkedin.com/in/akmalariq/">LinkedIn</a>
-        </p>
-      </div>
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-about">
+                    <p class="footer-name">Akmal Ariq</p>
+                    <p>Data and AI engineer in Jakarta. Open to freelance work, here or remote.</p>
+                </div>
+                <nav class="footer-nav" aria-label="All sections">
+                    <div>
+                        <h2>Work</h2>
+                        <a href="/#tools">Tools</a>
+                        <a href="/projects/">Case studies</a>
+                        <a href="/demos/">Sample reports</a>
+                        <a href="https://status.akmalariq.dev/">Status</a>
+                    </div>
+                    <div>
+                        <h2>Services</h2>
+                        <a href="/audit/">Data audit</a>
+                        <a href="/product/">Managed reporting</a>
+                        <a href="/guides/">Guides</a>
+                    </div>
+                    <div>
+                        <h2>Reading</h2>
+                        <a href="/blog/">Writing</a>
+                        <a href="/referensi/">Referensi</a>
+                        <a href="/blog/rss.xml">RSS</a>
+                    </div>
+                    <div>
+                        <h2>Elsewhere</h2>
+                        <a href="mailto:akmalariqs@gmail.com">Email</a>
+                        <a href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/akmalariq" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="/cv.pdf">CV</a>
+                    </div>
+                </nav>
+            </div>
+            <p class="footer-fine"><span>&copy; <span id="footer-year">2026</span> Akmal Ariq</span> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></p>
+        </div>
     </footer>
     <script src="/js/nav.js" defer></script>
   </body>

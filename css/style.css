@@ -87,12 +87,11 @@ body {
     border: 1px solid var(--border);
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     padding: 0.5rem 1rem;
     border-radius: 2rem;
     margin-bottom: var(--spacing-md);
-    text-transform: uppercase;
 }
 
 
@@ -117,8 +116,6 @@ body {
     font-size: 0.875rem;
     color: var(--text-secondary);
     margin-bottom: var(--spacing-md);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 .hero-description {
@@ -166,9 +163,7 @@ body {
     padding-top: 14px;
     margin-top: 18px;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
 }
 
 .pipeline-footer-label {
@@ -182,11 +177,9 @@ body {
 
 .pipeline-title {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
     color: var(--accent);
-    text-transform: uppercase;
 }
 
 .pipeline-status {
@@ -198,7 +191,6 @@ body {
     font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 600;
-    text-transform: uppercase;
     background: rgba(16, 185, 129, 0.08);
     color: var(--status-online);
     border: 1px solid rgba(16, 185, 129, 0.2);
@@ -246,9 +238,7 @@ body {
 .node-label {
     font-family: var(--font-mono);
     font-size: 9px;
-    text-transform: uppercase;
     color: var(--text-secondary);
-    letter-spacing: 0.05em;
 }
 
 .node-value {
@@ -333,7 +323,6 @@ body {
     border-color: var(--border);
     font-family: var(--font-mono);
     font-size: 11px;
-    text-transform: uppercase;
 }
 
 .btn-github:hover {
@@ -347,7 +336,6 @@ body {
     border-color: var(--accent);
     font-family: var(--font-mono);
     font-size: 11px;
-    text-transform: uppercase;
 }
 
 .btn-demo:hover {
@@ -372,8 +360,6 @@ body {
     right: 1rem;
     font-family: var(--font-mono);
     font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
     color: var(--accent);
     border: 1px solid var(--accent);
     border-radius: 999px;
@@ -390,7 +376,6 @@ body {
     border-color: var(--accent);
     font-family: var(--font-mono);
     font-size: 11px;
-    text-transform: uppercase;
 }
 
 .btn-case-study:hover {
@@ -439,10 +424,8 @@ section {
 
 .section-subtitle {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--accent);
     display: block;
     margin-bottom: var(--spacing-xs);
@@ -596,7 +579,7 @@ section {
     border: 1px solid var(--border);
     border-radius: 8px;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.01em;
 }
 
@@ -624,7 +607,6 @@ section {
     display: block;
     font-family: var(--font-mono);
     font-size: 11px;
-    text-transform: uppercase;
     color: var(--accent);
     margin-bottom: 8px;
 }
@@ -695,10 +677,8 @@ section {
     font-family: var(--font-mono);
     font-size: 0.8rem;
     font-weight: 700;
-    text-transform: uppercase;
     color: var(--accent);
     margin-bottom: var(--spacing-sm);
-    letter-spacing: 0.05em;
     border-bottom: 1px solid var(--border);
     padding-bottom: 8px;
 }
@@ -838,8 +818,7 @@ section {
     align-items: center;
     gap: 1rem;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
 }
 
 .footer-links {

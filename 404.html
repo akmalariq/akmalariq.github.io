@@ -7,17 +7,16 @@
     <meta name="description" content="That page doesn't exist. Head back to the homepage or browse the data engineering blog.">
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href="/blog/favicon.svg">
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/ebgaramond-roman.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/plusjakartasans-roman.woff2" crossorigin>
     <link rel="stylesheet" href="/css/fonts.css">
     <style>
         :root {
-            --bg: #0d0d0c;
-            --panel: #141413;
-            --text: #f0efec;
-            --muted: #9a9a97;
-            --border: #222221;
-            --accent: #e5c183;
+            --bg: #0a1020;
+            --panel: #111a2e;
+            --text: #eef2f8;
+            --muted: #a9b4c6;
+            --border: #1f2b44;
+            --accent: #8db8ff;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -27,13 +26,13 @@
             padding: 2rem;
             background: var(--bg);
             color: var(--text);
-            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
         }
         .wrap { max-width: 34rem; text-align: center; }
         .code {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: clamp(3.5rem, 14vw, 6rem);
             font-weight: 500;
             letter-spacing: -0.04em;
@@ -42,7 +41,7 @@
         }
         h1 {
             margin-top: 1rem;
-            font-family: 'EB Garamond', Georgia, serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 600;
             font-size: clamp(1.5rem, 4vw, 2rem);
             letter-spacing: -0.01em;
@@ -67,10 +66,10 @@
             transition: background-color .25s ease, border-color .25s ease, color .25s ease;
         }
         a.btn-primary { background: var(--accent); color: var(--bg); }
-        a.btn-primary:hover { background: #efd6a6; }
-        a.btn-ghost { border-color: #33322f; color: var(--text); }
+        a.btn-primary:hover { background: #b3d0ff; }
+        a.btn-ghost { border-color: #34445f; color: var(--text); }
         a.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-        footer { margin-top: 2.5rem; font-size: 0.85rem; color: #6f6f6c; }
+        footer { margin-top: 2.5rem; font-size: 0.85rem; color: #8d9ab0; }
         footer a { color: var(--muted); }
     </style>
 </head>

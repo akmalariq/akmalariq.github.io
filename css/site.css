@@ -121,10 +121,8 @@ body {
 .section-subtitle {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 0.6rem;
 }
@@ -252,9 +250,7 @@ body {
 
 .project-stat__label {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
     /* text-muted is 4.26:1 on the stat surface at this size — under the 4.5:1
        floor for normal text. text-secondary clears it at 6.24:1. */
     color: var(--text-secondary);
@@ -282,16 +278,14 @@ body {
 
 .project-highlights strong {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .github-stats {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -307,7 +301,7 @@ body {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   padding: 0.15rem 0.55rem;
@@ -598,10 +592,8 @@ body {
   background: var(--accent);
   color: var(--bg-primary);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* --- body -------------------------------------------------------------- */
@@ -626,10 +618,8 @@ body {
   gap: 0.45rem;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-secondary);
 }
 
@@ -798,10 +788,8 @@ body {
 .projects-count {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -843,9 +831,7 @@ body {
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   cursor: pointer;
   transition:
     color var(--dur-hover) var(--ease-out),
@@ -885,10 +871,8 @@ body {
 
 .hero-subtitle {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-muted);
   margin-top: 1rem;
 }
@@ -910,10 +894,8 @@ body {
   background: var(--bg-secondary);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   padding: 0.35rem 0.75rem;
   margin-bottom: 1.5rem;
 }
@@ -932,18 +914,14 @@ body {
 
 .pipeline-title {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .pipeline-status {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -963,9 +941,7 @@ body {
 
 .node-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -987,9 +963,7 @@ body {
 .pipeline-footer {
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
 }
 
 .pipeline-footer-label {
@@ -1080,10 +1054,8 @@ body {
 .showcase-subtitle {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -1105,10 +1077,8 @@ body {
 
 .tab-btn {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text-secondary);
   background: transparent;
   border: 1px solid var(--border);
@@ -1165,7 +1135,7 @@ body {
   border-bottom: 1px solid var(--border);
   background: var(--bg-secondary);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
@@ -1181,17 +1151,15 @@ body {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 
 .excel-table th {
   text-align: left;
   padding: 0.5rem 0.7rem;
   border-bottom: 1px solid var(--border);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -1232,7 +1200,7 @@ body {
   padding: 0.7rem 0.85rem;
   border-top: 1px solid var(--border);
   background: color-mix(in oklab, oklch(0.72 0.15 60) 8%, transparent);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
@@ -1242,9 +1210,7 @@ body {
 
 .cloud-logo {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-primary);
 }
 
@@ -1256,9 +1222,7 @@ body {
   border-radius: 999px;
   padding: 0.15rem 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
@@ -1284,9 +1248,7 @@ body {
 .cloud-metric-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -1303,7 +1265,7 @@ body {
 .cloud-metric-sub {
   display: block;
   margin-top: 0.2rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
@@ -1311,8 +1273,8 @@ body {
   padding: 0.85rem;
   border-top: 1px solid var(--border);
   background: var(--bg-primary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
   line-height: 1.7;
   color: var(--text-secondary);
 }
@@ -1545,7 +1507,7 @@ body {
 .process-num {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.14em;
   color: var(--accent-text);
   margin-bottom: 0.6rem;
@@ -1593,9 +1555,7 @@ body {
 .pricing-badge {
   align-self: flex-start;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--accent-text);
   background: var(--accent-dim);
   border-radius: 999px;
@@ -1647,9 +1607,7 @@ body {
 
 .pricing-price--quote {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   min-height: 2.6rem;
   align-items: center;
@@ -1735,7 +1693,7 @@ body {
 .pricing-tiers th span {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--accent-text);
@@ -1847,7 +1805,7 @@ body {
 
 .timeline-when {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
   padding-top: 0.15rem;
@@ -1860,7 +1818,7 @@ body {
 .about-languages {
   margin-top: 1rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   color: var(--text-muted);
 }
@@ -1939,7 +1897,7 @@ body {
 .response-promise {
   margin-top: 0.9rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
 }
@@ -2012,9 +1970,7 @@ body {
   gap: 0.5rem;
   margin-bottom: 1rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
@@ -2035,8 +1991,6 @@ body {
   gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--text-secondary);
   text-decoration: none;
   margin-bottom: var(--spacing-md, 2rem);
@@ -2048,9 +2002,7 @@ body {
 
 .cs-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--accent-text);
   margin-bottom: 0.75rem;
 }
@@ -2119,7 +2071,7 @@ body {
 
 .report-meta {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
 }
@@ -2139,9 +2091,7 @@ body {
 .report-kpi-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   /* text-muted measures 4.26:1 on the report surface, under the 4.5:1 floor for
      normal text. text-secondary clears it. Same reason as .project-stat__label. */
   color: var(--text-secondary);
@@ -2159,7 +2109,7 @@ body {
 .report-kpi-delta {
   display: block;
   margin-top: 0.2rem;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
@@ -2179,8 +2129,6 @@ body {
   font-family: var(--font-mono);
   font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   /* text-muted is a label weight and under-weighs a heading; text-secondary
      reads as structure and clears the contrast floor on the report surface. */
   color: var(--text-secondary);
@@ -2221,7 +2169,7 @@ body {
 
 .report-bar-value {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -2243,9 +2191,7 @@ body {
   font-family: var(--font-mono);
   /* A column header is smaller than its data, but not by this much: at 0.62rem
      against 0.85rem cells it read as a caption, not a header. */
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
@@ -2361,9 +2307,7 @@ body {
 
 .demo-card__kicker {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
@@ -2386,9 +2330,7 @@ body {
 .demo-card__more {
   margin-top: 1rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   /* --accent-text, not --accent: the accent is tuned as a button fill, and used
      as body text it measures 4.17:1. The palette already carries a darker
      bronze for exactly this (6.37:1 in light, and it flips correctly in dark). */
@@ -2446,14 +2388,12 @@ body {
 
 .consult-field label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
 .consult-optional {
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   color: var(--text-muted);
   text-transform: none;
@@ -2596,9 +2536,7 @@ body {
 
 .consult-segment legend {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   margin-bottom: 0.15rem;
   padding: 0;
@@ -2705,9 +2643,7 @@ body {
 
 .build-name {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   margin: 0 0 0.5rem;
   padding-top: 0.7rem;
@@ -2812,7 +2748,7 @@ body {
   color: var(--text-secondary);
 }
 
-.pipeline-footer-label { font-size: 0.72rem; }
+.pipeline-footer-label { font-size: 0.8125rem; }
 
 .pipeline-title { font-size: 0.82rem; }
 
@@ -2885,7 +2821,7 @@ body {
   min-height: 2rem;
   padding: 0.15rem 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   color: var(--text-muted);
   text-decoration: none;
@@ -2977,16 +2913,14 @@ section[id],
 
 .consult-chips legend {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   padding: 0;
   margin-bottom: 0.1rem;
 }
 
 .consult-hint {
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   margin: -0.2rem 0 0.1rem;
 }
@@ -3044,7 +2978,7 @@ section[id],
    noise rather than an invitation — the column is now the action itself. */
 .demo-table__cta {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   color: var(--accent-text);
   text-decoration: none;
@@ -3052,3 +2986,12 @@ section[id],
 }
 
 .demo-table__cta:hover { text-decoration: underline; }
+
+/* Wide tables scroll inside their own box on a phone. */
+@media (max-width: 768px) {
+    .cs-table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}

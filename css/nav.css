@@ -1,23 +1,18 @@
 /* ==============================================================================
-   Shared site header — ONE navbar for every page.
+   Shared site header and footer — ONE of each for every page.
 
-   Loaded by the homepage, /projects, the case studies and the blog, so the
-   header cannot drift between them. Replaces three divergent copies that used
-   to live in style.css, site.css and the blog's own stylesheet.
+   Loaded by the homepage, /projects, the case studies and the blog, so neither
+   can drift between them.
 
    Two rules govern this file:
 
-   1. The header owns its appearance. Host pages style bare <a> elements (the
-      blog underlines every hovered link, the main site does not), so anything
-      a page could leak in is stated explicitly rather than inherited.
+   1. The header and footer own their appearance. Host pages style bare <a> and
+      .container elements differently, so anything a page could leak in is stated
+      here rather than inherited.
 
    2. Hover is a bonus, never the only signal. Pointer-only effects are gated
       behind a hover-capable media query; touch devices trigger :hover on tap,
       which otherwise leaves a link stuck in its hover state.
-
-   Tokens come from the design system every page defines. Two are blog-only
-   gaps and carry fallbacks: --dur-hover (the blog defines --transition) and
-   --ease-out (the blog defines --transition-slow).
    ============================================================================== */
 
 .header {
@@ -26,18 +21,28 @@
     z-index: 100;
     border-bottom: 1px solid var(--border);
     background: var(--bg-header);
-    backdrop-filter: saturate(160%) blur(10px);
-    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
     /* Own the type metrics so a page's body styles cannot shift the header. */
     font-family: var(--font-sans);
     line-height: 1.2;
     letter-spacing: normal;
+    color: var(--text-primary);
 }
 
-/* Host pages style bare <a>; the header opts out of all of it. */
+.header .container,
+.footer .container {
+    width: 100%;
+    max-width: var(--container-max, 1240px);
+    margin-inline: auto;
+    padding: 0 clamp(20px, 5vw, 56px);
+}
+
+/* Host pages style bare <a>; the header and footer opt out of all of it. */
 .header a,
 .header a:hover,
-.header a:focus {
+.header a:focus,
+.footer a {
     text-decoration: none;
 }
 
@@ -46,34 +51,25 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 0.9rem;
+    min-height: 72px;
 }
 
 .header-logo {
-    display: flex;
-    align-items: baseline;
-    gap: 0.55rem;
-    /* 44px target. The logo is the way home from every page and measured
-       19.2px — under even the 24px WCAG 2.5.8 floor, let alone the 44px the rest
-       of the header now meets. */
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
-}
-
-.header-logo .name {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
     color: var(--text-primary);
 }
 
-.header-logo .title {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted, var(--text-secondary));
+body[data-page="home"] .header:not(.is-solid):not(.is-open) .header-logo {
+    color: var(--on-sky);
+}
+
+.header-logo .name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: inherit;
 }
 
 /* ---- Desktop nav ------------------------------------------------------- */
@@ -81,34 +77,21 @@
 .nav {
     display: flex;
     align-items: center;
-    gap: clamp(0.5rem, 1.6vw, 1.1rem);
-}
-
-/* Separates the in-page links from the ones that leave this page, so the
-   grouping reads as intentional rather than as link soup. */
-.nav-divider {
-    width: 1px;
-    height: 18px;
-    flex-shrink: 0;
-    margin-inline: 0.35rem;
-    background: var(--border);
+    gap: clamp(0.6rem, 2.1vw, 1.75rem);
 }
 
 .nav-link {
     position: relative;
     display: inline-flex;
     align-items: center;
-    /* 44px, matching .nav-cta and the rest of the header. These measured 28.8px,
-       which clears the 24px AA floor but not 44px. align-items keeps the text
-       on the same baseline as before inside the taller box. */
     min-height: 44px;
+    padding: 0 0.15rem;
     font-family: var(--font-sans);
-    font-size: 0.92rem;
+    font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: normal;
     color: var(--text-secondary);
-    padding: 0.35rem 0.25rem;
     transition: color var(--dur-hover, 0.2s) var(--ease-out, ease);
 }
 
@@ -117,33 +100,29 @@
     color: var(--text-primary);
 }
 
-/* A hairline under the current section: a state a colour alone cannot carry
-   for a visitor who cannot distinguish the two greys. */
+/* A line under the current section: a state that colour alone cannot carry
+   for a visitor who cannot tell the two greys apart. */
 .nav-link.active::after,
 .nav-link[aria-current="page"]::after {
     content: "";
     position: absolute;
-    inset-inline: 0.25rem;
-    bottom: -0.1rem;
-    height: 1px;
+    inset-inline: 0.15rem;
+    bottom: 6px;
+    height: 2px;
+    border-radius: 2px;
     background: var(--accent);
 }
 
-/* The contact action is the point of the site, so it is a button. Styled here
-   rather than inherited, because the main site names this .btn-primary and the
-   blog names it .btn--primary. */
 .nav-cta,
 .nav-cta[aria-current="page"] {
-    /* 44px, matching .project-filter, .tab-btn, .footer-links a and .btn.
-       Padding alone measured 34.8px, under the WCAG 2.5.5 target size — and this
-       is the primary conversion control in the header, on every page including
-       the blog, so it is the worst place on the site to be short. */
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0.5rem 0.95rem;
-    font-size: 0.875rem;
+    padding: 0 1.15rem;
+    font-size: 0.9375rem;
     font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
     white-space: nowrap;
     background: var(--accent);
     border: 1px solid var(--accent);
@@ -155,7 +134,7 @@
         transform 160ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }
 
-/* Press feedback: instant confirmation that the interface heard the click. */
+/* Press feedback: the interface heard the click. */
 .nav-cta:active,
 .theme-toggle-btn:active,
 .mobile-menu-btn:active {
@@ -168,12 +147,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    /* 44px target size, kept circular so the control still reads as a dial. */
     width: 2.75rem;
     height: 2.75rem;
     flex-shrink: 0;
     padding: 0;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
     background: transparent;
     color: var(--text-secondary);
@@ -185,18 +163,15 @@
 }
 
 /* The theme lives on <html data-theme="..."> (see css/tokens.css). The icon
-   previews the NEXT theme in the cycle, so the button always says what it
-   will do rather than what you are already looking at:
+   previews the NEXT theme, so the button says what it will do:
 
        dark  (sun)      ->  light
        light (moon)     ->  dark */
 
-.sun-icon { display: block; color: var(--accent); }
+.sun-icon { display: block; }
 .moon-icon,
-
 [data-theme="light"] .sun-icon { display: none; }
-[data-theme="light"] .moon-icon { display: block; color: var(--accent); }
-
+[data-theme="light"] .moon-icon { display: block; }
 
 /* ---- Mobile ------------------------------------------------------------ */
 
@@ -205,35 +180,34 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm, 4px);
+    gap: 7px;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
     background: transparent;
+    color: inherit;
     cursor: pointer;
     transition: transform 160ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }
 
 .mobile-menu-btn span {
     display: block;
-    width: 20px;
+    width: 22px;
     height: 2px;
-    background: var(--text-primary);
-    transition:
-        transform var(--dur-hover, 0.2s) var(--ease-out, ease),
-        opacity var(--dur-hover, 0.2s) var(--ease-out, ease);
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform var(--dur-hover, 0.2s) var(--ease-out, ease);
 }
 
-.mobile-menu-btn.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.mobile-menu-btn.open span:nth-child(2) { opacity: 0; }
-.mobile-menu-btn.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.mobile-menu-btn.open span:nth-child(1) { transform: translateY(4.5px) rotate(45deg); }
+.mobile-menu-btn.open span:nth-child(2) { transform: translateY(-4.5px) rotate(-45deg); }
 
 .mobile-menu {
     display: flex;
     flex-direction: column;
-    margin-top: 1rem;
-    border-top: 1px solid var(--border);
-    background: var(--bg-primary);
+    padding-bottom: 14px;
 }
 
 .mobile-menu[hidden] {
@@ -243,20 +217,145 @@
 .mobile-nav-link {
     display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0.75rem 1rem;
+    width: 100%;
+    min-height: 54px;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: none;
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: left;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+button.mobile-nav-link {
     font-weight: 500;
-    letter-spacing: normal;
     color: var(--text-secondary);
-    border-bottom: 1px solid var(--border);
-    transition: color var(--dur-hover, 0.2s) var(--ease-out, ease);
 }
 
 .mobile-nav-link.active,
 .mobile-nav-link[aria-current="page"] {
+    color: var(--accent);
+}
+
+/* ---- Home: the header is part of the sky until the page scrolls ---------- */
+
+body[data-page="home"] .header {
+    position: fixed;
+    inset: 0 0 auto;
+    transition: background-color var(--dur-panel, 0.25s) ease, color var(--dur-panel, 0.25s) ease, border-color var(--dur-panel, 0.25s) ease;
+}
+
+html:not(.js) body[data-page="home"] .header {
+    position: absolute;
+}
+
+body[data-page="home"] .header:not(.is-solid):not(.is-open) {
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: var(--on-sky);
+}
+
+body[data-page="home"] .header:not(.is-solid):not(.is-open) .nav-link,
+body[data-page="home"] .header:not(.is-solid):not(.is-open) .theme-toggle-btn {
+    color: var(--on-sky);
+}
+
+body[data-page="home"] .header:not(.is-solid):not(.is-open) .theme-toggle-btn {
+    border-color: var(--sky-hairline);
+}
+
+body[data-page="home"] .header:not(.is-solid):not(.is-open) .nav-cta {
+    border-color: var(--sky-hairline);
+    background: var(--sky-glass);
+    color: var(--on-sky);
+}
+
+/* ---- Footer ------------------------------------------------------------ */
+
+.footer {
+    padding: clamp(56px, 7vw, 96px) 0 40px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text-secondary);
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px clamp(32px, 6vw, 96px);
+}
+
+.footer p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.footer .footer-name {
+    margin-bottom: 8px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     color: var(--text-primary);
+}
+
+.footer-about p:last-child {
+    max-width: 22em;
+}
+
+.footer-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px 24px;
+}
+
+.footer-nav h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: normal;
+    color: var(--text-primary);
+}
+
+.footer-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--text-secondary);
+}
+
+.footer .footer-fine {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 22px;
+    margin-top: 44px;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.footer .footer-fine + .footer-fine {
+    margin-top: 10px;
+}
+
+.footer-fine a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--text-secondary);
 }
 
 /* ---- Hover, for pointers only ------------------------------------------ */
@@ -267,18 +366,35 @@
     }
 
     .theme-toggle-btn:hover {
-        border-color: var(--border-strong, var(--text-secondary));
+        border-color: var(--text-secondary);
         color: var(--text-primary);
     }
 
     .nav-cta:hover {
-        background: color-mix(in oklab, var(--accent) 88%, white);
-        border-color: color-mix(in oklab, var(--accent) 88%, white);
+        background: color-mix(in oklab, var(--accent) 86%, var(--text-primary));
         color: var(--bg-primary);
     }
 
-    .mobile-nav-link:hover {
-        color: var(--text-primary);
+    body[data-page="home"] .header:not(.is-solid):not(.is-open) .nav-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+    }
+
+    body[data-page="home"] .header:not(.is-solid):not(.is-open) .nav-cta:hover {
+        background: var(--sky-hairline);
+        color: var(--on-sky);
+    }
+
+    .footer a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+
+@media (max-width: 900px) {
+    .footer-top {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -291,24 +407,25 @@
         display: flex;
     }
 
-    /* Touch targets: WCAG 2.5.8 wants 44px. */
-    .mobile-menu-btn,
-    .theme-toggle-btn {
-        min-width: 44px;
-        min-height: 44px;
+    .header-content {
+        min-height: 60px;
     }
 
-    .header-logo {
-        align-items: center;
+    .footer-nav {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-nav a {
         min-height: 44px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .header,
     .header a,
     .header button,
     .mobile-menu-btn span {
-        transition-duration: 0.01ms;
+        transition-duration: 0.01ms !important;
     }
 
     .nav-cta:active,

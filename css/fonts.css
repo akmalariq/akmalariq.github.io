@@ -1,35 +1,28 @@
 /* ==============================================================================
    Self-hosted fonts — latin subset.
    ------------------------------------------------------------------------------
-   All three families ship as variable fonts, so one file per family/style covers
-   every weight. Self-hosting removes the fonts.googleapis.com + fonts.gstatic.com
-   handshakes and lets the two faces that paint first be preloaded.
+   Plus Jakarta Sans (Tokotype) was drawn in 2020 for the city of Jakarta, which
+   is where this site is made. It is one variable file for every weight, so a
+   page needs a single font request before it can paint. JetBrains Mono is only
+   for code and is fetched when a page has some.
 
    To refresh: re-fetch the latin subset from Google Fonts and replace /fonts/*.
    ============================================================================== */
 
 @font-face {
-  font-family: 'EB Garamond';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url('/fonts/ebgaramond-roman.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'EB Garamond';
-  font-style: italic;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url('/fonts/ebgaramond-italic.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Manrope';
+  font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope.woff2') format('woff2');
+  src: url('/fonts/plusjakartasans-roman.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/plusjakartasans-italic.woff2') format('woff2');
 }
 
 @font-face {
@@ -40,10 +33,12 @@
   src: url('/fonts/jetbrainsmono.woff2') format('woff2');
 }
 
+/* Same width as Plus Jakarta Sans, so nothing jumps when the real font arrives. */
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/InterVariable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
+  font-family: 'Jakarta Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto'), local('Liberation Sans');
+  size-adjust: 105%;
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
 }

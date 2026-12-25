@@ -163,7 +163,7 @@ async function checkPageContract() {
 // -------------------------------------------------------------- 5. nav order --
 
 // The CTA carries .btn.nav-cta, not .nav-link, and is asserted separately.
-const NAV_ORDER = ["Products", "About", "Writing", "Referensi"];
+const NAV_ORDER = ["Tools", "Case studies", "Writing", "About"];
 
 async function checkNavConsistency() {
   const pages = (await htmlPages()).filter((p) => !EXEMPT_PAGES.has(p));
@@ -176,10 +176,6 @@ async function checkNavConsistency() {
         "nav order",
         `${page} renders [${labels.join(", ")}] — expected [${NAV_ORDER.join(", ")}]`,
       );
-    }
-    const dividers = (html.match(/nav-divider/g) ?? []).length;
-    if (dividers !== 1) {
-      fail("nav order", `${page} has ${dividers} nav divider(s), expected 1 (between scroll and page links)`);
     }
     if (!html.includes("nav-cta")) fail("nav order", `${page} has no nav CTA`);
   }

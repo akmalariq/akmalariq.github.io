@@ -50,8 +50,7 @@
     <meta name="twitter:description" content="Forecast feeds a reorder-point policy, scored in an inventory simulation: fill rate 81% to 98%, total cost down 88%, per-store service-level optimization.">
     <meta name="twitter:image" content="https://akmalariq.dev/og.png">
 
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/ebgaramond-roman.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/plusjakartasans-roman.woff2" crossorigin>
     <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/tokens.css">
     <link rel="stylesheet" href="/css/style.css">
@@ -72,9 +71,9 @@
 
     <style>
         .case-study { padding: calc(var(--spacing-xl, 4rem) + 2rem) 0 var(--spacing-xl, 4rem); }
-        .cs-back { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); text-decoration: none; margin-bottom: var(--spacing-md, 2rem); }
+        .cs-back { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none; margin-bottom: var(--spacing-md, 2rem); }
         .cs-back:hover { color: var(--accent); }
-        .cs-eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+        .cs-eyebrow { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); margin-bottom: 0.75rem; }
         .cs-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; color: var(--text-primary); margin-bottom: var(--spacing-sm, 1rem); }
         .cs-lede { font-size: 1.05rem; line-height: 1.7; color: var(--text-secondary); max-width: 62ch; margin-bottom: var(--spacing-md, 2rem); }
         .cs-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: var(--spacing-xl, 4rem); }
@@ -82,7 +81,7 @@
         .cs-h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; color: var(--text-primary); margin-bottom: var(--spacing-sm, 1rem); padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
         .cs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
         .cs-fact { background: var(--bg-secondary); padding: var(--spacing-md, 2rem); }
-        .cs-fact dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+        .cs-fact dt { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); margin-bottom: 0.5rem; }
         .cs-fact dd { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-primary); }
         .cs-flow { font-family: var(--font-mono); font-size: 0.85rem; line-height: 2; color: var(--text-primary); background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: var(--spacing-md, 2rem); overflow-x: auto; }
         .cs-flow span { color: var(--accent); }
@@ -97,7 +96,7 @@
         .cs-note strong { color: var(--text-primary); font-weight: 600; }
         .cs-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
         .cs-table th, .cs-table td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
-        .cs-table th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+        .cs-table th { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); }
         .cs-table td { color: var(--text-secondary); }
         .cs-table td strong { color: var(--text-primary); }
     </style>
@@ -109,43 +108,30 @@
     <header class="header" role="banner">
         <div class="container">
             <div class="header-content">
-                <div class="header-left">
-                    <a href="/" class="header-logo" aria-label="Akmal Ariq - Home">
-                        <span class="name">Akmal Ariq</span>
-                        <span class="title">Data Analytics &amp; AI Engineer</span>
-                    </a>
-                </div>
+                <a href="/" class="header-logo" aria-label="Akmal Ariq, home"><span class="name">Akmal Ariq</span></a>
                 <nav class="nav" aria-label="Main navigation">
-                    <a href="/#work" class="nav-link">Products</a>
-                    
-                    <a href="/#about" class="nav-link">About</a>
-                    <span class="nav-divider" aria-hidden="true"></span>
+                    <a href="/#tools" class="nav-link">Tools</a>
+                    <a href="/projects/" class="nav-link">Case studies</a>
                     <a href="/blog/" class="nav-link">Writing</a>
-                    <a href="/referensi/" class="nav-link">Referensi</a>
-                    
-                    <a href="/#contact" class="btn btn-primary nav-cta">Get in touch</a>
-                    <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme mode">
-                        <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                        <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <a href="/#about" class="nav-link">About</a>
+                    <a href="/#contact" class="btn btn-primary nav-cta">Contact</a>
+                    <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Switch theme">
+                        <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                     </button>
                 </nav>
-                <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-                    <span></span>
+                <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                     <span></span>
                     <span></span>
                 </button>
             </div>
             <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-                <a href="/#work" class="mobile-nav-link">Products</a>
-                
-                <a href="/#about" class="mobile-nav-link">About</a>
+                <a href="/#tools" class="mobile-nav-link">Tools</a>
+                <a href="/projects/" class="mobile-nav-link">Case studies</a>
                 <a href="/blog/" class="mobile-nav-link">Writing</a>
-                <a href="/referensi/" class="mobile-nav-link">Referensi</a>
-                
-                <a href="/#contact" class="mobile-nav-link">Get in touch</a>
-                <button id="themeToggleMobile" class="mobile-nav-link" style="text-align: left; background: none; border: none; cursor: pointer;">
-                    Toggle Dark/Light Mode
-                </button>
+                <a href="/#about" class="mobile-nav-link">About</a>
+                <a href="/#contact" class="mobile-nav-link">Contact</a>
+                <button id="themeToggleMobile" class="mobile-nav-link" type="button">Switch theme</button>
             </nav>
         </div>
     </header>
@@ -266,22 +252,41 @@ Demand history  <span>&rarr;</span>  ML forecast  <span>&rarr;</span>  Safety st
 
     <footer class="footer" role="contentinfo">
         <div class="container">
-            <p class="footer-availability">
-                <span class="badge-dot" aria-hidden="true"></span>
-                Available for freelance work &middot; Jakarta or remote
-            </p>
-            <div class="footer-content">
-                <p>&copy; <span id="footer-year">2026</span> Akmal Ariq &middot; Data platforms &amp; reporting</p>
-                <div class="footer-links">
-                    <a href="/#contact">Book a consult</a>
-                    <a href="mailto:akmalariqs@gmail.com">Email</a>
-                    <a href="/privacy/">Privacy</a>
-                    <a href="/terms/">Terms</a>
-                    <a href="/blog/">Blog</a>
-                    <a href="https://github.com/akmalariq" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <div class="footer-top">
+                <div class="footer-about">
+                    <p class="footer-name">Akmal Ariq</p>
+                    <p>Data and AI engineer in Jakarta. Open to freelance work, here or remote.</p>
                 </div>
+                <nav class="footer-nav" aria-label="All sections">
+                    <div>
+                        <h2>Work</h2>
+                        <a href="/#tools">Tools</a>
+                        <a href="/projects/">Case studies</a>
+                        <a href="/demos/">Sample reports</a>
+                        <a href="https://status.akmalariq.dev/">Status</a>
+                    </div>
+                    <div>
+                        <h2>Services</h2>
+                        <a href="/audit/">Data audit</a>
+                        <a href="/product/">Managed reporting</a>
+                        <a href="/guides/">Guides</a>
+                    </div>
+                    <div>
+                        <h2>Reading</h2>
+                        <a href="/blog/">Writing</a>
+                        <a href="/referensi/">Referensi</a>
+                        <a href="/blog/rss.xml">RSS</a>
+                    </div>
+                    <div>
+                        <h2>Elsewhere</h2>
+                        <a href="mailto:akmalariqs@gmail.com">Email</a>
+                        <a href="https://linkedin.com/in/akmalariq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/akmalariq" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="/cv.pdf">CV</a>
+                    </div>
+                </nav>
             </div>
+            <p class="footer-fine"><span>&copy; <span id="footer-year">2026</span> Akmal Ariq</span> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></p>
         </div>
     </footer>
 

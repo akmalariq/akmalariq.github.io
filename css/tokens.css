@@ -23,10 +23,13 @@
 /* ------------------------------------------------------------ 1. primitives */
 
 :root {
-    /* Typography — swap these three to re-skin every page */
-    --font-display: 'EB Garamond', Georgia, serif;
-    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    /* Typography — one family for everything that is read, one for code.
+       --font-mono is the old name for small labels. They are set in the sans
+       now, so it points there; real code uses --font-code. */
+    --font-sans: 'Plus Jakarta Sans', 'Jakarta Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--font-sans);
+    --font-mono: var(--font-sans);
+    --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* Fluid spacing scale */
     --spacing-xs: clamp(0.5rem, 1vw, 0.75rem);
@@ -36,13 +39,13 @@
     --spacing-xl: clamp(4.5rem, 9vw, 8rem);
 
     /* Layout */
-    --container-max: 1300px;
+    --container-max: 1240px;
     --measure: 68ch;
 
     /* Shape */
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 16px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
 
     /* Motion — strong ease-out for UI, smooth for reveals. Built-in CSS
        easings are too weak to read as intentional. */
@@ -54,6 +57,29 @@
     --dur-panel: 250ms;
     --dur-reveal: 600ms;
 
+    /* The view south from Jakarta (home page). These are the colours of noon;
+       the script in the head of index.html replaces them with the colours of
+       the hour before the first paint. They belong to the sky, not to a theme. */
+    --sky-1: #0c4490;
+    --sky-2: #2a70ba;
+    --sky-3: #9fcbec;
+    --ridge-1: #74a3cf;
+    --ridge-2: #4378ac;
+    --ridge-3: #235486;
+    --ground: #153a62;
+    --glow: 0;
+    --glow-x: 88%;
+    --glow-colour: #ffb469;
+    --lamps: 0;
+    --lamp-colour: #ffcf8a;
+    --cloud-1: #34465f;
+    --cloud-2: #3b4659;
+    --on-sky: #ffffff;
+    --on-sky-ink: #071a33;
+    --sky-glass: rgba(255, 255, 255, 0.14);
+    --sky-hairline: rgba(255, 255, 255, 0.38);
+    --photo-shade: rgba(6, 14, 30, 0.86);
+
     /* Kept for rules written before the duration tokens existed */
     --transition: var(--dur-hover) var(--ease-out);
     --transition-slow: var(--dur-reveal) var(--ease-smooth);
@@ -62,32 +88,33 @@
 /* --------------------------------------------------- 2. palettes (themes) -- */
 
 /* Dark is the default, so a page with no data-theme still looks right. This
-   also covers the moment before the bootstrap script runs. */
+   also covers the moment before the bootstrap script runs. Every text colour
+   here holds 4.5:1 on all three backgrounds of its own theme. */
 :root,
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --bg-primary: oklch(0.13 0.008 75);       /* warm slate charcoal */
-    --bg-secondary: oklch(0.16 0.01 75);      /* integrated panel */
-    --bg-elevated: oklch(0.19 0.012 75);
+    --bg-primary: #0a1020;                    /* the sky after dark */
+    --bg-secondary: #111a2e;
+    --bg-elevated: #16213a;
 
-    --text-primary: oklch(0.94 0.006 75);     /* print-paper alabaster */
-    --text-secondary: oklch(0.65 0.008 75);
-    --text-muted: oklch(0.58 0.008 75);
+    --text-primary: #eef2f8;
+    --text-secondary: #a9b4c6;
+    --text-muted: #8d9ab0;
 
-    --border: oklch(0.24 0.01 75);            /* low-contrast gridline */
-    --border-strong: oklch(0.32 0.012 75);
+    --border: #1f2b44;
+    --border-strong: #34445f;
 
-    --accent: oklch(0.72 0.12 260);           /* muted indigo: keeps hue separation */
-    --accent-dim: oklch(0.26 0.04 260);
+    --accent: #8db8ff;
+    --accent-dim: #16294d;
     --accent-text: var(--accent);
 
-    --bg-header: rgba(13, 13, 12, 0.85);
-    --code-bg: oklch(0.17 0.01 75);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.28);
+    --bg-header: rgba(10, 16, 32, 0.86);
+    --code-bg: #0f182b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.32);
 
-    --status-online: oklch(0.78 0.13 155);
-    --status-offline: oklch(0.72 0.15 25);
+    --status-online: #5fd39a;
+    --status-offline: #ff9b8a;
 
     --btn-primary-hover-text: var(--bg-primary);
     --btn-demo-hover-text: var(--bg-primary);
@@ -97,34 +124,27 @@
 [data-theme="light"] {
     color-scheme: light;
 
-    --bg-primary: oklch(0.97 0.006 80);       /* warm alabaster */
-    --bg-secondary: oklch(0.94 0.008 80);
-    --bg-elevated: oklch(0.99 0.004 80);
+    --bg-primary: #ffffff;
+    --bg-secondary: #f3f5f8;
+    --bg-elevated: #ffffff;
 
-    --text-primary: oklch(0.16 0.01 75);
-    --text-secondary: oklch(0.45 0.008 75);
-    /* 0.52, not 0.54. At 0.54 this measured 4.26:1 against --bg-secondary,
-       under the 4.5:1 floor for normal text, and it is used for table headers,
-       report section titles and bar values. 0.52 gives 4.66:1 there and 5.09:1
-       against --bg-primary. Dark needs no change and stays at 0.58. */
-    --text-muted: oklch(0.52 0.008 80);
+    --text-primary: #0c1420;
+    --text-secondary: #465161;
+    --text-muted: #5c6878;
 
-    --border: oklch(0.88 0.006 80);
-    --border-strong: oklch(0.8 0.008 80);
+    --border: #e1e6ec;
+    --border-strong: #c3ccd8;
 
-    --accent: oklch(0.42 0.15 260);           /* indigo, darkened for paper */
-    --accent-dim: oklch(0.92 0.04 260);
+    --accent: #0b4fb3;                        /* the sky at noon, readable on white */
+    --accent-dim: #e4eefb;
     --accent-text: var(--accent);
 
-    --bg-header: rgba(247, 245, 242, 0.85);
-    --code-bg: oklch(0.93 0.008 80);
-    --shadow: 0 1px 2px rgba(20, 18, 15, 0.06), 0 8px 24px rgba(20, 18, 15, 0.08);
+    --bg-header: rgba(255, 255, 255, 0.88);
+    --code-bg: #f3f5f8;
+    --shadow: 0 1px 2px rgba(12, 20, 32, 0.05), 0 12px 32px rgba(12, 20, 32, 0.08);
 
-    /* 0.50, not 0.55. This token is used as text by .text-green, not just as a
-       status dot, and at 0.55 it measured 3.82:1 against the metric cards. 0.50
-       gives 4.64:1 there and 5.07:1 on --bg-primary. Dark needs no change. */
-    --status-online: oklch(0.5 0.14 155);
-    --status-offline: oklch(0.55 0.18 25);
+    --status-online: #0b7a4b;
+    --status-offline: #c0341d;
 
     --btn-primary-hover-text: var(--bg-primary);
     --btn-demo-hover-text: var(--bg-primary);

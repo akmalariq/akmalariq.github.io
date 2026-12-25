@@ -86,8 +86,12 @@
         var menu = document.getElementById('mobile-menu');
         if (!btn || !menu) return;
 
+        // On the home page the header is see-through; an open menu needs a ground.
+        var header = btn.closest('.header');
+
         function closeMenu(returnFocus) {
             btn.classList.remove('open');
+            if (header) header.classList.remove('is-open');
             btn.setAttribute('aria-expanded', 'false');
             menu.hidden = true;
             if (returnFocus) btn.focus();
@@ -95,6 +99,7 @@
 
         btn.addEventListener('click', function () {
             var isOpen = btn.classList.toggle('open');
+            if (header) header.classList.toggle('is-open', isOpen);
             btn.setAttribute('aria-expanded', String(isOpen));
             menu.hidden = !isOpen;
         });
@@ -120,19 +125,15 @@
     // Mark the current section without hand-editing every page.
     function initActiveLink() {
         var path = window.location.pathname;
-        var section = path.indexOf('/blog') === 0 ? 'blog'
-            : path.indexOf('/referensi') === 0 ? 'referensi'
+        var section = path.indexOf('/blog') === 0 ? '/blog/'
+            : path.indexOf('/projects') === 0 ? '/projects/'
             : null;
 
         document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(function (link) {
             var href = link.getAttribute('href') || '';
             if (!href || link.classList.contains('nav-cta')) return;
 
-            var isMatch =
-                (section === 'blog' && href === '/blog/') ||
-                (section === 'referensi' && href === '/referensi/');
-
-            if (isMatch) {
+            if (section && href === section) {
                 link.classList.add('active');
                 link.setAttribute('aria-current', 'page');
             }
