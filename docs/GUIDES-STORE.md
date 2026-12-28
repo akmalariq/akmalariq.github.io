@@ -123,6 +123,13 @@ Do these in order. Nothing here takes money until step 6.
    npm run build
    npx wrangler pages deploy dist --project-name akmalariq --branch main
    ```
+   Opening the store also brings back the Product data for Google on `/guides/`
+   (`scripts/build-site.mjs` leaves it out while the store is closed, because it
+   says "in stock"). Search Console may then suggest `review` and
+   `aggregateRating`. Both are optional: add them only for reviews by real buyers
+   that can be read on the page. Google shows product results only for pages
+   about a single product, so prices in search results would need one page per
+   guide.
 7. **Verify live:** open `/guides/`, create a real Rp 69.001 order, pay it from
    GoPay, approve it in `/guides/admin/`, and confirm the PDF downloads and the
    email arrives. Refund yourself by marking the order refunded afterwards.

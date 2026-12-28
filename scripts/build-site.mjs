@@ -60,6 +60,7 @@ async function main() {
   }
 
   await pruneAstroInternals();
+  await hideProductsWhileClosed();
   await minifyCssDir(join(OUT, "css"));
   await injectAnalytics();
   await versionAssets();
@@ -77,6 +78,22 @@ async function main() {
   }
 
   console.log(`\nAssembled ${OUT}`);
+}
+
+// The Product data on /guides/ tells Google the PDFs are in stock. That is only
+// true while the shop is open (store.open in content/guides.json), so until then
+// the page ships without it. The first build after opening brings it back.
+async function hideProductsWhileClosed() {
+  const { store } = JSON.parse(await readFile(join(ROOT, "content", "guides.json"), "utf8"));
+  if (store?.open) return;
+  const file = join(OUT, "guides", "index.html");
+  const html = await readFile(file, "utf8");
+  const without = html.replace(/\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (all, json) =>
+    json.includes('"Product"') ? "" : all,
+  );
+  if (without === html) return;
+  await writeFile(file, without);
+  console.log("  - /guides/ product data (the shop is closed)");
 }
 
 // Conservative CSS minifier: strips comments and collapses whitespace.

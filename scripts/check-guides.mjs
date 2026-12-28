@@ -30,6 +30,11 @@ const current = (product) => {
   return onLaunch && promo > 0 && promo < regular ? promo : regular;
 };
 
+// The prices in the Product data for Google, by product id.
+const told = new Map(
+  [...html.matchAll(/"price": "(\d+)"[^}]*\/guides\/checkout\/\?p=([\w-]+)"/g)].map((m) => [m[2], Number(m[1])]),
+);
+
 for (const product of config.products) {
   const block = html.match(
     new RegExp(
@@ -54,6 +59,11 @@ for (const product of config.products) {
   if (printedRegular !== Number(product.price)) {
     failures.push(
       `${product.id}: page regular price is Rp ${printedRegular}, catalogue has Rp ${product.price}`,
+    );
+  }
+  if (told.has(product.id) && told.get(product.id) !== expected) {
+    failures.push(
+      `${product.id}: the Product data for Google says Rp ${told.get(product.id)}, catalogue says Rp ${expected}`,
     );
   }
   if (!html.includes(`/guides/checkout/?p=${product.id}`)) {
