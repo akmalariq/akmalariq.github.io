@@ -898,3 +898,16 @@ test('the pages to read: true numbers, links that lead somewhere, and nothing th
   for (const p of paper) assert.ok(p.length === 2 && p[0] !== p[1] && !secret.has(both(p)), p.join());
   assert.ok(list.includes(`>${paper.length} pasangan kata undercover<`));
 });
+
+test('a new page never runs with old scripts: each is called by its fingerprint', async t => {
+  const port = 3989, at = `http://127.0.0.1:${port}`, s = spawn(process.execPath, ['server.js'], { env: env({ PORT: port }) });
+  t.after(() => s.kill());
+  await new Promise(r => s.stdout.once('data', r));
+  const used = [...(await (await fetch(at)).text()).matchAll(/ from '\.(\/[^']+)'/g)].map(m => m[1]);
+  assert.ok(used.some(u => u.startsWith('/engine.js?v=')), used.join());
+  for (const u of used) {
+    const r = await fetch(at + u), js = await r.text();
+    assert.equal(r.status, 200, u); assert.equal(u.split('?v=')[1], createHash('sha256').update(js).digest('hex').slice(0, 10), u);
+    assert.doesNotMatch(js, /^import\b|\bimport\(/m, `${u} loads another script, whose address would need a fingerprint too`);
+  }
+});

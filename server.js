@@ -2,7 +2,7 @@
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, renameSync, statSync } from 'node:fs';
 import { appendFile, readFile, stat } from 'node:fs/promises';
-import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { newGame, act, view, leave, expire, present, MIN, MAX, CATS, TOPICS, PAIRS } from './public/engine.js';
@@ -32,6 +32,10 @@ for (const f of readdirSync(root, { recursive: true })) {
   const ext = f.split('.').pop();
   if (TYPES[ext]) FILES.set('/' + f.replaceAll('\\', '/'), { type: TYPES[ext], body: readFileSync(new URL(f, root)), cache: /^(html|js)$/.test(ext) ? 'no-cache' : 'public, max-age=86400' });
 }
+// Browsers keep scripts for four hours: Cloudflare tells them to, whatever we ask. So the page calls each script by an address
+// with its fingerprint in it, and a new page never runs with scripts from the version before.
+const print = js => createHash('sha256').update(FILES.get(js).body).digest('hex').slice(0, 10);
+for (const f of FILES.values()) if (f.type === TYPES.html) f.body = String(f.body).replace(/ from '\.(\/[\w-]+\.js)'/g, (_, js) => ` from '.${js}?v=${print(js)}'`);
 FILES.set('/', FILES.get('/index.html'));
 FILES.set('/masukan', FILES.get('/masukan.html'));
 // The rules and the list of words, written from the game's own tables, and the sitemap that names them.

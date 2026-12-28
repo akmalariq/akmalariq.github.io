@@ -123,6 +123,6 @@ Inspired by The Chameleon by Rikki Tahta, published by Big Potato Games. Not aff
 - `public/masukan.html`: the page for reading feedback and totals.
 - `pages.js`: the pages to read and the sitemap.
 - `public/robots.txt`: points search engines to the sitemap.
-- `server.js`: static files, private rooms, public rooms, chat and feedback. Each phone is sent only its own players' cards.
+- `server.js`: static files, private rooms, public rooms, chat and feedback. It puts a fingerprint of each script into the page (`./art.js?v=…`), because Cloudflare makes browsers keep scripts for four hours. Nothing to raise by hand, but a script must not import another one. Each phone is sent only its own players' cards.
 - `chat.js`, `blocklist.txt`: nicknames and the chat filter.
 - `test.js`: run with `npm test`.

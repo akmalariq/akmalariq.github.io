@@ -93,7 +93,7 @@ const EDGE = 'M44 66Q200 78 356 66Q350 200 352 338Q200 330 48 338Q50 200 44 66z'
 // Who is watching: animal, position, size, and whether the leaves cover them. The far ones only show on wide screens.
 const CROWD = [[2, -15, 212, 1.45, 1], [1, 326, 208, 1.45, 1], [0, 2, 288, 1.05], [3, 330, 290, 1.05],
   [5, -128, 262, 1.4], [9, -256, 236, 1.7], [6, -346, 284, 1.2], [4, 536, 264, -1.6], [7, 556, 276, 1.5], [8, 664, 290, 1.25]];
-const guest = (i, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k} ${Math.abs(k)})">${animal(i, x < 200 ? 1 : -1, 2.9)}</g>`;
+const guest = (i, x, y, k) => `<g class="g${i}" transform="translate(${x} ${y}) scale(${k} ${Math.abs(k)})">${animal(i, x < 200 ? 1 : -1, 2.9)}</g>`;
 export const scene = `<svg class="scene" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Spanduk di malam hari, bergambar bapak berkumis dan berkacamata hitam yang lagi pegang HT. Hewan-hewan di sekitarnya curiga.">
 <defs>${DEFS}
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#082325"/><stop offset=".62" stop-color="#155250"/><stop offset="1" stop-color="#0b2a2c"/></linearGradient>
