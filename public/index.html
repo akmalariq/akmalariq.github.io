@@ -163,6 +163,14 @@ dialog{border:0;border-radius:24px 24px 0 0;margin:auto auto 0;width:min(100%,52
 dialog[open]{display:grid;gap:14px;animation:up .3s both cubic-bezier(.2,1.1,.3,1)}dialog::backdrop{background:#041314cc}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:46px;padding:8px 16px;border:0;border-radius:23px;background:var(--pane2);font-weight:700}
+.mineput button{display:flex;align-items:center;gap:9px;padding-right:13px}.mineput button i{font-style:normal;color:var(--soft);font-size:20px;line-height:1}.ask{padding-block:20px 14px;gap:4px}.ask .paint{font-size:min(34px,calc((var(--page) - 92px)/var(--n)))}
+.lesson{align-content:start}.lesson .mid{margin:0;gap:8px}.show{display:grid;place-items:center;min-height:min(290px,43svh);padding:20px 10px 14px;border-radius:20px;background:radial-gradient(closest-side,#ffcf7a4d,#ffcf7a00),var(--pane)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;text-align:center}.duo small{display:block;margin-top:8px;font-weight:700;font-size:15px}.duo>div:last-child .mini4{animation:peek .5s .5s both}
+.mini4{padding:12px 8px 10px;gap:6px;animation:none}.mini4>b{font:400 24px/1.05 Sopo,Impact,sans-serif;white-space:nowrap}.mini4>div{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}.mini4 i{font-style:normal;font-weight:700;font-size:13px;line-height:1.2;padding:4px 0;border-radius:6px;background:#fff8e2;color:var(--ink);box-shadow:inset 0 0 0 1px #2b130b30}.mini4 i.on{background:var(--chili)}
+@media(max-height:620px),(max-width:350px){.show{min-height:0;padding:16px 6px 10px}.lesson{gap:10px}.lesson h2{font-size:25px}.lesson p{font-size:15.5px;line-height:1.35}.mini4>.av{display:none}.mini4>b{font-size:19px}.mini4 i{font-size:11.5px;padding:3px 0}.trio{gap:6px}.trio .av{--s:62px!important}.talker>span:first-child{font-size:18px;padding:5px 8px 6px}.duo{gap:8px}.duo small{font-size:14px}}
+.trio{display:flex;justify-content:center;align-items:end;gap:10px;width:100%}.talker{display:grid;justify-items:center;gap:10px;animation:peek .4s both}.talker:nth-child(2){animation-delay:.45s}.talker:nth-child(3){animation-delay:.9s}
+.talker>span:first-child{background:#fff8e6;color:var(--ink);border-radius:12px;padding:6px 11px 7px;font:400 21px/1.1 Sopo,Impact,sans-serif;text-align:center}.talker.odd>span:first-child{background:var(--glow)}
+.dotted{display:flex;gap:8px;justify-content:center}.dotted i{width:9px;height:9px;border-radius:50%;background:var(--pane2)}.dotted .on{background:var(--glow)}
 .chips [aria-pressed=true],.modes [aria-pressed=true]{background:var(--glow);color:var(--ink)}
 .modes{display:grid;gap:10px}
 .modes button{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:0;border-radius:16px;background:var(--pane2);padding:14px;font-size:15px;line-height:1.4}
@@ -261,7 +269,7 @@ main>.foot.foot.foot{animation-name:show}   /* sliding it up would make the page
 <div id="say" role="status" aria-live="polite"></div>
 
 <script type="module">
-import { newGame, resume, act, view, MIN, MAX, TARGET, LAPS, CATS } from './engine.js';
+import { newGame, resume, act, view, MIN, MAX, TARGET, LAPS, CATS, PROMPTS, ENOUGH } from './engine.js';
 import { scene, intel, animal, face, COLORS, FACES, IC, CROWN, BULB } from './art.js';
 import { FACTS } from './facts.js';
 import { sound, sfx } from './sfx.js';
@@ -300,6 +308,7 @@ let heard = 0;              // last chat message received
 let since = 0;              // when this step began
 let fact = 0;               // which bit of trivia is showing
 let recent = '';            // the last round played, in words, to go with feedback
+let slide = 0;              // picture of the tutorial
 let rate = 0, draft = '';   // feedback not sent yet
 const muted = new Set();
 
@@ -355,17 +364,20 @@ const roomy = id => said(id).some(c => c.word && wide(c.word + ',', '$ Sopo') * 
 const MODES = {
   classic: ['Intel sadar', 'Semua lihat kata yang sama, kecuali intel. Dia tahu dirinya intel, dan harus ngarang.'],
   blind: ['Intel nggak sadar', 'Semua dapat kata, tapi punya satu orang beda tipis. Intelnya sendiri nggak tahu.'],
+  custom: ['Kartu bikinan sendiri', 'Dapat satu topik, semua ikut nulis isinya. Satu tulisan jadi kata rahasia, dan intel nggak tahu yang mana.'],
 };
 const swappable = () => ['reveal', 'clues', 'discuss'].includes(V.phase);
 const topicLabel = () => !V.cats.length ? 'Campur semua' : V.cats.length === 1 ? CATS[V.cats[0]] : `${V.cats.length} kategori`;
 const setup = () => V.host
-  ? `<div class="opts">${[['mode', 'Mode', MODES[V.mode][0]], ['topik', 'Topik', topicLabel()]].map(([k, t, v]) => `<button class="opt" data-u="sheet:${k}"><small>${t}</small><b>${esc(v)}</b></button>`).join('')}</div>`
-  : `<p class="soft">Mode: ${MODES[V.mode][0]}. Topik: ${esc(topicLabel())}.</p>`;
+  ? `<div class="opts">${[['mode', 'Mode', MODES[V.mode][0]], ...(V.mode === 'custom' ? [] : [['topik', 'Topik', topicLabel()]])].map(([k, t, v]) => `<button class="opt" data-u="sheet:${k}"><small>${t}</small><b>${esc(v)}</b></button>`).join('')}</div>`
+  : `<p class="soft">Mode: ${MODES[V.mode][0]}.${V.mode === 'custom' ? '' : ` Topik: ${esc(topicLabel())}.`}</p>`;
 
 const sheets = {
-  mode: () => `<h2>Mode</h2><div class="modes">${Object.entries(MODES).map(([k, [t, d]]) => `<button id="m-${k}" aria-pressed="${V.mode === k}" data-a='{"type":"mode","mode":"${k}"}'>${face(k === 'blind' ? 5 : 0, 62, { spy: k === 'classic' })}<span><b>${t}</b>${d}</span></button>`).join('')}</div>${ui('Oke', 'shut')}`,
+  mode: () => `<h2>Mode</h2><div class="modes">${Object.entries(MODES).map(([k, [t, d]]) => `<button id="m-${k}" aria-pressed="${V.mode === k}" data-a='{"type":"mode","mode":"${k}"}'>${face({ blind: 5, custom: 6 }[k] ?? 0, 62, { spy: k === 'classic' })}<span><b>${t}</b>${d}</span></button>`).join('')}</div>${ui('Oke', 'shut')}`,
   topik: () => `<h2>Topik</h2><div class="chips">${[['all', 'Campur semua'], ...Object.entries(CATS)].map(([k, t]) => `<button id="c-${k}" aria-pressed="${k === 'all' ? !V.cats.length : V.cats.includes(k)}" data-a='{"type":"cat","cat":"${k}"}'>${esc(t)}</button>`).join('')}</div>
     <h3>Siapa yang milih tiap ronde?</h3><div class="chips">${[['vote', 'Voting bareng'], ['random', 'Acak aja']].map(([k, t]) => `<button id="b-${k}" aria-pressed="${V.choose === k}" data-a='{"type":"choose","by":"${k}"}'>${t}</button>`).join('')}</div>${ui('Oke', 'shut')}`,
+  tema: () => V.fill && V.host && `<h2>Topiknya apa?</h2><form id="f-topic" data-f="topic"><input id="tname" maxlength="28" autocomplete="off" enterkeyhint="done" aria-label="Topik bikinan lo" placeholder="Tulis topik sendiri"><button class="btn">Pakai</button></form>
+    ${btn(`${IC.dice}Acak`, { type: 'topic' }, 'alt')}<div class="chips">${PROMPTS.map((t, i) => `<button id="t-${i}" aria-pressed="${V.fill.topic === t}" data-a='${esc(JSON.stringify({ type: 'topic', name: t }))}'>${esc(t)}</button>`).join('')}</div>${ui('Batal', 'shut', 'link')}`,
   seat(id) {
     const p = P(id);
     return p && V.phase === 'lobby' && `<div class="who-sheet" id="w-${id}-${p.color}">${av(p, 124, { cls: 'bob' })}<h2>${esc(p.name)}</h2><p class="soft">Main sebagai ${FACES[p.color]}</p></div>
@@ -373,7 +385,7 @@ const sheets = {
   },
   card: id => V.r?.cards[id] && card(id) + ui('Tutup kartu', 'shut'),
   exit: () => `<h2>Mau udahan?</h2><p class="soft">${mode === 'local' ? 'Game ini kesimpen, jadi bisa dilanjutin nanti dari halaman depan.' : V.open ? 'Kursi lo bakal dikosongin.' : `Kursi lo tetap ada. Balik lagi pakai kode ${V.code}.`}</p>
-    ${ui('Lanjut main', 'shut')}${V.host && swappable() ? btn('Ganti topik', { type: 'swap' }, 'alt') : ''}${V.host && !V.r?.outcome ? btn('Batalin ronde ini', { type: 'lobby' }, 'alt') : ''}${ui('Keluar', 'quit', 'btn alt')}`,
+    ${ui('Lanjut main', 'shut')}${V.host && (swappable() || V.phase === 'fill') ? btn('Ganti topik', { type: 'swap' }, 'alt') : ''}${V.host && !V.r?.outcome ? btn('Batalin ronde ini', { type: 'lobby' }, 'alt') : ''}${ui('Keluar', 'quit', 'btn alt')}`,
   who(id) {
     const p = P(id);
     return p && !p.gone && `<div class="who-sheet">${av(p, 100)}<h2>${esc(p.name)}</h2></div>${ui(muted.has(id) ? 'Buka mute' : 'Mute', 'mute:' + id, 'btn alt')}${ui('Laporin dan mute', 'report:' + id, 'btn alt')}${ui('Batal', 'shut', 'link')}`;
@@ -413,7 +425,22 @@ const gate = () => `<main id="s-gate"><h2>Main sama orang asing</h2>
   <div class="step">${face(5, 56)}<p>Kalau ada yang dilaporin, pesan terakhirnya disimpan buat dicek.</p></div></div>
   ${foot(`${ui('Umur gue 18 ke atas, cariin room', 'match')}<p class="soft">Belum 18? Main sama temen aja, di satu HP atau room pribadi.</p>`)}</main>`;
 
-const rules = () => `<main id="s-rules"><h2>Cara main</h2><div class="steps">
+// Shown once, the first time someone gets into a game: one round about "Lele", told in four pictures.
+const mini = spy => `<div class="mini4 cloth">${av({ color: spy ? 5 : 1 }, 46, { spy })}<b>${spy ? 'Lo intelnya!' : 'Lele'}</b><div>${['Lele', 'Nila', 'Ayam', 'Bebek', 'Tahu', 'Tempe'].map((w, i) => `<i class="${!spy && !i ? 'on' : ''}">${w}</i>`).join('')}</div></div>`;
+const talker = (n, says, cls = '') => `<div class="talker ${cls}"><span>${says}</span>${face(n, 74)}</div>`;
+const LESSON = [
+  ['Satu orang jadi intel', 'Semua dapat daftar kata yang sama. Warga tahu kata rahasianya, intel nggak.', () => `<div class="duo"><div>${mini()}<small>Kartu warga</small></div><div>${mini(true)}<small>Kartu intel</small></div></div>`],
+  ['Kasih satu kata petunjuk', 'Gantian. Terlalu jelas, intel jadi tahu. Terlalu ngambang, lo yang dicurigai.', () => `<div class="trio">${talker(1, 'Kumis')}${talker(2, 'Licin')}${talker(5, 'Mmm… enak?', 'odd')}</div>`],
+  ['Debat, terus voting', 'Siapa yang petunjuknya aneh? Pilih bareng-bareng siapa intelnya.', () => `<div class="trio">${talker(1, 'Dia!')}${talker(2, 'Dia!')}<div class="talker odd"><span>Bukan gue!</span>${face(5, 92)}</div></div>`],
+  ['Ketahuan? Intel boleh nebak', `Intel lolos dapat 2 poin. Ketahuan tapi tebakannya benar, 1 poin. Kalau salah, warga dapat 2. Duluan ${TARGET} poin, menang.`, () => `<div class="trio"><div class="talker"><span>Lele, ya?</span>${face(5, 104, { spy: true })}</div></div>`],
+];
+const lesson = () => {
+  const [title, text, art] = LESSON[slide], end = slide === LESSON.length - 1;
+  return `<main id="s-lesson-${slide}" class="lesson"><div class="show">${art()}</div><div class="mid"><h2>${title}</h2><p>${text}</p></div>
+    ${foot(`<div class="dotted" role="img" aria-label="Gambar ${slide + 1} dari ${LESSON.length}">${LESSON.map((_, i) => `<i class="${i === slide ? 'on' : ''}"></i>`).join('')}</div>${ui(end ? 'Oke, gas main!' : 'Lanjut', end ? 'back' : 'slide')}${end ? '' : ui('Udah tahu, lewati', 'back', 'link')}`)}</main>`;
+};
+
+const rules = () => `<main id="s-rules"><h2>Cara main</h2>${ui('Lihat versi gambar', 'lesson', 'btn alt')}<div class="steps">
   <div class="step"><div class="lamps"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><p>Semua dapat 16 kata yang sama, dan yang sebaris mirip-mirip. Kata rahasianya ditandai, kecuali di kartu intel.</p></div>
   <div class="step"><div>${face(1, 58)}<span class="says">mbee</span></div><p>Gantian kasih satu kata petunjuk. Terlalu jelas, intel jadi tahu. Terlalu ngambang, lo yang dicurigai.</p></div>
   <div class="step"><div class="nums"><i class="num">1</i><i class="num">2</i></div><p>Tiap satu putaran kelar, host milih: lanjut pakai kata yang sama, ganti kata, atau langsung voting. Maksimal tiga putaran.</p></div>
@@ -422,6 +449,7 @@ const rules = () => `<main id="s-rules"><h2>Cara main</h2><div class="steps">
   <h3>Topiknya nggak seru?</h3><p>Waktu milih topik, tap Kocok ulang. Host langsung dapat topik baru, yang lain butuh lebih dari setengah suara. Kalau kartunya udah dibagi, host masih bisa ganti topik.</p>
   <h3>Chat buat ribut</h3><p>Kalau main di HP masing-masing, chat kebuka dari diskusi sampai hasil. Saling tuduh di situ. Kata yang ada di kartu nggak bisa diketik, dan chat dijeda waktu intel nebak.</p>
   <h3>Mode intel nggak sadar</h3><p>Semua dapat kata, tapi punya satu orang beda tipis dan nggak ada yang dikasih tahu. Intel nggak dapat tebakan terakhir.</p>
+  <h3>Mode kartu bikinan sendiri</h3><p>Semua dapat satu topik, misalnya kafe di Jakarta, terus tiap orang nulis beberapa. Tulisan kalian jadi satu kartu, dan salah satunya jadi kata rahasia. Kartunya bisa dipakai lagi di ronde berikutnya.</p>
   ${STRANGERS ? '<h3>Main sama orang asing</h3><p>Dua mode itu gantian, dan semuanya pakai waktu. Nggak ada yang bisa ngetik kata yang ada di kartu, baik di petunjuk maupun chat.</p>' : ''}
   <h3>Poin</h3><table><tr><td>Intel lolos<td>Intel +2<tr><td>Ketahuan, tapi semua tebakannya benar<td>Intel +1<tr><td>Ketahuan dan salah tebak<td>Yang lain +2</table>
   <p class="soft">Duluan sampai ${TARGET} poin, menang. Kalau pemainnya tujuh ke atas, daftar katanya ditutup setelah petunjuk terakhir.</p>
@@ -484,10 +512,11 @@ const scores = () => `<div class="scores">${ranked().map(p => {
   const got = V.r.points[p.id] || 0, vote = V.r.votes[p.id];
   return `<div class="score" id="r-${p.id}">${av(p, 42, { spy: p.id === V.r.imp })}<span>${esc(p.name)}<small>${vote ? `nuduh ${name(vote)}` : V.r.order.includes(p.id) ? 'nggak milih' : 'ikut ronde berikutnya'}</small></span>${got ? `<em>+${got}</em>` : ''}<span class="pips" aria-label="${p.score} poin">${Array.from({ length: TARGET }, (_, i) => `<i class="${i < p.score ? 'on' : ''} ${i < p.score && i >= p.score - got ? 'new' : ''}"></i>`).join('')}</span></div>`;
 }).join('')}</div>`;
-const answer = () => `<section class="cloth"><p>Katanya</p>${V.r.answers.length > 1 ? wordlist(V.r.answers) : paint(V.r.answers[0])}${V.r.decoys.length ? `<p>Punya ${name(V.r.imp)}: ${esc(V.r.decoys.join(', '))}</p>` : ''}</section>`;
+const author = () => { const ids = [...new Set(V.r.by)].filter(P); return ids.length ? `Yang nulis: ${names(ids)}` : ''; };
+const answer = () => `<section class="cloth"><p>Katanya</p>${V.r.answers.length > 1 ? wordlist(V.r.answers) : paint(V.r.answers[0])}${V.r.by ? `<p>${author()}</p>` : ''}${V.r.decoys.length ? `<p>Punya ${name(V.r.imp)}: ${esc(V.r.decoys.join(', '))}</p>` : ''}</section>`;
 // Something to take away from the round: about its words if there is anything, else about the topic. Same order on every phone.
 const trivia = () => {
-  const r = V.r, own = FACTS[r.topic] || {}, about = w => own[w] || Object.values(FACTS).map(t => t[w]).find(Boolean);
+  const r = V.r, has = (o, k) => Object.hasOwn(o, k) ? o[k] : undefined, own = !r.by && has(FACTS, r.topic) || {}, about = w => has(own, w) || Object.values(FACTS).map(t => has(t, w)).find(Boolean);
   const rest = Object.values(own), at = V.round % (rest.length || 1);
   const all = [...new Set([...r.answers, ...r.decoys].map(about).filter(Boolean).concat(rest.slice(at), rest.slice(0, at)))], i = fact % all.length;
   return all.length ? `<section class="know"><span class="bulb">${BULB}</span><div id="f-${V.round}-${i}"><h3>Tahu nggak?</h3><p>${esc(all[i])}</p>${all.length > 1 ? ui('Satu lagi', 'fact', 'link') : ''}</div></section>` : '';
@@ -509,6 +538,18 @@ const screens = {
       <div class="picks">${options.map((o, i) => `<button class="cloth pickme" id="o-${draws}-${i}" style="--i:${i}" aria-pressed="${own === i}" data-a='{"type":"pick","n":${i}}'>${o.cat ? `<small>${esc(o.cat)}</small>` : ''}${paint(o.name, '')}<span class="voters">${all.filter(p => votes[p.id] === i).map(p => av(p, 30, { cls: 'v' })).join('')}</span></button>`).join('')}</div>
       ${more ? `<button class="btn alt" id="redraw" aria-pressed="${own === -1}" data-a='{"type":"redraw"}'>${IC.dice}${V.host ? 'Kocok ulang' : `Minta kocok ulang${again ? ` (${again} dari ${Math.floor(all.length / 2) + 1})` : ''}`}</button>` : ''}
       ${solo() ? '' : foot(`<p class="soft">${left.length ? `Tinggal ${left.length} suara lagi.` : 'Semua udah milih.'}</p>${V.host ? btn('Nggak usah nunggu', { type: 'pick-close' }, 'alt') : ''}`)}`;
+  },
+  // Everyone fills in the card. The one input stays put, so several can be typed without closing the keyboard.
+  fill() {
+    const { topic, need, got, total, words } = V.fill, left = here().filter(p => got[p.id] < need), todo = mine().find(p => got[p.id] < need), me = todo || mine()[0], own = words[me.id];
+    const change = V.host && !total ? ui('Ganti topik', 'sheet:tema', 'link') : '';
+    if (todo && mine().length > 1 && holder !== todo.id) return pass(todo.id, `Topiknya ${esc(topic)}. Tulis ${need} yang lo tahu.`, change);
+    return `<section class="cloth ask"><p>Topiknya</p>${paint(topic, '', 104, 26)}</section>${change}
+      ${todo ? `<div><h2>${mine().length > 1 ? `${esc(todo.name)}, tulis` : 'Tulis'} ${own.length ? `${need - own.length} lagi` : `${need} yang lo tahu`}</h2><p class="soft">Yang orang lain juga tahu, biar seru.</p></div><form id="f-put-${todo.id}" data-f="put" data-id="${todo.id}"><input id="put" maxlength="120" autocomplete="off" enterkeyhint="send" aria-label="Isi kartu" placeholder="Bisa pakai koma"><button class="btn">Isi</button></form>`
+        : `<div><h2>Isian lo lengkap</h2>${left.length ? waiting(left.map(p => p.id)) : ''}</div>`}
+      <div class="chips mineput">${own.map((w, i) => `<button data-a='${esc(JSON.stringify({ type: 'unput', id: me.id, n: i }))}' aria-label="Hapus ${esc(w)}">${esc(w)}<i>×</i></button>`).join('')}</div>
+      <div class="seats">${here().map(p => `<div class="seat" id="l-${p.id}">${av(p, 48)}<span>${esc(p.name)}</span><small>${got[p.id]} dari ${need}</small></div>`).join('')}</div>
+      ${V.host && total ? foot(`<button class="btn alt" data-a='{"type":"fill-close"}' ${total < ENOUGH ? 'disabled' : ''}>${total < ENOUGH ? `${ENOUGH - total} kata lagi baru bisa mulai` : `Mulai pakai ${Math.min(total, 16)} kata`}</button>`) : ''}`;
   },
   reveal() {
     const todo = mine().find(p => V.r.cards[p.id] && !V.r.seen.includes(p.id)), extra = V.r.clues.length > 0;
@@ -552,7 +593,7 @@ const screens = {
   result() {
     const over = V.phase === 'over';
     return `${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div>${over ? `<section class="cloth champ">${`<div class="voters">${champs().map(p => `<span>${CROWN}${av(p, champs().length > 2 ? 62 : 96, { cls: 'bob' })}</span>`).join('')}</div>`}${paint(`${champs().length > 4 ? `${champs().length} orang` : list(champs().map(p => p.name))} menang!`, '')}</section>` : ''}${answer()}${trivia()}${scores()}${over ? '' : setup()}<div class="links">${over || !V.host ? '' : `<button class="link" data-a='{"type":"lobby"}'>Ganti pemain</button>`}${ui('Kasih masukan', 'feedback', 'link')}</div>
-      ${foot(V.host ? (over ? btn('Main lagi', { type: 'again' }) : btn('Ronde berikutnya', { type: 'start' })) : '<p class="soft">Host yang mulai ronde berikutnya.</p>', 'after')}`;
+      ${foot(V.host ? (over ? btn('Main lagi', { type: 'again' }) : V.mode === 'custom' && V.r.by ? `${btn('Lanjut, kartu yang sama', { type: 'start', same: true })}${btn('Bikin kartu baru', { type: 'start' }, 'alt')}` : btn('Ronde berikutnya', { type: 'start' })) : '<p class="soft">Host yang mulai ronde berikutnya.</p>', 'after')}`;
   },
 };
 screens.over = screens.result;
@@ -694,17 +735,18 @@ const parse = h => { const t = document.createElement('template'); t.innerHTML =
 const speaker = () => `<button class="icon" data-u="sound" aria-label="${sound.on ? 'Matikan suara' : 'Nyalakan suara'}">${sound.on ? IC.loud : IC.mute}</button>`;
 const bar = () => {
   const playing = mode && V && !aside(), title = !playing || mode === 'local' ? 'Sopo Intel' : V.open ? (V.round ? `Ronde ${V.round}` : 'Room publik') : `Room ${V.code}`;
-  return `<header><button class="icon" data-u="leave" aria-label="${playing ? 'Keluar' : 'Kembali'}">${IC.back}</button><b>${title}${playing && V.open ? ' <span class="clock" id="clock" role="timer" aria-label="Sisa waktu"></span>' : ''}</b><span>${speaker()}${page === 'rules' ? '' : `<button class="icon" data-u="rules" aria-label="Cara main">${IC.help}</button>`}</span></header>`;
+  return `<header><button class="icon" data-u="leave" aria-label="${playing ? 'Keluar' : 'Kembali'}">${IC.back}</button><b>${title}${playing && V.open ? ' <span class="clock" id="clock" role="timer" aria-label="Sisa waktu"></span>' : ''}</b><span>${speaker()}${page === 'rules' || page === 'lesson' ? '' : `<button class="icon" data-u="rules" aria-label="Cara main">${IC.help}</button>`}</span></header>`;
 };
 
-const aside = () => page === 'rules' || page === 'feedback';   // pages you can open in the middle of a game
+const aside = () => ['rules', 'feedback', 'lesson'].includes(page);   // pages you can open in the middle of a game
 let last = '';
 function render() {
   const inGame = mode && V, seated = inGame && (mode === 'local' || mine().length), pub = seated && V.open && !aside();
   // A new id means a new screen, which plays its entrance.
-  const at = seated && `s-${V.phase}-${V.round}-${V.phase === 'vote' || V.phase === 'reveal' ? holder ?? '' : ''}`, quick = seated && V.r?.outcome && !straight() ? 'quick' : '';
+  const at = seated && `s-${V.phase}-${V.round}-${['vote', 'reveal', 'fill'].includes(V.phase) ? holder ?? '' : ''}`, quick = seated && V.r?.outcome && !straight() ? 'quick' : '';
   let h;
   if (page === 'rules') h = bar() + rules();
+  else if (page === 'lesson') h = bar() + lesson();
   else if (page === 'feedback') h = bar() + feedback();
   else if (pub) h = `${bar()}<main id="${at}" class="${quick}">${live[V.phase]()}</main>`;
   else if (seated) h = `${bar()}<main id="${at}" class="${quick}">${screens[V.phase]()}</main>`;
@@ -778,7 +820,7 @@ function cue(old, v) {
     const end = { escaped: sfx.escaped, stolen: sfx.stolen, caught: voted ? sfx.caught : sfx.wrong, void: sfx.stop }[v.r?.outcome];
     switch (v.phase) {
       case 'reveal': v.r.clues.length ? announce(`Putaran ${v.r.lap}`, 'Kata baru!') : announce('Topiknya', v.r.topic);   // and the cards go round
-      case 'pick': sfx.deal(); break;
+      case 'pick': case 'fill': sfx.deal(); break;
       case 'clues': if (old.phase === 'discuss') announce(`Putaran ${v.r.lap}`, 'Katanya tetap'); sfx.turn(); break;
       case 'discuss': sfx.talk(); break;
       case 'vote': sfx.drums(); break;
@@ -793,6 +835,8 @@ function cue(old, v) {
   else if (v.phase === 'vote' && v.r.voted.length > old.r.voted.length) sfx.vote();
   else if (v.phase === 'pick' && v.pick.draws > old.pick.draws) sfx.deal();
   else if (v.phase === 'pick' && votes(v) > votes(old)) sfx.choose();
+  else if (v.phase === 'fill' && v.fill.topic !== old.fill.topic) sfx.deal();
+  else if (v.phase === 'fill' && v.fill.total > old.fill.total) sfx.choose();
   else if (v.phase === 'guess' && v.r.named.length > old.r.named.length) sfx.right();
   else if (v.phase === 'guess' && v.r.guesses.length > old.r.guesses.length) sfx.wrong();
   // Whoever is up next calls out.
@@ -821,7 +865,7 @@ function take(v) {
     if (v.phase !== V?.phase && (v.open ? v.phase === 'reveal' : !TALK.includes(v.phase))) $('msg').blur();
     cue(V, v);
     V = v;
-    if (v.r) recent = `${v.r.topic}, ${MODES[v.mode][0].toLowerCase()}, ${v.r.order.length} pemain, ronde ${v.round}, putaran ${v.r.lap}${v.r.from.length > 1 ? `, kata diganti ${v.r.from.length - 1}x` : ''}, ${mode === 'local' ? 'satu HP' : 'room'}`;
+    if (v.r) recent = `${v.r.words && v.mode === 'custom' ? 'topik bikinan sendiri' : v.r.topic}, ${MODES[v.mode][0].toLowerCase()}, ${v.r.order.length} pemain, ronde ${v.round}, putaran ${v.r.lap}${v.r.from.length > 1 ? `, kata diganti ${v.r.from.length - 1}x` : ''}, ${mode === 'local' ? 'satu HP' : 'room'}`;
     ends = v.wait == null ? 0 : Date.now() + v.wait;
     render();
   }
@@ -833,7 +877,7 @@ function count() {
   const r = game.r;
   if (!r?.outcome || r.outcome === 'void' || r.counted) return;
   r.counted = true;
-  post('/api/count', { players: r.order.length, mode: game.mode, topic: view(game, 'local').r.topic, outcome: r.outcome, first: !game.begun, token: undefined }).catch(() => {});
+  post('/api/count', { players: r.order.length, mode: game.mode, topic: game.mode === 'custom' ? '' : view(game, 'local').r.topic, outcome: r.outcome, first: !game.begun, token: undefined }).catch(() => {});
   game.begun = true;
 }
 async function move(a) {
@@ -844,12 +888,13 @@ async function move(a) {
       store.set('local', game);
       take(view(game, 'local'));
     } else take(await post('/api/act', { code, action: a, chat: heard }));
+    if (a.type === 'topic') { sheet = null; render(); }
     if (['seen', 'vote'].includes(a.type)) { if (a.type === 'seen') sfx.close(); peek = null; holder = null; render(); }
     return true;
   } catch (e) { say(e.message, true); return false; }
 }
 function enter(v) {
-  mode = 'room'; code = v.code; V = null; page = 'home'; peek = holder = null; heard = 0; pinned = true;
+  mode = 'room'; code = v.code; V = null; page = teach(); peek = holder = null; heard = 0; pinned = true;
   muted.clear(); $('log').replaceChildren();
   store.set('room', code);
   try { history.replaceState(null, '', '#' + code); } catch {}
@@ -879,7 +924,9 @@ function leave() {
   try { history.replaceState(null, '', location.pathname); } catch {}
   render();
 }
-function local(g) { mode = 'local'; game = g; page = 'home'; peek = holder = null; V = view(game, 'local'); store.set('local', game); render(); stayAwake(); }
+// First time here? The tutorial comes first. It is only ever offered once.
+function teach() { if (store.get('lesson')) return 'home'; store.set('lesson', 1); slide = 0; return 'lesson'; }
+function local(g) { mode = 'local'; game = g; page = teach(); peek = holder = null; V = view(game, 'local'); store.set('local', game); render(); stayAwake(); }
 
 // Phones lock themselves while everyone is talking, which would drop them from a room.
 let awake = null;
@@ -939,7 +986,7 @@ const taps = {
     if (await move({ type: 'report', id: +id })) say('Udah dilaporin dan di-mute. Pesan terakhirnya disimpan.');
   },
   fact() { fact++; render(); },
-  rules() { page = 'rules'; render(); },
+  rules() { page = 'rules'; render(); }, lesson() { slide = 0; page = 'lesson'; render(); }, slide() { slide = Math.min(slide + 1, LESSON.length - 1); render(); },
   feedback() { page = 'feedback'; render(); }, rate(n) { rate = rate === +n ? 0 : +n; render(); },
   back() { draft = $('ftext')?.value ?? draft; page = 'home'; render(); },
   leave() {
@@ -995,6 +1042,8 @@ document.addEventListener('submit', async e => {
   try {
     if (f === 'add') { const n = $('pname').value; $('pname').value = ''; $('pname').focus(); if (!await move({ type: 'add', name: n }) && $('pname')) $('pname').value = n; }
     if (f === 'clue') { const w = $('word').value; $('word').value = ''; if (!await move({ type: 'clue', id: +e.target.dataset.id, word: w }) && $('word')) $('word').value = w; }
+    if (f === 'put') { const box = $('put'), t = box.value; box.focus(); box.value = ''; if (!await move({ type: 'put', id: +e.target.dataset.id, text: t }) && $('put') && !$('put').value) $('put').value = t; }
+    if (f === 'topic') await move({ type: 'topic', name: $('tname').value });
     if (f === 'host') { const n = $('hname').value; store.set('name', n); enter(await post('/api/create', { name: n })); }
     if (f === 'feedback') {
       const text = $('ftext').value.trim();

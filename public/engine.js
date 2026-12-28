@@ -119,6 +119,17 @@ export const PAIRS = [
 
 const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 const pick = a => a[rnd(a.length)];
+// Things to fill a homemade card with. The host can also type a topic.
+export const PROMPTS = [
+  'Kafe di Jakarta', 'Mal di Jakarta', 'Tempat nongkrong', 'Tempat makan enak', 'Stasiun KRL', 'Kota di Indonesia', 'Tempat liburan', 'Negara impian',
+  'Jajanan favorit', 'Camilan minimarket', 'Minuman kekinian', 'Isi kulkas', 'Buah',
+  'Film Indonesia', 'Film horor', 'Lagu galau', 'Penyanyi Indonesia', 'Band Indonesia', 'Grup K-pop', 'Anime', 'Kartun masa kecil', 'Superhero', 'Orang terkenal', 'Youtuber', 'Klub bola', 'Game',
+  'Aplikasi di HP', 'Merek sepatu', 'Merek skincare', 'Barang di kamar', 'Barang yang sering hilang', 'Kado ulang tahun', 'Pekerjaan', 'Olahraga', 'Hewan',
+  'Alasan putus', 'Alasan batal nongkrong', 'Red flag pasangan', 'Hal yang bikin kesal', 'Kebiasaan aneh',
+];
+// A homemade card has up to 16 words, and needs at least 8.
+export const CARD = 16, ENOUGH = 8;
+
 const shuffle = a => a.map(v => [rnd(1e9), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const fail = m => { throw new Error(m); };
 const clean = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().replace(/\s+/g, ' ').slice(0, n);
@@ -129,7 +140,7 @@ const EDITION = 4;
 // An open game is a public room: it has no host, and the server moves it along on a clock.
 export const newGame = (host, open = false) => ({
   edition: EDITION, host, open, rev: 1, phase: 'lobby', mode: 'classic', cats: [], choose: 'vote', players: [], nextId: 1, round: 0,
-  used: [], usedPairs: [], dealer: null, pick: null, r: null,
+  used: [], usedPairs: [], dealer: null, pick: null, fill: null, card: null, r: null,
 });
 
 // Carry on with a saved game. If the game has changed since, keep the players and scores and start a new round.
@@ -172,11 +183,60 @@ function offers(g, shown = []) {
   return out;
 }
 
-function start(g) {
+/* ---------- homemade cards ---------- */
+// Same word, whatever the capitals, spaces and punctuation.
+const same = w => w.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const written = g => Object.values(g.fill.words).flat();
+const quota = n => Math.min(5, Math.ceil(CARD / n));
+
+// Everyone writes a few things about one topic. A new topic starts with an empty card.
+function askFor(g, topic) {
+  const shown = g.fill?.shown || [], left = PROMPTS.filter(p => !shown.includes(p));
+  topic ||= pick(left.length ? left : PROMPTS.filter(p => p !== g.fill?.topic));
+  g.fill = { topic, shown: [...(left.length ? shown : []), topic], need: quota(present(g).length), words: {} };
+  g.phase = 'fill';
+}
+
+// What one player typed: one thing, or several with commas. All of it goes in, or none.
+function put(g, id, text) {
+  const had = g.fill.words[id] || [], add = String(text ?? '').split(',').map(w => clean(w, 60)).filter(Boolean), taken = written(g).map(same);
+  if (!add.length) fail('Tulis sesuatu dulu.');
+  if (had.length + add.length > g.fill.need) fail(had.length < g.fill.need ? `Jatah lo tinggal ${g.fill.need - had.length} lagi.` : 'Jatah lo udah habis.');
+  for (const w of add) {
+    if (!same(w)) fail('Tulis pakai huruf atau angka.');
+    if (w.length > 22 || w.split(/[ -]/).some(t => t.length > 14)) fail(`"${w.slice(0, 24)}" kepanjangan. Disingkat aja.`);
+    if (taken.includes(same(w))) fail(`"${w}" udah ada yang nulis. Cari yang lain.`);
+    taken.push(same(w));
+  }
+  g.fill.words[id] = [...had, ...add];
+}
+
+// Too many words: take turns, so everyone gets about as many on the card.
+function make(g) {
+  const lists = shuffle(Object.entries(g.fill.words)), all = [];
+  for (let i = 0; i < g.fill.need; i++) for (const [id, words] of lists) if (words[i]) all.push({ word: words[i], by: Number(id) });
+  const card = shuffle(all.slice(0, CARD));
+  g.card = { topic: g.fill.topic, words: card.map(c => c.word), by: card.map(c => c.by), used: [] };
+}
+
+// Words on this card that haven't been the secret yet, starting over once they run out.
+function secret(g, not = []) {
+  const c = g.card, free = skip => [...c.words.keys()].filter(i => !not.includes(i) && !skip.includes(i));
+  let left = free(c.used);
+  if (!left.length) { c.used = []; left = free([]); }
+  const s = pick(left);
+  c.used.push(s);
+  return s;
+}
+const wordsOf = r => r.words ?? TOPICS[r.topic].words;
+
+function start(g, again) {
   const here = present(g);
   if (here.length < MIN) fail(`Butuh minimal ${MIN} pemain.`);
   g.players = here;
   g.r = null;
+  g.fill = null;
+  if (g.mode === 'custom') return again && g.card ? deal(g) : askFor(g);
   const options = offers(g);
   if (g.choose === 'random' || options.length < 2) return deal(g, options[0]);
   g.pick = { options, shown: options, votes: {}, draws: 0 };
@@ -198,19 +258,21 @@ function decide(g) {
 }
 
 function deal(g, choice) {
-  const blind = g.mode === 'blind', topic = blind ? pick(unused(g, 'usedPairs', PAIRS, [choice])) : choice;
-  g[blind ? 'usedPairs' : 'used'].push(topic);
+  const blind = g.mode === 'blind', own = g.mode === 'custom', topic = own ? g.card.topic : blind ? pick(unused(g, 'usedPairs', PAIRS, [choice])) : choice;
+  if (!own) g[blind ? 'usedPairs' : 'used'].push(topic);
   g.players = present(g);
   const at = Math.max(0, g.players.findIndex(p => p.id === g.dealer));
   const from = g.round === 0 ? rnd(g.players.length) : at;
   const order = g.players.map((_, i) => g.players[(from + i) % g.players.length].id);
-  g.pick = null;
+  g.pick = g.fill = null;
   g.dealer = order[0];
   g.round++;
   g.r = {
     // The secret words so far, each with the lap it came in on. There is one, unless the host swaps it between laps.
     // Classic: places in the topic. Blind: which half of each pair the warga hold.
-    blind, topic, pairs: blind ? [topic] : [], secrets: [rnd(blind ? 2 : 16)], from: [0], imp: pick(g.players).id, order, seen: [], clues: [], ready: [], votes: {},
+    // Homemade cards bring their own words, and who wrote each.
+    ...(own && { words: g.card.words, by: g.card.by }),
+    blind, topic, pairs: blind ? [topic] : [], secrets: [own ? secret(g) : rnd(blind ? 2 : 16)], from: [0], imp: pick(g.players).id, order, seen: [], clues: [], ready: [], votes: {},
     // How many laps to play before stopping to talk. Strangers have no host to ask for another, so theirs is set at once.
     laps: g.open && g.players.length < 7 ? 2 : 1,
     // The intel has to name every secret word: how many are done, wrong guesses at the next one, and mistakes left.
@@ -220,13 +282,14 @@ function deal(g, choice) {
 }
 
 // The words the warga hold. In blind rounds the intel holds the other half of each pair.
-const held = (r, odd) => r.secrets.map((s, i) => r.blind ? PAIRS[r.pairs[i]].words[odd ? 1 - s : s] : TOPICS[r.topic].words[s]);
+const held = (r, odd) => r.secrets.map((s, i) => r.blind ? PAIRS[r.pairs[i]].words[odd ? 1 - s : s] : wordsOf(r)[s]);
 
 // Swap the secret word for the lap about to start. The topic, or the category in blind rounds, stays.
 function swapWord(g) {
   const r = g.r;
   r.from.push(lap(r));
   r.seen = [];
+  if (r.words) return r.secrets.push(secret(g, r.secrets));
   if (!r.blind) return r.secrets.push(pick([...Array(16).keys()].filter(i => !r.secrets.includes(i))));
   const pair = pick(unused(g, 'usedPairs', PAIRS, [PAIRS[r.topic].cat]).filter(i => !r.pairs.includes(i)));
   g.usedPairs.push(pair);
@@ -273,6 +336,12 @@ function settle(g) {
     else if (votes.every(v => v != null)) decide(g);
     return;
   }
+  if (g.phase === 'fill') {
+    const here = present(g);
+    if (here.length < MIN) { g.phase = 'lobby'; g.fill = null; }
+    else if (written(g).length >= ENOUGH && here.every(p => g.fill.words[p.id]?.length >= g.fill.need)) { make(g); deal(g); }
+    return;
+  }
   const r = g.r, here = r.order.filter(id => !isGone(g, id));
   if (g.phase === 'reveal' && here.every(id => r.seen.includes(id))) g.phase = 'clues';
   if (g.phase === 'clues') {
@@ -292,7 +361,7 @@ export function leave(g, id) {
   g.rev++;
   if (!r?.order.includes(id)) {
     g.players = g.players.filter(x => x !== p);
-    if (g.phase === 'pick') settle(g);
+    if (g.phase === 'pick' || g.phase === 'fill') settle(g);
     return;
   }
   p.gone = true;
@@ -359,7 +428,7 @@ export function act(g, client, a) {
       p.color = free.find(c => c > p.color) ?? free[0] ?? p.color;
       break;
     }
-    case 'mode': host(); phase('lobby', 'result'); g.mode = a.mode === 'blind' ? 'blind' : 'classic'; break;
+    case 'mode': host(); phase('lobby', 'result'); g.mode = ['blind', 'custom'].includes(a.mode) ? a.mode : 'classic'; break;
     case 'choose': host(); phase('lobby', 'result'); g.choose = a.by === 'random' ? 'random' : 'vote'; break;
     // Tap to add or remove a category. An empty list means all of them.
     case 'cat': {
@@ -368,7 +437,12 @@ export function act(g, client, a) {
       else if (Object.hasOwn(CATS, a.cat)) g.cats = g.cats.includes(a.cat) ? g.cats.filter(x => x !== a.cat) : [...g.cats, a.cat];
       break;
     }
-    case 'start': host(); phase('lobby', 'result'); start(g); break;
+    // `same` deals the homemade card of the last round again, with another secret word.
+    case 'start': host(); phase('lobby', 'result'); start(g, a.same === true); break;
+    case 'topic': host(); phase('fill'); askFor(g, a.name == null ? '' : clean(a.name, 28) || fail('Tulis topiknya dulu.')); break;
+    case 'put': phase('fill'); mine(a.id); put(g, a.id, a.text); settle(g); break;
+    case 'unput': phase('fill'); mine(a.id); g.fill.words[a.id] = (g.fill.words[a.id] || []).filter((_, i) => i !== a.n); break;
+    case 'fill-close': host(); phase('fill'); written(g).length >= ENOUGH || fail(`Minimal ${ENOUGH} kata dulu.`); make(g); deal(g); break;
     // One tap votes for everyone sharing the phone, so on a single phone it decides straight away.
     case 'pick': {
       phase('pick');
@@ -389,7 +463,7 @@ export function act(g, client, a) {
       break;
     }
     // The topic falls flat after all: drop this round and choose again. Nobody scores.
-    case 'swap': host(); phase('reveal', 'clues', 'discuss'); start(g); break;
+    case 'swap': host(); phase('fill', 'reveal', 'clues', 'discuss'); start(g); break;
     case 'seen': phase('reveal'); seat(a.id); if (!r.seen.includes(a.id)) r.seen.push(a.id); settle(g); break;
     case 'clue': {
       phase('clues'); seat(a.id);
@@ -426,13 +500,13 @@ export function act(g, client, a) {
     case 'tie': phase('tie'); seat(r.order[0]); r.tied.includes(a.for) && !isGone(g, a.for) || fail('Pilih salah satu yang seri.'); accuse(g, a.for); break;
     case 'guess': {
       phase('guess'); seat(r.imp);
-      if (!Number.isInteger(a.word) || a.word < 0 || a.word > 15 || r.guesses.includes(a.word) || r.secrets.slice(0, r.named).includes(a.word)) fail('Pilih kata lain.');
+      if (!Number.isInteger(a.word) || a.word < 0 || a.word >= wordsOf(r).length || r.guesses.includes(a.word) || r.secrets.slice(0, r.named).includes(a.word)) fail('Pilih kata lain.');
       if (a.word !== r.secrets[r.named]) { r.guesses.push(a.word); if (!--r.left) finish(g, 'caught'); }
       else if (++r.named === r.secrets.length) finish(g, 'stolen');
       else r.guesses = [];
       break;
     }
-    case 'lobby': host(); g.phase = 'lobby'; g.r = null; g.pick = null; break;
+    case 'lobby': host(); g.phase = 'lobby'; g.r = null; g.pick = g.fill = null; break;
     case 'again': host(); phase('over'); g.players.forEach(p => { p.score = 0; }); g.phase = 'lobby'; g.r = null; g.round = 0; break;
     default: fail('Langkahnya nggak dikenal.');
   }
@@ -450,8 +524,13 @@ export function view(g, client, online = () => true) {
     options: g.pick.options.map(o => g.mode === 'blind' ? { name: CATS[o] } : { name: TOPICS[o].name, cat: CATS[TOPICS[o].cat] }),
     votes: g.pick.votes, draws: g.pick.draws, more: canRedraw(g),
   };
+  // Only your own words while the card is being filled in.
+  if (g.fill) v.fill = {
+    topic: g.fill.topic, need: g.fill.need, total: written(g).length, got: Object.fromEntries(present(g).map(p => [p.id, g.fill.words[p.id]?.length || 0])),
+    words: Object.fromEntries(present(g).filter(p => p.client === client).map(p => [p.id, g.fill.words[p.id] || []])),
+  };
   if (!r) return v;
-  const cards = {}, topic = !r.blind && TOPICS[r.topic];
+  const cards = {}, topic = r.words ? { name: r.topic, words: r.words } : !r.blind && TOPICS[r.topic];
   for (const p of present(g)) if (p.client === client && r.order.includes(p.id)) cards[p.id] = r.blind ? { words: held(r, p.id === r.imp) } : p.id === r.imp ? { imp: true } : { secrets: r.secrets };
   v.r = {
     // In blind mode nothing here may hint at whose word is the odd one. The category is known to all.
@@ -461,6 +540,6 @@ export function view(g, client, online = () => true) {
     voted: Object.keys(r.votes).map(Number), tied: r.tied, accused: r.accused, named: r.blind ? [] : r.secrets.slice(0, r.named), guesses: r.guesses, left: r.left,
   };
   if (g.phase === 'guess' || done) v.r.imp = r.imp;
-  if (done) Object.assign(v.r, { answers: held(r), decoys: r.blind ? held(r, true) : [], votes: r.votes, outcome: r.outcome, points: r.points });
+  if (done) Object.assign(v.r, { ...(r.words && { by: r.secrets.map(s => r.by[s]) }), answers: held(r), decoys: r.blind ? held(r, true) : [], votes: r.votes, outcome: r.outcome, points: r.points });
   return v;
 }

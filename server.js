@@ -270,7 +270,7 @@ function save() {
 }
 // One finished round. Only values from these lists are ever kept. Rounds that broke off are not counted.
 function tally({ where, players, mode, topic, outcome, first }) {
-  if (!['phone', 'room', 'public'].includes(where) || !['classic', 'blind'].includes(mode) || !['escaped', 'stolen', 'caught'].includes(outcome)
+  if (!['phone', 'room', 'public'].includes(where) || !['classic', 'blind', 'custom'].includes(mode) || !['escaped', 'stolen', 'caught'].includes(outcome)
     || !Number.isInteger(players) || players < MIN || players > MAX || (mode === 'classic' && !NAMES.has(topic))) return false;
   const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
   const d = days[day] ??= { games: {}, rounds: {}, players: {}, modes: {}, outcomes: {}, topics: {} }, add = (part, key) => { d[part][key] = (d[part][key] || 0) + 1; };

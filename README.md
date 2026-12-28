@@ -31,6 +31,14 @@ If you remove or reorder topics, or change what a round keeps track of, raise `E
 
 The host picks categories in the lobby. Before each round everyone sees three topics and votes. "Acak aja" skips the vote. "Kocok ulang" brings three others: at once if the host taps it, otherwise when more than half the players ask. Until the vote on the intel opens, the host can still swap the topic, and that round doesn't count.
 
+## Homemade cards
+
+The mode "Kartu bikinan sendiri" (`custom`). Everyone gets one topic from `PROMPTS`, or one the host types, and writes a few answers: five each with three players, two each with eight or more. Those become the card, up to 16 words (`CARD`), and one is drawn as the secret word. The host can start early from 8 words (`ENOUGH`), and can play the same card again with another secret word. What people type stays in the room's memory: the daily totals only count the mode, and feedback says "topik bikinan sendiri". Not available in public rooms.
+
+## Tutorial
+
+Four pictures (`LESSON` in `index.html`) the first time a phone gets into a game, and from "Cara main" at any time.
+
 ## Feedback
 
 "Kasih masukan" is on the first page and under every result. Players tap how fun it was, write something, or both.

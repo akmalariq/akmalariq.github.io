@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync, statSync } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { refuse, says, tidy, nickname } from './chat.js';
-import { TOPICS, PAIRS, CATS, MAX, LAPS, newGame, resume, act, view, leave, expire, present } from './public/engine.js';
+import { TOPICS, PAIRS, CATS, MAX, LAPS, PROMPTS, CARD, ENOUGH, newGame, resume, act, view, leave, expire, present } from './public/engine.js';
 import { FACTS } from './public/facts.js';
 
 // The server writes feedback to a folder. Tests give it a throwaway one.
@@ -698,4 +698,70 @@ test('played rounds are counted without a trace of who played', async t => {
   await boot(); [d] = Object.values((await read()).days); assert.deepEqual(d.rounds, { room: 9, phone: 2 }); assert.equal(d.games.phone, 1); assert.deepEqual(d.modes, { classic: 10, blind: 1 });
   for (let i = 0; i < 70; i++) await post('count', good); assert.equal((await post('count', good)).status, 429);
   await stop(); writeFileSync(book, '{"2026'); await boot(); assert.deepEqual((await read()).days, {});
+});
+
+// Fills in the whole card, two players' words at a time never the same.
+const fillAll = g => { for (const p of present(g)) for (let i = 0; g.phase === 'fill' && i < g.fill.need; i++) act(g, p.client, { type: 'put', id: p.id, text: `Kata ${p.id} ${i}` }); };
+function homemade(n) { const g = table(n); act(g, 'p1', { type: 'mode', mode: 'custom' }); act(g, 'p1', { type: 'start' }); return g; }
+
+test('homemade cards: everyone fills in, then the round is played on those words', () => {
+  assert.equal(new Set(PROMPTS).size, PROMPTS.length);
+  for (let n = 3; n <= MAX; n++) {
+    const g = homemade(n);
+    assert.equal(g.phase, 'fill');
+    assert.ok(g.fill.need * n >= ENOUGH && g.fill.need <= 6, `${n} players write ${g.fill.need}`);
+    fillAll(g);
+    assert.equal(g.phase, 'reveal', 'the last word deals the cards');
+    const v = view(g, 'p1'), size = Math.min(CARD, n * g.fill?.need || g.card.words.length);
+    assert.equal(v.r.words.length, size); assert.equal(new Set(v.r.words).size, size);
+    const per = g.players.map(p => g.r.by.filter(id => id === p.id).length);
+    assert.ok(Math.max(...per) - Math.min(...per) <= 1, 'everyone gets about as many words on the card');
+    const spy = g.players.find(p => p.id === g.r.imp);
+    assert.deepEqual(view(g, spy.client).r.cards[spy.id], { imp: true });
+    assert.equal(view(g, 'p1').r.by, undefined, 'who wrote it stays quiet until the end');
+    lookAll(g); clueAll(g);
+    act(g, 'p1', { type: 'more', fresh: true }); assert.notEqual(g.r.secrets[0], g.r.secrets[1]); lookAll(g); clueAll(g);
+    act(g, 'p1', { type: 'vote-open' }); voteAll(g, g.r.imp);
+    assert.equal(g.phase, 'guess');
+    assert.throws(() => act(g, spy.client, { type: 'guess', word: g.r.words.length }), /kata lain/);
+    for (const s of [...g.r.secrets]) act(g, spy.client, { type: 'guess', word: s });
+    assert.equal(g.r.outcome, 'stolen');
+    const end = view(g, 'p2').r;
+    assert.deepEqual(end.answers, g.r.secrets.map(s => g.r.words[s])); assert.deepEqual(end.by, g.r.secrets.map(s => g.r.by[s]));
+  }
+});
+
+test('homemade cards: what can be written, and by whom', () => {
+  const g = homemade(4), put = (p, id, text) => act(g, p, { type: 'put', id, text }), topic = g.fill.topic;
+  assert.equal(g.fill.need, 4);
+  put('p1', 1, ' Kopi  Tuku , Anomali');
+  assert.deepEqual(view(g, 'p1').fill.words[1], ['Kopi Tuku', 'Anomali']);
+  assert.equal(view(g, 'p2').fill.words[1], undefined, 'others only see how many');
+  assert.equal(view(g, 'p2').fill.got[1], 2);
+  assert.throws(() => put('p2', 2, 'KOPI-TUKU'), /udah ada/);
+  assert.throws(() => put('p2', 2, 'Djournal, anomali'), /udah ada/); assert.equal(view(g, 'p2').fill.got[2], 0, 'all of it or none');
+  assert.throws(() => put('p2', 1, 'Curang'), /bukan di HP/); assert.throws(() => put('p2', 2, ' , '), /Tulis/); assert.throws(() => put('p2', 2, '???'), /huruf/);
+  assert.throws(() => put('p2', 2, 'Supercalifragilistic'), /kepanjangan/); assert.throws(() => put('p1', 1, 'a,b,c'), /tinggal 2/);
+  act(g, 'p1', { type: 'unput', id: 1, n: 0 }); assert.deepEqual(g.fill.words[1], ['Anomali']);
+  assert.throws(() => act(g, 'p2', { type: 'topic' }), /host/); assert.throws(() => act(g, 'p2', { type: 'fill-close' }), /host/); assert.throws(() => act(g, 'p1', { type: 'fill-close' }), /Minimal/);
+  act(g, 'p1', { type: 'topic' }); assert.notEqual(g.fill.topic, topic); assert.deepEqual(g.fill.words, {});
+  act(g, 'p1', { type: 'topic', name: ' Warung di Tebet ' }); assert.equal(g.fill.topic, 'Warung di Tebet');
+  for (let i = 0; i < 100; i++) act(g, 'p1', { type: 'topic' });
+  put('p1', 1, 'a,b,c,d'); put('p2', 2, 'e,f,g,h');
+  act(g, 'p1', { type: 'fill-close' }); assert.equal(g.phase, 'reveal'); assert.equal(g.r.words.length, 8, 'the host need not wait for everyone');
+});
+
+test('homemade cards: the same card again brings another word, and leaving never leaves it stuck', () => {
+  const g = homemade(3); fillAll(g); const words = g.card.words, had = new Set();
+  for (let i = 0; i < words.length; i++) {
+    had.add(g.r.secrets[0]); lookAll(g); clueAll(g); act(g, 'p1', { type: 'vote-open' }); voteAll(g, g.r.order.find(x => x !== g.r.imp));
+    if (g.phase === 'over') { act(g, 'p1', { type: 'again' }); }
+    act(g, 'p1', { type: 'start', same: true }); assert.equal(g.phase, 'reveal'); assert.deepEqual(g.r.words, words);
+  }
+  assert.equal(had.size, words.length, 'every word gets its turn before one comes back');
+  act(g, 'p1', { type: 'swap' }); assert.equal(g.phase, 'fill', 'a new topic starts an empty card'); assert.deepEqual(g.fill.words, {});
+  assert.deepEqual(resume(JSON.parse(JSON.stringify(g))), g);
+  let h = homemade(4); for (const p of present(h).slice(0, 3)) act(h, p.client, { type: 'put', id: p.id, text: [1, 2, 3, 4].map(i => `${p.id}x${i}`).join() });
+  leave(h, 4); assert.equal(h.phase, 'reveal'); h = homemade(3); leave(h, 3); assert.equal(h.phase, 'lobby');
+  h = table(3); act(h, 'p1', { type: 'mode', mode: 'custom' }); act(h, 'p1', { type: 'start', same: true }); assert.equal(h.phase, 'fill', 'no card yet, so make one');
 });

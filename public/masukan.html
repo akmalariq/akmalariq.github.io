@@ -70,7 +70,7 @@ function stats(j) {
     bars('Pemain per game', Object.entries(players).map(([n, c]) => [`${n} orang`, c])),
     bars('Game: main di mana', pick(where, [['phone', 'Satu HP bareng'], ['room', 'Room, HP sendiri-sendiri'], ['public', 'Room orang asing']])),
     bars('Ronde: siapa yang menang', pick(ends, [['caught', 'Warga'], ['escaped', 'Intel, lolos voting'], ['stolen', 'Intel, nebak katanya']])),
-    bars('Ronde: mode', pick(modes, [['classic', 'Biasa'], ['blind', 'Intel nggak sadar']])),
+    bars('Ronde: mode', pick(modes, [['classic', 'Biasa'], ['blind', 'Intel nggak sadar'], ['custom', 'Kartu bikinan sendiri']])),
     ...(topics.length ? [bars('Ronde: topik paling sering', topics.slice(0, 10)), el('p', `${topics.length} dari ${j.topics} topik udah pernah dimainin.`, 'soft')] : []),
   ];
 }
