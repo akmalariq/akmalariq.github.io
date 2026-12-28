@@ -18,7 +18,9 @@ const byId = new Map(products.map((p) => [p.id, p]));
 
 export const productById = (id) => byId.get(String(id)) ?? null;
 
+/** `ends_at: null` means no end date has been set yet, so the launch price holds. */
 export function launchActive(now = Date.now()) {
+  if (launch?.ends_at === null) return true;
   const end = Date.parse(launch?.ends_at ?? "");
   return Number.isFinite(end) ? now < end : false;
 }

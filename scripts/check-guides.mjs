@@ -22,7 +22,8 @@ const config = JSON.parse(await read("content/guides.json"));
 const html = await read("guides/index.html");
 
 const launchEnd = Date.parse(config.launch?.ends_at ?? "");
-const onLaunch = Number.isFinite(launchEnd) && Date.now() < launchEnd;
+const onLaunch =
+  config.launch?.ends_at === null || (Number.isFinite(launchEnd) && Date.now() < launchEnd);
 
 const current = (product) => {
   const regular = Number(product.price);

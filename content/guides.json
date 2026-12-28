@@ -9,8 +9,8 @@
     "refund_note": "Produk digital tidak bisa dikembalikan setelah diunduh. Baca sampel gratisnya dulu sebelum membeli."
   },
   "launch": {
-    "ends_at": "2026-12-31T23:59:59+07:00",
-    "label": "Harga peluncuran sampai 31 Desember 2026"
+    "ends_at": null,
+    "label": "Harga peluncuran"
   },
   "products": [
     {

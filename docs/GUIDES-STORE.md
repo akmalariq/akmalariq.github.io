@@ -74,13 +74,20 @@ All in rupiah, in `content/guides.json`. The page prints the same numbers and
 
 | Product | Regular | Launch | Launch window |
 | --- | ---: | ---: | --- |
-| 01 Masuk (58 pp) | 99.000 | **69.000** | until 2026-12-31 |
-| 02 Naik (74 pp) | 179.000 | **119.000** | until 2026-12-31 |
-| 03 Dalam (96 pp) | 279.000 | **189.000** | until 2026-12-31 |
-| Paket Lengkap (228 pp) | 349.000 | **239.000** | until 2026-12-31 |
+| 01 Masuk (58 pp) | 99.000 | **69.000** | no end date yet |
+| 02 Naik (74 pp) | 179.000 | **119.000** | no end date yet |
+| 03 Dalam (96 pp) | 279.000 | **189.000** | no end date yet |
+| Paket Lengkap (228 pp) | 349.000 | **239.000** | no end date yet |
 
 The bundle saves Rp 138.000 against the launch singles (Rp 377.000). The
 `check:guides` script verifies that printed saving too.
+
+The launch price has no end date while the store is closed (`launch.ends_at` is
+`null`), because nobody can buy yet. To set one after opening, put the date in
+`content/guides.json` and print it in both places on `/guides/`: under the bundle
+price and at the bottom. When it passes, the checkout switches to the regular
+prices by itself, but the page does not, and `check:guides` stops the next build
+until they match.
 
 ---
 
