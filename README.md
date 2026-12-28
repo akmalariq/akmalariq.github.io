@@ -1,6 +1,6 @@
 # Sopo Intel
 
-A bluffing word game in Jakarta Indonesian for 3 to 10 people: on one phone or in a private room. In a room where everyone has their own phone, a chat opens from the discussion to the result. It can also run public rooms, where strangers play together with a chat. No dependencies, no database. The only things it writes down are feedback from players and daily totals.
+A bluffing word game in Jakarta Indonesian for 3 to 10 people: on one phone or laptop, in a private room, or around a laptop or TV that everyone looks at. In a room where everyone has their own device, a chat opens from the discussion to the result. It can also run public rooms, where strangers play together with a chat. No dependencies, no database. The only things it writes down are feedback from players and daily totals.
 
 ## Run
 
@@ -35,9 +35,44 @@ The host picks categories in the lobby. Before each round everyone sees three to
 
 The mode "Kartu bikinan sendiri" (`custom`). Everyone gets one topic from `PROMPTS`, or one the host types, and writes a few answers: five each with three players, two each with eight or more. Those become the card, up to 16 words (`CARD`), and one is drawn as the secret word. The host can start early from 8 words (`ENOUGH`), and can play the same card again with another secret word. What people type stays in the room's memory: the daily totals only count the mode, and feedback says "topik bikinan sendiri". Not available in public rooms.
 
+## Shared screen
+
+"Main di layar ini" on a laptop or TV opens a room without taking a seat (`POST /api/create` with `screen: true`). It shows a QR code to join, then the words, what everyone said, who is ready, the result and the prizes. Cards and votes stay on the phones: `view()` gives the screen what it gives any stranger, so it can't leak a secret.
+
+- The first phone to join is the host. The screen can do whatever the host can.
+- After the last round it stays with the unmasking for seven seconds (`ENCORE`), then hands out the prizes.
+- Another laptop can show a room that is already going: "Gabung room", then "Tampilin room di layar ini". It only looks.
+- Phones in such a room have no chat, and only make a sound when it's their turn.
+- It is laid out as 1280 by 660 or a little more, and blown up to fill whatever it is on (`measure()`, `.tv` in the styles). When you change it, look at it with ten players and three laps: that is as full as it gets.
+
+## Laptops
+
+From 1000 pixels wide there is another first page and most screens have two columns: the halves `.l` and `.r`, which a phone shows as one. Number keys choose, Enter or Space goes on, and the tab title says when it's your turn.
+
+## Coming and going
+
+- Anyone can join at any moment. Someone who comes in halfway watches the round and plays the next one.
+- When everyone is waiting for a phone that has been quiet for 40 seconds (`AWAY` in `server.js`), the host gets "Lanjut tanpa …". If it was the intel's, that round doesn't count. The same phone with the same name gets its seat and points back.
+- On one phone, "Pemain terakhir" brings back everyone from the last game in one tap.
+
+## Prizes
+
+At the end of a game: who pointed at the intel most often, who was blamed for nothing most often (both at least twice), and who slipped away most often. Two people can share one. If more are tied, nobody gets it (`DEEDS` and `awards()` in `engine.js`).
+
 ## Tutorial
 
 Four pictures (`LESSON` in `index.html`) the first time a phone gets into a game, and from "Cara main" at any time.
+
+## Pages to read, and search engines
+
+`pages.js` writes two pages when the server starts, from the same tables the game plays with, so their numbers and words are always right:
+
+- `/cara-main`: the rules, with a round about "Lele" told in full.
+- `/kata-impostor`: every topic with its 16 words, and pairs for playing Undercover on paper. Those pairs (`PAPER`) must not be in `PAIRS`, or people could look up the other word during a game. A test checks that.
+
+They have their own title, description and address, no scripts, and link to each other and to the game. The first page has a short text under its first screen that is there before any script runs (`#about` in `index.html`). `/sitemap.xml` and `robots.txt` tell search engines where everything is. The private page `/masukan` is kept out of search results.
+
+Say only what is true there: no ratings, no player counts, no "number one". If you add a page, put it in `PAGES` and in `pages()`, and the sitemap follows.
 
 ## Feedback
 
@@ -50,7 +85,7 @@ Four pictures (`LESSON` in `index.html`) the first time a phone gets into a game
 
 ## Who plays
 
-`/masukan`, behind the same key, also shows how much the game is played: games and rounds per day, players per game, one phone or room, topics, modes and who wins.
+`/masukan`, behind the same key, also shows how much the game is played: games and rounds per day, players per game, one phone, a room or a shared screen, topics, modes and who wins.
 
 - Totals per day in Jakarta time are kept in `data/stats.json`. No names, addresses, phone tokens or room codes, so it can't tell you who played or whether they came back.
 - Only finished rounds count. One-phone games report each round to `/api/count`, so they are missed when that phone is offline, and someone who tries could add false ones (60 per address every ten minutes).
@@ -81,10 +116,13 @@ Inspired by The Chameleon by Rikki Tahta, published by Big Potato Games. Not aff
 - `public/facts.js`: the trivia.
 - `public/index.html`: every screen, the styles and the animations.
 - `public/art.js`: the banner, the intel, the ten animals and the icons, all drawn in SVG. `FACES` and the animals are in the same order as `VOICES` in `sfx.js`.
+- `public/qr.js`: draws the QR code. Only for short links, no library.
 - `public/sfx.js`: the sounds, animal voices included, made on the spot with Web Audio.
 - `public/fonts/`: Londrina Solid (cut down and renamed "Sopo Lettering", as its licence asks) and Plus Jakarta Sans, both under the SIL Open Font License in `LICENSES.txt`.
 - `public/share.jpg`, `icon*`, `app.webmanifest`: the link preview, the app icon and "add to home screen". Browsers and Cloudflare keep pictures for a day, so raise the `?v=` numbers in `index.html` and `app.webmanifest` when you change one.
 - `public/masukan.html`: the page for reading feedback and totals.
+- `pages.js`: the pages to read and the sitemap.
+- `public/robots.txt`: points search engines to the sitemap.
 - `server.js`: static files, private rooms, public rooms, chat and feedback. Each phone is sent only its own players' cards.
 - `chat.js`, `blocklist.txt`: nicknames and the chat filter.
 - `test.js`: run with `npm test`.

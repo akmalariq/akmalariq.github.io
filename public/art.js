@@ -92,7 +92,7 @@ const monas = `<g fill="#1d5e5b"><path d="M-150 330l8-170h8l8 170z"/><path d="M-
 const EDGE = 'M44 66Q200 78 356 66Q350 200 352 338Q200 330 48 338Q50 200 44 66z';
 // Who is watching: animal, position, size, and whether the leaves cover them. The far ones only show on wide screens.
 const CROWD = [[2, -15, 212, 1.45, 1], [1, 326, 208, 1.45, 1], [0, 2, 288, 1.05], [3, 330, 290, 1.05],
-  [5, -128, 262, 1.4], [9, -256, 236, 1.7], [6, -346, 284, 1.2], [4, 536, 236, -1.6], [7, 556, 256, 1.5], [8, 664, 280, 1.25]];
+  [5, -128, 262, 1.4], [9, -256, 236, 1.7], [6, -346, 284, 1.2], [4, 536, 264, -1.6], [7, 556, 276, 1.5], [8, 664, 290, 1.25]];
 const guest = (i, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k} ${Math.abs(k)})">${animal(i, x < 200 ? 1 : -1, 2.9)}</g>`;
 export const scene = `<svg class="scene" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Spanduk di malam hari, bergambar bapak berkumis dan berkacamata hitam yang lagi pegang HT. Hewan-hewan di sekitarnya curiga.">
 <defs>${DEFS}
@@ -124,4 +124,5 @@ export const IC = {
   loud: icon('M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11'), mute: icon('M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5'),
   dice: icon('M5 5h14v14H5zM9 9v.01M15 9v.01M12 12v.01M9 15v.01M15 15v.01'),
   share: icon('M12 15V4M8 7.500L12 3.500l4 4M5 12v7h14v-7'),
+  full: icon('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'),
 };

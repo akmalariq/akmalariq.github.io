@@ -68,7 +68,7 @@ function stats(j) {
     box(el('h3', 'Ronde per hari, 14 hari terakhir'), wrap('days', ...cols), wrap('ends', el('small', short(last[0])), el('small', 'Hari ini')), read),
     el('h2', 'Sejak awal'), el('p', `${num(total(where))} game, ${num(total(ends))} ronde, rata-rata ${num(total(ends) / Math.max(1, total(where)))} ronde per game.`, 'soft'),
     bars('Pemain per game', Object.entries(players).map(([n, c]) => [`${n} orang`, c])),
-    bars('Game: main di mana', pick(where, [['phone', 'Satu HP bareng'], ['room', 'Room, HP sendiri-sendiri'], ['public', 'Room orang asing']])),
+    bars('Game: main di mana', pick(where, [['phone', 'Satu HP bareng'], ['room', 'Room, HP sendiri-sendiri'], ['screen', 'Room, layar bareng di laptop atau TV'], ['public', 'Room orang asing']])),
     bars('Ronde: siapa yang menang', pick(ends, [['caught', 'Warga'], ['escaped', 'Intel, lolos voting'], ['stolen', 'Intel, nebak katanya']])),
     bars('Ronde: mode', pick(modes, [['classic', 'Biasa'], ['blind', 'Intel nggak sadar'], ['custom', 'Kartu bikinan sendiri']])),
     ...(topics.length ? [bars('Ronde: topik paling sering', topics.slice(0, 10)), el('p', `${topics.length} dari ${j.topics} topik udah pernah dimainin.`, 'soft')] : []),

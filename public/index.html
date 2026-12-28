@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Sopo Intel</title>
+<title>Sopo Intel: game impostor kata bahasa Indonesia, gratis</title>
 <meta name="claude:search" content="Game kata buat 3 sampai 10 orang, dalam bahasa Indonesia santai. Semua pemain tahu kata rahasianya kecuali intelnya, yang harus pura-pura tahu. Pemain gantian kasih petunjuk satu kata, saling curiga, lalu voting. Tiap putaran kelar, host boleh ganti katanya. Topiknya soal Jakarta, budaya pop, meme, horor lokal, sejarah, dan daerah, dan tiap ronde ada fakta uniknya. Bisa dimainkan di satu HP. Pemainnya jadi hewan seperti ayam, domba, sapi, dan kura-kura. Intelnya bapak berkumis pakai topi hijau. Tampilannya spanduk di malam hari. Mirip impostor atau social deduction game.">
-<meta name="description" content="Ada intel nyamar di tongkrongan lo. Game kata buat 3–10 orang, di satu HP atau HP masing-masing.">
-<meta property="og:type" content="website">
+<meta name="description" content="Ada intel nyamar di tongkrongan lo. Game impostor kata buat 3 sampai 10 orang, di satu HP, HP masing-masing, atau layar bareng. 72 topik, tanpa instal.">
+<link rel="canonical" href="https://sopointel.akmalariq.dev/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sopo Intel"><meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Sopo Intel">
 <meta property="og:description" content="Ada intel nyamar di tongkrongan lo. Sopo?">
 <meta property="og:image" content="https://sopointel.akmalariq.dev/share.jpg?v=2">
@@ -14,6 +15,7 @@
 <meta property="og:url" content="https://sopointel.akmalariq.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b2a2c">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sopointel.akmalariq.dev/#site","name":"Sopo Intel","alternateName":["Game Sopo Intel","sopointel.akmalariq.dev"],"url":"https://sopointel.akmalariq.dev/","inLanguage":"id"},{"@type":["VideoGame","WebApplication"],"@id":"https://sopointel.akmalariq.dev/#game","name":"Sopo Intel","url":"https://sopointel.akmalariq.dev/","description":"Game impostor kata bahasa Indonesia buat 3 sampai 10 orang, di satu HP, HP masing-masing, atau layar bareng.","image":"https://sopointel.akmalariq.dev/share.jpg?v=2","inLanguage":"id","genre":["Party game","Game kata"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux","browserRequirements":"JavaScript","playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":3,"maxValue":10},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"IDR"}}]}</script>
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="manifest" href="app.webmanifest?v=2">
@@ -66,6 +68,7 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;p
 .home .foot{position:static;background:none;padding-top:0}
 .home .lead{font-size:18px;font-weight:700;line-height:1.4;text-align:center;text-wrap:balance}
 .pair{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pair .btn{font-size:clamp(20px,6.2vw,24px);padding-inline:8px}
+.about{width:100%;max-width:520px;margin:0 auto;padding:44px 22px calc(40px + env(safe-area-inset-bottom));display:grid;gap:20px}.about h2{font-size:32px;margin-bottom:12px}.about p+p{margin-top:12px}.about a{color:var(--text);font-weight:700;text-decoration-color:var(--glow);text-decoration-thickness:2px;text-underline-offset:4px}.about p:has(>a:only-child) a{display:inline-block;padding:6px 0}h1+.about{animation:late .2s .9s backwards}@keyframes late{from{opacity:0}}
 .bubble{position:absolute;left:50%;top:72%;translate:-50%;background:#fff8e6;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 16px;font:400 24px/1.1 Sopo,Impact,sans-serif;white-space:nowrap;animation:pop .3s both}
 .bubble::before{content:"";position:absolute;left:44%;top:-11px;width:18px;height:18px;rotate:45deg;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(#0b2a2c00,var(--night));pointer-events:none}
@@ -91,7 +94,6 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;p
 .word{font-size:min(64px,calc((var(--page) - 104px)/var(--n)))}
 .words{display:grid;gap:6px;width:100%}.words>div{display:flex;align-items:center;justify-content:center;gap:12px}.words .paint{font-size:min(46px,calc((var(--page) - 168px)/var(--n)));padding-bottom:4px}.words .off{opacity:.4}
 .num{flex:none;display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--teal);color:#fff3d9;font:400 18px/1 Sopo,Impact,sans-serif;font-style:normal}
-.code .paint{font-size:66px;letter-spacing:10px;margin-right:-10px}
 .card{padding:26px 16px 20px;animation:swing 5s 1s infinite alternate ease-in-out;transform-origin:50% 0}.card::before{inset:6px;border-width:2px}.card::after{z-index:3}
 .card .word{padding:0 8px;font-size:min(62px,calc((var(--page) - 104px)/var(--n)))}
 .card.shut{min-height:min(400px,52svh);font:inherit;cursor:pointer}
@@ -136,8 +138,8 @@ button.tile{background:var(--pane2);box-shadow:0 4px 0 #061a1c}button.tile:activ
 .stage .late{animation:slip .5s calc(var(--w) + .3s) both cubic-bezier(.2,1.4,.4,1)}
 .stage .late :is(.man,.mask){animation-delay:calc(var(--w) + .95s)}.quick .stage :is(.av,.man,.mask){animation:none}
 .stamp{position:absolute;top:34%;rotate:-13deg;padding:3px 12px 5px;border:4px solid currentColor;border-radius:8px;background:#fff8e6;color:#d8321c;font:400 25px/1 Sopo,Impact,sans-serif;white-space:nowrap;animation:stamp .3s calc(var(--w) + .1s) both}
-.after{text-align:center;display:grid;gap:8px;justify-items:center}.after h2[id]:not(#n-0-0){animation:pop .4s both}main>.link{align-self:center}
-main>.after.after,main>.wait.wait{animation:rise .4s calc(var(--w) + .35s) both}
+.after{text-align:center;display:grid;gap:8px;justify-items:center}.after h2[id]:not(#n-0-0){animation:pop .4s both}:is(main,.l,.r)>.link{align-self:center}
+main .after.after,main .wait.wait{animation:rise .4s calc(var(--w) + .35s) both}
 .quick{--w:0s}
 .champ{padding-top:44px}.champ .voters{gap:4px 14px}.champ .voters>span{position:relative}.champ .voters .av{animation:none}.crown{position:absolute;z-index:1;left:50%;bottom:86%;width:46%;translate:-50%;animation:drop .5s calc(var(--w) + 1.1s) both cubic-bezier(.3,1.7,.5,1)}.champ .paint{font-size:min(52px,calc((var(--page) - 104px)/var(--n)))}
 .scores{display:grid;gap:8px}
@@ -184,11 +186,11 @@ dialog[open]{display:grid;gap:14px;animation:up .3s both cubic-bezier(.2,1.1,.3,
 .live #app{flex:none;min-height:0;max-height:62%}
 .live[data-phase=reveal] #app,.live[data-phase=pick] #app{max-height:84%}
 /* keyboard open: chatting keeps your word and the headline, giving a clue takes the whole screen */
-.typing:has(#msg:focus) main>:is(.grid,.board,.seats,.scores,.stage,.btn,.cloth,.again,.foot,.know,p:not(.strip)){display:none}
+.typing:has(#msg:focus) :is(main,.l,.r)>:is(.grid,.board,.seats,.scores,.stage,.btn,.cloth,.again,.foot,.know,.prizes,p:not(.strip)){display:none}
 .typing:has(#word:focus) #app{max-height:none}.typing:has(#word:focus) #chat{display:none}
 .live header::after{display:none}
 .friends.live #app{max-height:58%}.live main:has(>.foot){padding-bottom:0}.live .foot{margin:auto -16px 0;padding:14px 16px 10px;gap:8px;background:linear-gradient(#0b2a2c00,var(--night) 10px)}.live .pair .btn{font-size:clamp(17px,5.2vw,21px)}.live .nm{color:inherit}
-.live main{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 12px;gap:10px}.live main>*{flex:none}
+.live main{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 12px;gap:10px}.live main>*,.live main>:is(.l,.r)>*{flex:none}
 .live h2{font-size:27px}.live .btn{min-height:50px;font-size:21px;padding:8px 16px 12px}
 .live .grid>*{min-height:38px}.live .card{padding:18px 12px 14px;gap:8px;animation:none}.live .word{font-size:min(46px,calc((var(--page) - 92px)/var(--n)))}.live .card .av{--s:52px!important}
 .live .words .paint{font-size:min(38px,calc((var(--page) - 168px)/var(--n)))}.live .know{padding:10px 14px 2px;font-size:15px}
@@ -218,8 +220,61 @@ dialog[open]{display:grid;gap:14px;animation:up .3s both cubic-bezier(.2,1.1,.3,
 .friends #chat input,.friends #chat form .btn{min-height:44px}.friends #quick button{min-height:36px}.friends #log{padding-block:6px;gap:5px}
 @media(min-width:860px){.live{flex-direction:row}.live #app{flex:1;max-height:none!important}.live #chat{flex:0 0 380px}}
 @media(max-height:700px){.hero{height:51svh}.card{padding-top:20px;gap:9px}.card .av{--s:62px!important}.cloth .grid>*{min-height:41px}}
+/* halves of a screen. On a phone they are one column, as if the halves weren't there */
+.l,.r{display:contents}
+.code{grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:22px 20px 20px}.code .qr{width:clamp(84px,27vw,132px);border-radius:4px}.code>div{display:grid;justify-items:center;gap:6px}.code small{font-size:14px}
+.code .paint{font-size:min(66px,calc((var(--page) - 214px)/2.6));letter-spacing:.14em;margin-right:-.14em}
+.btn small{display:block;font:600 14px/1.35 Jakarta,system-ui,sans-serif;margin-top:3px;text-wrap:balance}.btn.tall{min-height:76px;padding-block:12px 17px}
+.btn.slim{min-height:48px;font-size:20px}.aside{display:grid;gap:12px;margin-top:14px;padding-top:20px;border-top:2px solid var(--pane)}
+.prizes{display:grid;gap:8px}.prize{display:flex;align-items:center;gap:11px;background:var(--pane2);border-radius:14px;padding:10px 14px 10px 10px}.prize .av+.av{margin-left:-22px}.prize b{display:block;font:400 21px/1.1 Sopo,Impact,sans-serif;color:var(--glow)}.prize small{display:block;font-size:14px;line-height:1.35;margin-top:2px}
+.seat.ok{position:relative}.seat.ok::after{content:"";position:absolute;left:50%;top:0;margin-left:14px;width:24px;height:24px;border-radius:50%;background:var(--glow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.500l3.500 3.500L17 9' fill='none' stroke='%232b130b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");border:2px solid var(--ink);animation:stamp .3s both}
+/* a laptop. `two` is set by measure(), which knows how much room the chat takes */
+@media(min-width:1000px){
+.home{display:block;overflow:hidden;min-height:100vh}.home .hero{position:absolute;inset:0 38% 0 0;width:auto;height:auto;overflow:visible}.home .hero::after{display:none}
+.about{max-width:1108px;grid-template-columns:1.25fr 1fr;gap:24px 72px;padding:64px 28px 60px}.about h2{font-size:42px}
+.home main{position:relative;z-index:2;width:min(38%,560px);max-width:none;min-height:100vh;margin:0 clamp(28px,4vw,88px) 0 auto;padding:34px 0 27vh;justify-content:center;pointer-events:none}.home main>*{pointer-events:auto}.home .lead{font-size:clamp(19px,1.6vw,25px);text-align:left;text-shadow:0 2px 12px var(--night)}.home .foot{margin:0;padding:0}
+header{padding-inline:14px}main{padding-inline:28px}main:not(:has(>.l,>.picks,>.pages)){max-width:536px}
+.foot{margin-inline:0;padding-inline:0}.foot>.btn{max-width:484px}.foot>.pair{max-width:484px}
+dialog{margin:auto;border-radius:24px;padding-bottom:22px}dialog[open]{animation-name:pop}
+.modes button:hover,.chips button:hover,.opt:hover,button.tile:hover,.mini:hover,.grid button:hover{filter:brightness(1.15)}.btn:not(:disabled):hover,.pickme:hover{filter:brightness(1.06)}.link:hover{color:var(--text)}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pages section{display:grid;grid-template-columns:236px minmax(0,1fr);gap:18px;align-items:center;background:var(--pane);border-radius:20px;padding:12px 18px 12px 12px;animation:pop .4s both}.pages .show{min-height:176px;height:100%;padding:14px 8px;background:radial-gradient(closest-side,#ffcf7a4d,#ffcf7a00),var(--deep)}.pages p{margin-top:6px;font-size:15.500px}
+.pages .mini4>.av{display:none}.pages .mini4{padding:10px 7px 9px}.pages .mini4>b{font-size:19px}.pages .mini4 i{font-size:11.500px;padding:3px 0}.pages .duo{gap:8px}.pages .duo small{font-size:13px}.pages .trio{gap:4px}.pages .talker .av{--s:60px!important}.pages .talker>span:first-child{font-size:17px;padding:4px 8px 6px}.pages .talker:only-child .av{--s:92px!important}
+main:has(>.pages),main:has(>.picks){max-width:1052px}main.four{justify-content:center;padding-top:30px}
+}
+.two main{zoom:var(--z)}.two main:has(>.l){max-width:1052px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:0 28px}
+.two main>:is(.l,.r){display:flex;flex-direction:column;gap:16px}.two main>.foot{grid-column:1/-1;grid-row:2}.two main:has(>.r):not(:has(>.foot)){padding-bottom:28px}
+.two .picks{grid-template-columns:repeat(3,minmax(0,1fr))}.two .pickme{min-height:190px;padding-inline:18px}.two .pickme .paint{font-size:min(40px,calc(279px/var(--n)))}.two #redraw{max-width:484px;align-self:center}
+.two .r>.champ{order:-3;margin-top:4px;padding-block:34px 22px}.two .champ .voters .av{--s:72px!important}.two .r>.scores{order:-2}.two .r>.prizes{order:-1}.two .r>.grid>*{min-height:clamp(52px,11vh,92px);font-size:min(16px,calc(var(--tile)/var(--n)))}.two main>.board:not(.big){max-width:none}
+.two .code{padding:30px 24px 28px}.two .code .qr{width:176px}.two main>.board.big{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.two.live main{padding-inline:28px;padding-top:14px}.two.live main:has(>.l){align-content:start}.two.live .foot{margin-inline:0;padding-inline:0}.two.friends.live main .r>.grid>*{min-height:clamp(44px,9vh,76px);font-size:min(15px,calc(var(--tile)/var(--n)))}.two.friends[data-phase=discuss] #app{max-height:none}
+@media(max-height:760px){.two:not(.live) .stage{min-height:0;padding:4px 0}.two:not(.live) .stage .av{--s:104px!important}}
+/* the shared screen: 1280 by 660 or a little more, blown up to fill whatever it is on */
+.tv{overflow:hidden}.tv #app{zoom:var(--z);width:100%;height:100%;min-height:0;font-size:20px}
+.tv header{padding:8px 20px 0}.tv header b{font-size:28px;letter-spacing:.3px}
+.tv main{max-width:none;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0 40px;padding:40px 36px 0}
+.tv main>:is(.l,.r){display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:0}
+.tv main>.foot{grid-column:1/-1;grid-row:2;position:static;margin:0;padding:14px 0 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;background:none;min-height:20px}.tv .foot .btn{width:auto;min-width:270px;max-width:none}.tv .foot .pair{display:contents}
+.tv h2{font-size:46px}.tv .soft,.tv .after p,.tv .big-note{font-size:21px;line-height:1.35}.tv .big-note{text-align:center;font-weight:700}.tv .long{display:none}.tv .cap{display:inline-block}.tv .cap::first-letter{text-transform:uppercase}
+.tv .code{grid-template-columns:auto minmax(0,1fr);gap:28px;padding:38px 34px 36px}.tv .code .qr{width:264px}.tv .code>div{gap:14px}.tv .code .paint{font-size:92px}.tv .code p{font-size:18px}
+.tv .seats{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 10px}.tv .seat{font-size:18px}.tv .seat .av{--s:84px!important}.tv .empty i{width:84px;height:84px;font-size:36px}.tv .seat small{font-size:16px}.tv .seat.ok::after{width:32px;height:32px;margin-left:16px}.tv .r>.seats{align-content:center}
+.tv .opt{padding:14px 18px}.tv .opt b{font-size:24px}.tv .opt small{font-size:16px}
+.tv main:has(>.picks){display:flex;flex-direction:column;justify-content:center;gap:26px;text-align:center}.tv .picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.tv .pickme{min-height:250px;cursor:default}.tv .pickme .paint{font-size:min(52px,calc(310px/var(--n)))}.tv .pickme small{font-size:19px}.tv #redraw{align-self:center;width:auto;min-width:270px}
+.tv .grid{gap:10px}.tv .grid>*{min-height:min(104px,14vh);font-size:min(23px,calc((var(--tile) - 6px)/var(--n)));border-radius:12px}.tv .cloth .grid>*{min-height:60px}
+.tv .turn{gap:20px}.tv .turn h2{font-size:42px}
+.tv .board{gap:10px}.tv .tile{font-size:17px;padding:9px 12px;gap:12px;min-height:80px}.tv .tile .av{--s:58px!important}.tv .tile b>span{font-size:clamp(17px,calc(((var(--page) - 104px)/2 - var(--used,24px))/var(--n,1)),28px)}.tv .tile .nth{--used:58px}
+.tv :is(.l,.r)>.board:has(>:nth-child(7)) .tile{min-height:72px;padding-block:5px}.tv :is(.l,.r)>.board:has(>:nth-child(7)) .av{--s:50px!important}.tv :is(.l,.r)>.board:has(>:nth-child(7)) .said{display:flex;flex-wrap:wrap;gap:1px 10px}.tv :is(.l,.r)>.board:has(>:nth-child(7)) .said span{font-size:min(22px,calc(180px/var(--n,1)));margin:0}
+.tv .full{grid-column:1/-1;display:grid;align-content:center;gap:26px;text-align:center}.tv .full .board{grid-template-columns:repeat(4,minmax(0,1fr));text-align:left}.tv .r>.turn+.grid>*{min-height:min(82px,12vh)}
+.tv .card.shut{min-height:360px;cursor:default}.tv .ask{padding-block:44px 40px;gap:14px}.tv .ask .paint{font-size:min(68px,calc((var(--page) - 92px)/var(--n)))}
+.tv .stage{padding-top:4px}.tv .stage .who{font-size:22px}.tv .answer{padding:20px 24px 18px;gap:6px}.tv .answer .paint{font-size:min(54px,calc((var(--page) - 140px)/var(--n)))}
+.tv .l:has(.words) .stage{min-height:0;padding:0}.tv .l:has(.words) .stage .av{--s:104px!important}.tv .l:has(.words) .answer{padding-block:18px 16px}.tv .answer .words{gap:4px}.tv .answer .words .paint{font-size:min(38px,calc((var(--page) - 200px)/var(--n)))}
+.tv .score{padding:9px 16px 9px 10px;font-size:20px}.tv .score small{font-size:15px}.tv .scores:has(>:nth-child(5)) .score{padding-block:5px}.tv .scores:has(>:nth-child(6)) .score{padding-block:4px}.tv .scores:has(>:nth-child(6)) .av{--s:36px!important}.tv .scores:has(>:nth-child(9)){gap:5px}.tv .scores:has(>:nth-child(9)) .score{padding-block:2px}.tv .scores:has(>:nth-child(9)) .score span{line-height:1.05}.tv .scores:has(>:nth-child(9)) small{font-size:14px}
+.tv .pips i{width:17px;height:17px}.tv .know{font-size:17px;line-height:1.4}.tv .hints span{font-size:26px}.tv .champ{padding-block:52px 28px}.tv .champ .paint{font-size:min(58px,calc((var(--page) - 104px)/var(--n)))}.tv .prize b{font-size:25px}.tv .prize small{font-size:17px}
+.tv main:has(>.l>.champ){--w:0s}.tv main:has(>.prizes){grid-template-rows:minmax(0,1fr) auto auto}.tv main:has(>.prizes)>.foot{grid-row:3}.tv main>.prizes{grid-column:1/-1;grid-row:2;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;margin-top:18px}
+.tv main:has(>.l>.champ) .score small{display:none}.tv main:has(>.l>.champ) .scores:has(>:nth-child(7)){gap:5px}.tv main:has(>.l>.champ) .scores:has(>:nth-child(7)) .score{padding-block:2px}.tv main:has(>.l>.champ) .scores:has(>:nth-child(7)) .av{--s:32px!important}.tv main:has(>.l>.champ) .scores:has(>:nth-child(10)){gap:4px}.tv main:has(>.l>.champ) .scores:has(>:nth-child(10)) .score{padding-block:1px}.tv main:has(>.l>.champ) .scores:has(>:nth-child(10)) .av{--s:28px!important}
+.tv #say{bottom:40px}.tv .note{font-size:20px}.tv .drop .cloth{max-width:720px;padding:60px 40px 64px}.tv .drop p{font-size:24px}.tv .drop .paint{font-size:min(96px,calc(600px/var(--n)))}
 /* movement */
-main>*{animation:rise .36s both}main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(4){animation-delay:.15s}main>:nth-child(n+5){animation-delay:.2s}
+main>*,main>:is(.l,.r)>*{animation:rise .36s both}main>:nth-child(2),main>:is(.l,.r)>:nth-child(2){animation-delay:.05s}main>:nth-child(3),main>:is(.l,.r)>:nth-child(3){animation-delay:.1s}main>:nth-child(4),main>:is(.l,.r)>:nth-child(4){animation-delay:.15s}main>:nth-child(n+5),main>:is(.l,.r)>:nth-child(n+5){animation-delay:.2s}
+:is(.two,.tv) main>:is(.l,.r){animation:none}
 main>.foot.foot.foot{animation-name:show}   /* sliding it up would make the page scroll for a moment */
 .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.200s var(--n,0s) infinite}
 .bob svg{animation:bob 1.500s infinite ease-in-out}
@@ -259,7 +314,12 @@ main>.foot.foot.foot{animation-name:show}   /* sliding it up would make the page
 </style>
 </head>
 <body>
-<div id="app"></div>
+<!-- What the game is, for people who scroll down, for search engines, and for anyone whose connection is slow. home() puts it under the first screen. -->
+<div id="app"><h1 class="sr">Sopo Intel</h1><section class="about" id="about"><div><h2>Game impostor kata versi Indonesia</h2>
+<p>Semua orang lihat 16 kata yang sama dan tahu mana kata rahasianya, kecuali satu: intelnya. Gantian kasih petunjuk satu kata, debat, terus voting siapa orangnya. Buat 3 sampai 10 orang, gratis, tanpa instal dan tanpa daftar.</p>
+<p>Ada 72 topik, dari Warteg sampai Hantu lokal. Main di satu HP, di HP masing-masing, atau pakai laptop dan TV jadi layar bareng.</p></div>
+<div><p><a href="/cara-main">Cara main, contoh ronde, dan tips</a></p><p><a href="/kata-impostor">Daftar lengkap kata impostor</a></p>
+<p class="soft">Game lain dari pembuat yang sama: <a href="https://empang.akmalariq.dev/id/">Juragan Empang</a>, ternak cupang sampai punya koi juara. <a href="https://panjatkarir.akmalariq.dev/id/">Panjat Karir</a>, balapan orang kantor dengan jurus curang.</p></div></section></div>
 <section id="chat" aria-label="Chat" hidden>
   <div id="log" role="log" tabindex="0" aria-label="Pesan"></div>
   <div id="quick"></div>
@@ -273,6 +333,7 @@ import { newGame, resume, act, view, MIN, MAX, TARGET, LAPS, CATS, PROMPTS, ENOU
 import { scene, intel, animal, face, COLORS, FACES, IC, CROWN, BULB } from './art.js';
 import { FACTS } from './facts.js';
 import { sound, sfx } from './sfx.js';
+import { qr } from './qr.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -291,17 +352,23 @@ sound.set(store.get('sound') !== false);
 const STRANGERS = 'public' in document.documentElement.dataset;   // set by the server when public rooms are on
 const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SUSPENSE = CALM ? 0 : 1300;   // matches --w in the styles
+const ENCORE = 7000;   // how long a shared screen stays with the last unmasking before the prizes
+const WIDE = matchMedia('(min-width:1000px)');   // a laptop: two columns, and its own first page
+const TITLE = document.title;
 const invited = location.hash.slice(1).toUpperCase().match(/^[A-Z]{4}$/)?.[0];   // came in through a friend's link
 let mode = null;            // null, 'local' or 'room'
 let game = null;            // full state, one-phone play only
 let V = null;               // what this phone may see
 let code = null;
+const ABOUT = $('about').outerHTML;
 let page = 'home';          // home, host, join, gate (public rooms), rules, feedback
 let sheet = null;           // open panel: mode, topik, seat:3 or who:3
 let holder = null;          // who has confirmed they are holding the phone
 let peek = null;            // player whose card is open
 let lost = false;
 let run = 0;                // stops old poll loops
+let watching = false;       // this screen only shows the room, and nobody plays on it
+let column = 520;           // how wide a column is, side padding included. The styles know it as --page
 let crowd = null;           // how many people are in public rooms
 let ends = 0;               // when the clock on this step runs out
 let heard = 0;              // last chat message received
@@ -317,6 +384,9 @@ const P = id => V.players.find(p => p.id === id);
 const mine = () => V.players.filter(p => p.mine);
 const here = () => V.players.filter(p => !p.gone);
 const solo = () => mine().length === here().length;             // everyone is around this phone
+const onTv = () => mode === 'room' && !!V && !V.open && !mine().length && (V.tv || watching);   // the shared screen
+const device = () => WIDE.matches ? 'laptop' : 'HP';
+const link = () => `${location.origin}/#${V.code}`;
 const name = id => esc(P(id)?.name ?? 'Seseorang');
 const list = a => a.join(', ').replace(/, ([^,]*)$/, a.length > 2 ? ', dan $1' : ' dan $1');
 const names = ids => list(ids.map(name));
@@ -329,8 +399,8 @@ const ruler = document.createElement('canvas').getContext('2d');
 const wide = (w, font) => { ruler.font = font.replace('$', '100px'); return Math.max(...w.match(/[^ -]+-?/g).map(t => ruler.measureText(t).width)) / 100; };
 // Big lettering goes on one line if it can stay big, and is broken between words if not.
 // room and least must match the styles: what the banner leaves free, and how small one line may get.
-const paint = (w, cls = 'word', room = 104, least = 42) => {
-  const line = wide(w.replace(/ /g, '\u00a0'), '$ Sopo') + .02 * w.length, one = (Math.min(innerWidth, 520) - room) / line > least;
+const paint = (w, cls = 'word', room = 104, least = 42, width = column) => {
+  const line = wide(w.replace(/ /g, '\u00a0'), '$ Sopo') + .02 * w.length, one = (width - room) / line > least;
   return `<b class="paint ${cls}" style="--n:${Math.max(1.6, one ? line : wide(w, '$ Sopo') + .02 * w.length).toFixed(2)}">${esc(w)}</b>`;
 };
 // What a caught intel has to do next.
@@ -344,7 +414,11 @@ const hints = () => {
   const list = told().filter(c => c.word && c.id !== V.r.imp && c.nr === V.r.named.length + 1);
   return list.length ? `<div class="hints">${list.map(c => `<span>${esc(c.word)}</span>`).join('')}</div>` : '';
 };
-const waiting = ids => `<p class="soft">Nunggu ${names(ids)}.</p>`;
+const waiting = ids => `<p class="soft">Nunggu ${names(ids)}.</p>${stuck(ids)}`;
+// Someone's phone has gone quiet and everybody is waiting for them. The host can go on without them.
+const stuck = ids => !V.host || V.open ? '' : ids.map(P).filter(p => p && !p.mine && !p.gone && !p.online).slice(0, 2).map(p => btn(`Lanjut tanpa ${esc(p.name)}`, { type: 'drop', id: p.id }, 'alt slim')).join('');
+// For someone who came in halfway: this round goes on without them.
+const late = () => mode === 'room' && V.r && !V.r.outcome && !mine().some(p => V.r.cards[p.id]) ? '<p class="strip">Lo ikut ronde berikutnya. Nonton dulu, ya.</p>' : '';
 const grid = (o = {}) => `<div class="grid ${o.tap != null ? 'wait' : ''}">${V.r.words.map((w, i) => {
   const n = o.hit?.indexOf(i) ?? -1, state = n >= 0 ? 'hit' : o.miss?.includes(i) ? 'miss' : '', at = `class="${state}" ${n >= 0 && o.hit.length > 1 ? `data-n="${n + 1}"` : ''} style="--n:${wide(w, '700 $ Jakarta').toFixed(2)}"`;
   return o.tap ? `<button ${at} ${state ? 'disabled' : ''} data-a='{"type":"guess","word":${i}}'>${esc(w)}</button>` : `<div ${at}>${esc(w)}</div>`;
@@ -359,7 +433,8 @@ const clues = id => said(id).map((c, i, all) => {
   return `<span class="${numbered() ? 'nth' : ''}" style="--n:${wide(text, '$ Sopo').toFixed(2)}">${numbered() ? `<i class="num">${c.nr}</i>` : ''}${esc(text)}</span>`;
 }).join(' ');
 // A long word goes under the picture instead of beside it.
-const roomy = id => said(id).some(c => c.word && wide(c.word + ',', '$ Sopo') * 21 > (Math.min(innerWidth, 520) - 44) / 2 - (numbered() ? 99 : 74)) ? 'roomy' : '';
+const packed = () => onTv() && V.r.order.length >= 7;
+const roomy = id => !packed() && said(id).some(c => c.word && wide(c.word + ',', '$ Sopo') * (onTv() ? 28 : 21) > (column - 44) / 2 - (onTv() ? 30 : 0) - (numbered() ? 99 : 74)) ? 'roomy' : '';
 
 const MODES = {
   classic: ['Intel sadar', 'Semua lihat kata yang sama, kecuali intel. Dia tahu dirinya intel, dan harus ngarang.'],
@@ -384,7 +459,7 @@ const sheets = {
       ${btn('Ganti karakter', { type: 'skin', id }, 'alt')}${btn('Keluarin dari game', { type: 'remove', id }, 'alt')}${ui('Oke', 'shut')}`;
   },
   card: id => V.r?.cards[id] && card(id) + ui('Tutup kartu', 'shut'),
-  exit: () => `<h2>Mau udahan?</h2><p class="soft">${mode === 'local' ? 'Game ini kesimpen, jadi bisa dilanjutin nanti dari halaman depan.' : V.open ? 'Kursi lo bakal dikosongin.' : `Kursi lo tetap ada. Balik lagi pakai kode ${V.code}.`}</p>
+  exit: () => `<h2>Mau udahan?</h2><p class="soft">${mode === 'local' ? 'Game ini kesimpen, jadi bisa dilanjutin nanti dari halaman depan.' : onTv() ? `Gamenya tetap jalan di HP masing-masing. Layar ini bisa balik lagi pakai kode ${V.code}.` : V.open ? 'Kursi lo bakal dikosongin.' : `Kursi lo tetap ada. Balik lagi pakai kode ${V.code}.`}</p>
     ${ui('Lanjut main', 'shut')}${V.host && (swappable() || V.phase === 'fill') ? btn('Ganti topik', { type: 'swap' }, 'alt') : ''}${V.host && !V.r?.outcome ? btn('Batalin ronde ini', { type: 'lobby' }, 'alt') : ''}${ui('Keluar', 'quit', 'btn alt')}`,
   who(id) {
     const p = P(id);
@@ -397,10 +472,12 @@ const unfinished = () => store.get('local')?.players?.length;
 const home = () => `<div class="home">${speaker()}<button class="hero" data-u="poke" aria-label="Colek bapaknya">${scene}</button><main id="s-home"><h1 class="sr">Sopo Intel</h1>
   <p class="lead">Ada intel nyamar di tongkrongan lo. Semua tahu kata rahasianya, kecuali dia.</p>
   ${unfinished() ? ui('Lanjutin game tadi', 'resume') : ''}
-  ${ui('Main di satu HP', 'local', unfinished() ? 'btn alt' : 'btn')}<div class="pair">${ui('Bikin room', 'host', 'btn alt')}${ui('Gabung room', 'join', 'btn alt')}</div>${STRANGERS ? ui('Main sama orang asing', 'gate', 'btn alt') : ''}
-  ${foot(`<div class="links">${ui('Cara main', 'rules', 'link')}${ui('Kasih masukan', 'feedback', 'link')}</div>`)}</main></div>`;
+  ${WIDE.matches
+    ? `${ui('<span>Main di layar ini<small>Laptop atau TV jadi papannya. Temen scan QR, main dari HP masing-masing.</small></span>', 'screen', `btn tall ${unfinished() ? 'alt' : ''}`)}<div class="pair">${ui('Bikin room', 'host', 'btn alt')}${ui('Gabung room', 'join', 'btn alt')}</div>${ui('Main gantian di satu laptop', 'local', 'btn alt')}`
+    : `${ui('Main di satu HP', 'local', unfinished() ? 'btn alt' : 'btn')}<div class="pair">${ui('Bikin room', 'host', 'btn alt')}${ui('Gabung room', 'join', 'btn alt')}</div>`}${STRANGERS ? ui('Main sama orang asing', 'gate', 'btn alt') : ''}
+  ${foot(`<div class="links">${ui('Cara main', 'rules', 'link')}${ui('Kasih masukan', 'feedback', 'link')}</div>`)}</main></div>${ABOUT}`;
 
-const hostForm = () => `<main id="s-host"><h2>Bikin room</h2><p class="soft">Buat main di HP masing-masing. Lo dapat kode buat dibagiin. Yang nggak bawa HP bisa numpang di HP lo.</p>
+const hostForm = () => `<main id="s-host"><h2>Bikin room</h2><p class="soft">Buat main di HP atau laptop masing-masing, jarak jauh juga bisa. Lo dapat kode buat dibagiin. Yang nggak bawa HP bisa numpang di ${device()} lo.</p>
   <form id="f-host" class="col" data-f="host"><label>Nama lo<input id="hname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Buka room</button></form></main>`;
 
 // Someone following a friend's link may never have heard of the game, and already has the code.
@@ -408,7 +485,7 @@ const joinForm = () => {
   const guest = code && code === invited;
   return `<main id="s-join">${guest ? `<div class="host">${intel}</div><div><h2>Lo diajak main!</h2><p class="soft">Semua tahu kata rahasianya, kecuali satu orang: intelnya. Isi nama lo buat masuk ke room ${code}.</p></div>` : '<h2>Gabung room</h2>'}
   <form id="f-join" class="col" data-f="join">${guest ? `<input type="hidden" id="jcode" value="${code}">` : `<label>Kode room<input id="jcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" value="${esc(code || '')}"></label>`}
-  <label>Nama lo<input id="jname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Masuk</button></form></main>`;
+  <label>Nama lo<input id="jname" maxlength="14" autocomplete="off" value="${esc(store.get('name') || '')}"></label><button class="btn">Masuk</button></form>${WIDE.matches && !guest ? `<div class="aside"><p class="soft">Udah main di HP? Laptop atau TV ini bisa jadi papannya.</p>${ui('Tampilin room di layar ini', 'watch', 'btn alt')}</div>` : ''}</main>`;
 };
 
 // What players think of the game. Only the answers and the last round go along, never a name.
@@ -435,6 +512,7 @@ const LESSON = [
   ['Ketahuan? Intel boleh nebak', `Intel lolos dapat 2 poin. Ketahuan tapi tebakannya benar, 1 poin. Kalau salah, warga dapat 2. Duluan ${TARGET} poin, menang.`, () => `<div class="trio"><div class="talker"><span>Lele, ya?</span>${face(5, 104, { spy: true })}</div></div>`],
 ];
 const lesson = () => {
+  if (WIDE.matches) return `<main id="s-lesson" class="four"><h2>Mainnya gini</h2><div class="pages">${LESSON.map(([title, text, art], i) => `<section><div class="show">${art()}</div><div><h3>${i + 1}. ${title}</h3><p>${text}</p></div></section>`).join('')}</div>${foot(ui('Oke, gas main!', 'back'))}</main>`;
   const [title, text, art] = LESSON[slide], end = slide === LESSON.length - 1;
   return `<main id="s-lesson-${slide}" class="lesson"><div class="show">${art()}</div><div class="mid"><h2>${title}</h2><p>${text}</p></div>
     ${foot(`<div class="dotted" role="img" aria-label="Gambar ${slide + 1} dari ${LESSON.length}">${LESSON.map((_, i) => `<i class="${i === slide ? 'on' : ''}"></i>`).join('')}</div>${ui(end ? 'Oke, gas main!' : 'Lanjut', end ? 'back' : 'slide')}${end ? '' : ui('Udah tahu, lewati', 'back', 'link')}`)}</main>`;
@@ -447,6 +525,7 @@ const rules = () => `<main id="s-rules"><h2>Cara main</h2>${ui('Lihat versi gamb
   <div class="step"><div>${face(8, 58)}</div><p>Debat, terus voting. Kalau seri, yang kasih petunjuk pertama yang nentuin.</p></div>
   <div class="step"><div>${face(5, 58, { spy: true })}</div><p>Intel yang ketahuan boleh nebak kata rahasianya. Kalau katanya sempat diganti, semuanya harus ketebak. Sekali salah, tamat. Kalau mainnya bertiga, boleh salah sekali.</p></div></div>
   <h3>Topiknya nggak seru?</h3><p>Waktu milih topik, tap Kocok ulang. Host langsung dapat topik baru, yang lain butuh lebih dari setengah suara. Kalau kartunya udah dibagi, host masih bisa ganti topik.</p>
+  <h3>Layar bareng</h3><p>Buka sopointel.akmalariq.dev di laptop atau TV, terus pilih Main di layar ini. Papannya muncul di sana, kartu dan voting tetap di HP masing-masing. Telat datang? Scan aja, ikut mulai ronde berikutnya.</p>
   <h3>Chat buat ribut</h3><p>Kalau main di HP masing-masing, chat kebuka dari diskusi sampai hasil. Saling tuduh di situ. Kata yang ada di kartu nggak bisa diketik, dan chat dijeda waktu intel nebak.</p>
   <h3>Mode intel nggak sadar</h3><p>Semua dapat kata, tapi punya satu orang beda tipis dan nggak ada yang dikasih tahu. Intel nggak dapat tebakan terakhir.</p>
   <h3>Mode kartu bikinan sendiri</h3><p>Semua dapat satu topik, misalnya kafe di Jakarta, terus tiap orang nulis beberapa. Tulisan kalian jadi satu kartu, dan salah satunya jadi kata rahasia. Kartunya bisa dipakai lagi di ronde berikutnya.</p>
@@ -472,7 +551,7 @@ const card = id => {
       : c.imp ? `${numbered() ? 'Katanya baru diganti, tapi tetap salah satu dari ini.' : 'Katanya salah satu dari ini.'} Nyamar, jangan ketahuan.`
       : 'Kasih petunjuk yang nggak terlalu jelas.'}</p></section>`;
 };
-const pass = (id, why, more = '') => `<div class="mid">${av(P(id), 168, { cls: 'bob' })}<h2>Kasih HP ke ${name(id)}</h2><p class="soft">${why}</p></div>${foot(ui(`Gue ${name(id)}`, 'hold:' + id) + more)}`;
+const pass = (id, why, more = '') => `<div class="mid">${av(P(id), 168, { cls: 'bob' })}<h2>Kasih ${device()} ke ${name(id)}</h2><p class="soft">${why}</p></div>${foot(ui(`Gue ${name(id)}`, 'hold:' + id) + more)}`;
 // Everyone in turn order: what they said, who is up, who is still to come.
 const board = () => {
   const now = V.phase === 'clues';
@@ -513,7 +592,7 @@ const scores = () => `<div class="scores">${ranked().map(p => {
   return `<div class="score" id="r-${p.id}">${av(p, 42, { spy: p.id === V.r.imp })}<span>${esc(p.name)}<small>${vote ? `nuduh ${name(vote)}` : V.r.order.includes(p.id) ? 'nggak milih' : 'ikut ronde berikutnya'}</small></span>${got ? `<em>+${got}</em>` : ''}<span class="pips" aria-label="${p.score} poin">${Array.from({ length: TARGET }, (_, i) => `<i class="${i < p.score ? 'on' : ''} ${i < p.score && i >= p.score - got ? 'new' : ''}"></i>`).join('')}</span></div>`;
 }).join('')}</div>`;
 const author = () => { const ids = [...new Set(V.r.by)].filter(P); return ids.length ? `Yang nulis: ${names(ids)}` : ''; };
-const answer = () => `<section class="cloth"><p>Katanya</p>${V.r.answers.length > 1 ? wordlist(V.r.answers) : paint(V.r.answers[0])}${V.r.by ? `<p>${author()}</p>` : ''}${V.r.decoys.length ? `<p>Punya ${name(V.r.imp)}: ${esc(V.r.decoys.join(', '))}</p>` : ''}</section>`;
+const answer = () => `<section class="cloth answer"><p>Katanya</p>${V.r.answers.length > 1 ? wordlist(V.r.answers) : paint(V.r.answers[0])}${V.r.by ? `<p>${author()}</p>` : ''}${V.r.decoys.length ? `<p>Punya ${name(V.r.imp)}: ${esc(V.r.decoys.join(', '))}</p>` : ''}</section>`;
 // Something to take away from the round: about its words if there is anything, else about the topic. Same order on every phone.
 const trivia = () => {
   const r = V.r, has = (o, k) => Object.hasOwn(o, k) ? o[k] : undefined, own = !r.by && has(FACTS, r.topic) || {}, about = w => has(own, w) || Object.values(FACTS).map(t => has(t, w)).find(Boolean);
@@ -523,37 +602,48 @@ const trivia = () => {
 };
 
 /* ---------- a round among friends ---------- */
+// What the host can do after a lap.
+const choices = () => {
+  const { lap } = V.r, vote = cls => btn('<span><span class="long">Mulai </span><span class="cap">voting</span></span>', { type: 'vote-open' }, cls), next = (label, cls) => btn(label, { type: 'more' }, cls);
+  // One clue each is rarely enough, so the first time the next lap is the big button. After that it's the vote.
+  return lap >= LAPS ? vote() : `${lap === 1 ? next('<span>Putaran 2<span class="long">, kata tetap</span></span>') : vote()}<div class="pair">${btn('Ganti kata', { type: 'more', fresh: true }, 'alt')}${lap === 1 ? vote('alt') : next(`Putaran ${lap + 1}`, 'alt')}</div>`;
+};
+// How wide one of n things beside each other is, for lettering that has to fit. On a phone they are stacked.
+const two = () => document.body.classList.contains('two');
+const beside = n => onTv() ? 1208 / n : two() ? (996 - 25 * (n - 1)) / n + 36 : column;
 const screens = {
   lobby() {
-    const n = V.players.length;
-    return `${mode === 'room' ? `<section class="cloth code"><p>Kode room</p><b class="paint">${V.code}</b></section>${ui(`${IC.share}Ajak temen`, 'share', 'btn alt')}` : ''}
+    const n = V.players.length, room = mode === 'room', crew = !room && !n && store.get('crew');
+    return `${room ? `<div class="l"><section class="cloth code">${qr(link(), 'Kode QR buat masuk room')}<div><p>Kode room</p><b class="paint">${V.code}</b><small>Temen lo tinggal scan</small></div></section>${ui(`${IC.share}Ajak temen`, 'share', 'btn alt')}</div><div class="r">` : ''}
       <h2>Siapa aja yang main?</h2><div class="seats">${V.players.map(seat).join('')}${Array.from({ length: Math.max(0, MIN - n) }, (_, i) => `<div class="seat empty" id="e-${i}"><i>?</i><span class="soft">Kosong</span></div>`).join('')}</div>
-      ${n < MAX ? `<form id="f-add" data-f="add"><input id="pname" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Nama pemain" placeholder="${mode === 'room' ? 'Numpang di HP ini' : 'Nama pemain'}"><button class="btn alt">Tambah</button></form>` : ''}
-      ${n ? setup() : ''}${foot(V.host ? `<button class="btn" data-a='{"type":"start"}' ${n < MIN ? 'disabled' : ''}>${n < MIN ? `Kurang ${MIN - n} orang lagi` : 'Mulai'}</button>` : '<p class="soft">Tunggu host mulai gamenya.</p>')}`;
+      ${n < MAX ? `<form id="f-add" data-f="add"><input id="pname" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Nama pemain" placeholder="${room ? `Numpang di ${device()} ini` : 'Nama pemain'}"><button class="btn alt">Tambah</button></form>` : ''}
+      ${crew?.length >= MIN ? ui(`<span>Pemain terakhir<small>${esc(crew.join(', '))}</small></span>`, 'crew', 'btn alt tall') : ''}${n ? setup() : ''}${room ? '</div>' : ''}${foot(V.host ? `<button class="btn" data-a='{"type":"start"}' ${n < MIN ? 'disabled' : ''}>${n < MIN ? `Kurang ${MIN - n} orang lagi` : 'Mulai'}</button>` : '<p class="soft">Tunggu host mulai gamenya.</p>')}`;
   },
   pick() {
     const all = here(), { votes, more, draws, options } = V.pick, own = mine().map(p => votes[p.id])[0], left = all.filter(p => votes[p.id] == null);
     const again = all.filter(p => votes[p.id] === -1).length;
-    return `<div><h2>Main topik apa?</h2><p class="soft">${solo() ? 'Rembukan dulu, terus tap satu.' : 'Tap satu. Suara terbanyak menang.'}</p></div>
-      <div class="picks">${options.map((o, i) => `<button class="cloth pickme" id="o-${draws}-${i}" style="--i:${i}" aria-pressed="${own === i}" data-a='{"type":"pick","n":${i}}'>${o.cat ? `<small>${esc(o.cat)}</small>` : ''}${paint(o.name, '')}<span class="voters">${all.filter(p => votes[p.id] === i).map(p => av(p, 30, { cls: 'v' })).join('')}</span></button>`).join('')}</div>
+    const tag = onTv() ? 'div' : 'button';
+    return `<div><h2>Main topik apa?</h2><p class="soft">${solo() ? 'Rembukan dulu, terus tap satu.' : `${onTv() ? 'Pilih di HP masing-masing' : 'Tap satu'}. Suara terbanyak menang.`}</p></div>
+      <div class="picks">${options.map((o, i) => `<${tag} class="cloth pickme" id="o-${draws}-${i}" style="--i:${i}" aria-pressed="${own === i}" data-a='{"type":"pick","n":${i}}'>${o.cat ? `<small>${esc(o.cat)}</small>` : ''}${paint(o.name, '', 104, 42, beside(3))}<span class="voters">${all.filter(p => votes[p.id] === i).map(p => av(p, onTv() ? 44 : 30, { cls: 'v' })).join('')}</span></${tag}>`).join('')}</div>
       ${more ? `<button class="btn alt" id="redraw" aria-pressed="${own === -1}" data-a='{"type":"redraw"}'>${IC.dice}${V.host ? 'Kocok ulang' : `Minta kocok ulang${again ? ` (${again} dari ${Math.floor(all.length / 2) + 1})` : ''}`}</button>` : ''}
-      ${solo() ? '' : foot(`<p class="soft">${left.length ? `Tinggal ${left.length} suara lagi.` : 'Semua udah milih.'}</p>${V.host ? btn('Nggak usah nunggu', { type: 'pick-close' }, 'alt') : ''}`)}`;
+      ${solo() ? '' : foot(`<p class="soft">${left.length ? `Tinggal ${left.length} suara lagi.` : 'Semua udah milih.'}</p>${V.host ? btn('Nggak usah nunggu', { type: 'pick-close' }, 'alt') : ''}${stuck(left.map(p => p.id))}`)}`;
   },
   // Everyone fills in the card. The one input stays put, so several can be typed without closing the keyboard.
   fill() {
     const { topic, need, got, total, words } = V.fill, left = here().filter(p => got[p.id] < need), todo = mine().find(p => got[p.id] < need), me = todo || mine()[0], own = words[me.id];
     const change = V.host && !total ? ui('Ganti topik', 'sheet:tema', 'link') : '';
     if (todo && mine().length > 1 && holder !== todo.id) return pass(todo.id, `Topiknya ${esc(topic)}. Tulis ${need} yang lo tahu.`, change);
-    return `<section class="cloth ask"><p>Topiknya</p>${paint(topic, '', 104, 26)}</section>${change}
+    return `<div class="l"><section class="cloth ask"><p>Topiknya</p>${paint(topic, '', 104, 26)}</section>${change}
       ${todo ? `<div><h2>${mine().length > 1 ? `${esc(todo.name)}, tulis` : 'Tulis'} ${own.length ? `${need - own.length} lagi` : `${need} yang lo tahu`}</h2><p class="soft">Yang orang lain juga tahu, biar seru.</p></div><form id="f-put-${todo.id}" data-f="put" data-id="${todo.id}"><input id="put" maxlength="120" autocomplete="off" enterkeyhint="send" aria-label="Isi kartu" placeholder="Bisa pakai koma"><button class="btn">Isi</button></form>`
         : `<div><h2>Isian lo lengkap</h2>${left.length ? waiting(left.map(p => p.id)) : ''}</div>`}
-      <div class="chips mineput">${own.map((w, i) => `<button data-a='${esc(JSON.stringify({ type: 'unput', id: me.id, n: i }))}' aria-label="Hapus ${esc(w)}">${esc(w)}<i>×</i></button>`).join('')}</div>
-      <div class="seats">${here().map(p => `<div class="seat" id="l-${p.id}">${av(p, 48)}<span>${esc(p.name)}</span><small>${got[p.id]} dari ${need}</small></div>`).join('')}</div>
+      <div class="chips mineput">${own.map((w, i) => `<button data-a='${esc(JSON.stringify({ type: 'unput', id: me.id, n: i }))}' aria-label="Hapus ${esc(w)}">${esc(w)}<i>×</i></button>`).join('')}</div></div>
+      <div class="r"><div class="seats">${here().map(p => `<div class="seat" id="l-${p.id}">${av(p, 48)}<span>${esc(p.name)}</span><small>${got[p.id]} dari ${need}</small></div>`).join('')}</div></div>
       ${V.host && total ? foot(`<button class="btn alt" data-a='{"type":"fill-close"}' ${total < ENOUGH ? 'disabled' : ''}>${total < ENOUGH ? `${ENOUGH - total} kata lagi baru bisa mulai` : `Mulai pakai ${Math.min(total, 16)} kata`}</button>`) : ''}`;
   },
   reveal() {
     const todo = mine().find(p => V.r.cards[p.id] && !V.r.seen.includes(p.id)), extra = V.r.clues.length > 0;
     const swap = V.host && !V.r.seen.length && !extra ? `<button class="link" data-a='{"type":"swap"}'>Ganti topik</button>` : '';
+    if (late()) return `${late()}<div class="mid">${av(mine()[0], 120, { cls: 'bob' })}<h2>Yang lain lagi lihat kartu</h2></div>`;
     if (!todo) return `<div class="mid">${av(mine()[0], 120, { cls: 'bob' })}<h2>Pasang muka datar</h2>${waiting(V.r.order.filter(i => !V.r.seen.includes(i)))}</div>${again()}`;
     if (mine().length > 1 && holder !== todo.id) return pass(todo.id, extra ? `Ada kata baru buat putaran ${V.r.lap}.` : 'Yang lain jangan ngintip!', swap);
     return peek === todo.id
@@ -562,20 +652,19 @@ const screens = {
   },
   clues() {
     const p = P(V.r.turn), me = p.mine;
-    return `<div class="turn" id="t-${V.r.clues.length}">${av(p, 88, { cls: 'bob' })}<div><p class="soft">Putaran ${V.r.lap}, topik ${esc(V.r.topic)}</p><h2>${me ? `Giliran ${esc(p.name)}` : `${esc(p.name)} lagi mikir`}</h2></div></div>
-      ${me ? clueForm(p.id) + again([p]) + btn('Udah gue sebut langsung', { type: 'clue', id: p.id, aloud: true }, 'alt') : again()}${board()}${V.r.blind ? '' : grid()}`;
+    return `<div class="l">${late()}<div class="turn" id="t-${V.r.clues.length}">${av(p, 88, { cls: 'bob' })}<div><p class="soft">Putaran ${V.r.lap}, topik ${esc(V.r.topic)}</p><h2>${me ? `Giliran ${esc(p.name)}` : `${esc(p.name)} lagi mikir`}</h2></div></div>
+      ${me ? clueForm(p.id) + again([p]) + btn('Udah gue sebut langsung', { type: 'clue', id: p.id, aloud: true }, 'alt') : again() + stuck([p.id])}${V.r.blind ? `</div><div class="r">${board()}` : `${board()}</div><div class="r">${grid()}`}</div>`;
   },
   // Every lap ends here: talk, then the host goes on with the same word, swaps it, or opens the vote.
   discuss() {
-    const { lap, blind } = V.r, more = lap < LAPS, vote = cls => btn('<span class="long">Mulai </span><span class="cap">voting</span>', { type: 'vote-open' }, cls), next = (label, cls) => btn(label, { type: 'more' }, cls);
-    // One clue each is rarely enough, so the first time the next lap is the big button. After that it's the vote.
-    const buttons = !more ? vote() : `${lap === 1 ? next('Putaran 2<span class="long">, kata tetap</span>') : vote()}<div class="pair">${btn('Ganti kata', { type: 'more', fresh: true }, 'alt')}${lap === 1 ? vote('alt') : next(`Putaran ${lap + 1}`, 'alt')}</div>`;
-    return `<div><h2>Putaran ${lap} kelar</h2><p class="soft">${blind ? 'Kata lo nyambung sama yang lain? Kalau nggak, bisa jadi lo intelnya. Diem-diem aja.' : `Siapa yang mencurigakan?${more && V.host ? '<span class="long"> Kalau katanya udah gampang ketebak, ganti dulu.</span>' : ''}`}</p></div>${board()}${words()}${again()}
+    const { lap, blind } = V.r, more = lap < LAPS, buttons = choices();
+    return `<div class="l">${late()}<div><h2>Putaran ${lap} kelar</h2><p class="soft">${blind ? 'Kata lo nyambung sama yang lain? Kalau nggak, bisa jadi lo intelnya. Diem-diem aja.' : `Siapa yang mencurigakan?${more && V.host ? '<span class="long"> Kalau katanya udah gampang ketebak, ganti dulu.</span>' : ''}`}</p></div>${blind ? `${again()}</div><div class="r">${board()}` : `${board()}</div><div class="r">${words()}${again()}`}</div>
       ${foot(V.host ? buttons : `<p class="soft">Tunggu host${more ? ': lanjut, ganti kata, atau voting' : ' buka voting'}.</p>`)}`;
   },
   vote() {
     const todo = mine().find(p => V.r.cards[p.id] && !V.r.voted.includes(p.id));
-    if (!todo) return `<div class="mid">${av(mine()[0], 120, { cls: 'bob' })}<h2>Suara lo masuk</h2>${waiting(V.r.order.filter(i => !V.r.voted.includes(i)))}</div>${board()}`;
+    if (late()) return `${late()}<h2>Yang lain lagi milih</h2>${waiting(V.r.order.filter(i => !V.r.voted.includes(i)))}${board()}`;
+    if (!todo) return `<div class="l"><div class="mid">${av(mine()[0], 120, { cls: 'bob' })}<h2>Suara lo masuk</h2>${waiting(V.r.order.filter(i => !V.r.voted.includes(i)))}</div></div><div class="r">${board()}</div>`;
     if (mine().length > 1 && holder !== todo.id) return pass(todo.id, 'Pilihan lo rahasia sampai semua selesai milih.');
     return `<div class="turn">${av(todo, 64)}<h2>${esc(todo.name)}, siapa intelnya?</h2></div>${suspects(V.r.order.filter(i => i !== todo.id), i => ({ type: 'vote', id: todo.id, for: i }))}`;
   },
@@ -586,17 +675,74 @@ const screens = {
   },
   guess() {
     const p = P(V.r.imp), { named, guesses } = V.r;
-    return `${stage()}<div class="after"><h2 id="n-${named.length}-${guesses.length}">${guesses.length ? 'Salah! Sekali lagi' : named.length ? 'Bener!' : 'Ketahuan!'}</h2><p class="soft">${p.mine
-      ? `${esc(p.name)}, ${quest()} Yang lain diem dulu.` : `${esc(p.name)} intelnya, dan lagi nebak ${numbered() ? `kata nomor ${named.length + 1}` : 'katanya'}. Jangan kasih kode!`}</p>${hints()}</div>
-      ${grid({ tap: p.mine, hit: named, miss: guesses })}`;
+    return `<div class="l">${stage()}<div class="after"><h2 id="n-${named.length}-${guesses.length}">${guesses.length ? 'Salah! Sekali lagi' : named.length ? 'Bener!' : 'Ketahuan!'}</h2><p class="soft">${p.mine
+      ? `${esc(p.name)}, ${quest()} Yang lain diem dulu.` : `${esc(p.name)} intelnya, dan lagi nebak ${numbered() ? `kata nomor ${named.length + 1}` : 'katanya'}. Jangan kasih kode!`}</p>${hints()}${stuck([p.id])}</div></div>
+      <div class="r">${grid({ tap: p.mine, hit: named, miss: guesses })}</div>`;
   },
   result() {
     const over = V.phase === 'over';
-    return `${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div>${over ? `<section class="cloth champ">${`<div class="voters">${champs().map(p => `<span>${CROWN}${av(p, champs().length > 2 ? 62 : 96, { cls: 'bob' })}</span>`).join('')}</div>`}${paint(`${champs().length > 4 ? `${champs().length} orang` : list(champs().map(p => p.name))} menang!`, '')}</section>` : ''}${answer()}${trivia()}${scores()}${over ? '' : setup()}<div class="links">${over || !V.host ? '' : `<button class="link" data-a='{"type":"lobby"}'>Ganti pemain</button>`}${ui('Kasih masukan', 'feedback', 'link')}</div>
-      ${foot(V.host ? (over ? btn('Main lagi', { type: 'again' }) : V.mode === 'custom' && V.r.by ? `${btn('Lanjut, kartu yang sama', { type: 'start', same: true })}${btn('Bikin kartu baru', { type: 'start' }, 'alt')}` : btn('Ronde berikutnya', { type: 'start' })) : '<p class="soft">Host yang mulai ronde berikutnya.</p>', 'after')}`;
+    return `<div class="l">${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div>${over && !two() ? champ() : ''}${answer()}</div><div class="r">${over && two() ? champ() : ''}${trivia()}${scores()}${prizes()}${over ? '' : setup()}<div class="links">${over || !V.host ? '' : `<button class="link" data-a='{"type":"lobby"}'>Ganti pemain</button>`}${ui('Kasih masukan', 'feedback', 'link')}</div></div>
+      ${foot(onward(), 'after')}`;
   },
 };
 screens.over = screens.result;
+// What comes after a round.
+const onward = () => !V.host ? '<p class="soft">Host yang mulai ronde berikutnya.</p>' : V.phase === 'over' ? btn('Main lagi', { type: 'again' })
+  : V.mode === 'custom' && V.r.by ? `${btn('Lanjut, kartu yang sama', { type: 'start', same: true })}${btn('Bikin kartu baru', { type: 'start' }, 'alt')}` : btn('Ronde berikutnya', { type: 'start' });
+const champ = () => `<section class="cloth champ"><div class="voters">${champs().map(p => `<span>${CROWN}${av(p, champs().length > 6 ? 48 : champs().length > 2 ? 62 : 96, { cls: 'bob' })}</span>`).join('')}</div>${paint(`${champs().length > 4 ? `${champs().length} orang` : list(champs().map(p => p.name))} menang!`, '')}</section>`;
+// Three things to tease each other with, once the whole game is over.
+const AWARDS = { sharp: ['Mata elang', n => `${n} kali nunjuk intel yang bener`], blamed: ['Kambing hitam', n => `Dituduh ${n} kali, padahal warga`], slick: ['Selicin belut', n => `${n > 1 ? `${n} kali jadi` : 'Jadi'} intel, nggak ketahuan`] };
+const prizes = () => V.awards?.length ? `<div class="prizes">${V.awards.map(({ kind, n, ids }) => `<div class="prize">${ids.map(i => av(P(i), 46)).join('')}<p><b>${AWARDS[kind][0]}: ${names(ids)}</b><small>${AWARDS[kind][1](n)}</small></p></div>`).join('')}</div>` : '';
+
+/* ---------- the shared screen ---------- */
+// A laptop or TV everyone looks at: big enough to read from the sofa, and never anything only one player should know.
+const ticks = (ids, done) => `<div class="seats">${ids.map(i => { const p = P(i), ok = done(i); return `<div class="seat ${ok ? 'ok' : ''} ${p.online ? '' : 'off'}" id="k-${i}">${av(p, 84, { cls: ok ? '' : 'bob' })}<span>${esc(p.name)}</span></div>`; }).join('')}</div>`;
+const encore = () => V.phase === 'over' && Date.now() - since < ENCORE;
+const big = {
+  lobby() {
+    const n = V.players.length;
+    return `<div class="l"><section class="cloth code">${qr(link(), 'Kode QR buat masuk room')}<div><p>Scan pakai kamera HP</p><b class="paint">${V.code}</b><p>atau buka ${esc(location.host)}, pilih Gabung room, terus isi kode itu</p></div></section></div>
+      <div class="r"><h2>${n ? 'Siapa aja yang main?' : 'Siapa duluan?'}</h2><div class="seats">${V.players.map(seat).join('')}${Array.from({ length: Math.max(0, MIN - n) }, (_, i) => `<div class="seat empty" id="e-${i}"><i>?</i><span class="soft">Kosong</span></div>`).join('')}</div>${setup()}</div>
+      ${foot(V.host ? `<button class="btn" data-a='{"type":"start"}' ${n < MIN ? 'disabled' : ''}>${n < MIN ? `Kurang ${MIN - n} orang lagi` : `Mulai, ${n} pemain`}</button>${ui('Cara main', 'lesson', 'btn alt')}` : '<p class="soft">Host mulai dari HP-nya.</p>')}`;
+  },
+  pick: () => screens.pick(),
+  fill() {
+    const { topic, need, got, total } = V.fill;
+    return `<div class="l"><section class="cloth ask"><p>Topiknya</p>${paint(topic, '', 104, 40)}</section><p class="big-note">Tulis ${need} yang lo tahu, di HP masing-masing.</p></div>
+      <div class="r"><div class="seats">${here().map(p => `<div class="seat ${got[p.id] >= need ? 'ok' : ''}" id="l-${p.id}">${av(p, 84)}<span>${esc(p.name)}</span><small>${got[p.id]} dari ${need}</small></div>`).join('')}</div></div>
+      ${foot(!V.host ? '' : total ? `<button class="btn alt" data-a='{"type":"fill-close"}' ${total < ENOUGH ? 'disabled' : ''}>${total < ENOUGH ? `${ENOUGH - total} kata lagi baru bisa mulai` : `Mulai pakai ${Math.min(total, 16)} kata`}</button>` : ui('Ganti topik', 'sheet:tema', 'btn alt'))}`;
+  },
+  reveal() {
+    const wait = V.r.order.filter(i => !V.r.seen.includes(i));
+    return `<div class="l"><section class="cloth card shut" id="tv-card"><p>Topiknya ${esc(V.r.topic)}</p><b class="paint">?</b><b>${V.r.clues.length ? 'Katanya baru. Cek lagi di HP lo' : 'Buka kartu di HP lo'}</b></section></div>
+      <div class="r"><h2>Pasang muka datar</h2>${ticks(V.r.order, i => V.r.seen.includes(i))}<p class="soft">Nunggu ${names(wait)}.</p></div>${foot(stuck(wait))}`;
+  },
+  clues() {
+    const p = P(V.r.turn);
+    const turn = `<div class="turn" id="t-${V.r.clues.length}">${av(p, 104, { cls: 'bob' })}<div><p class="soft">Putaran ${V.r.lap}, topik ${esc(V.r.topic)}</p><h2>${esc(p.name)} lagi mikir</h2></div></div>`;
+    return `<div class="l">${V.r.blind ? turn : packed() ? board() : turn + board()}</div><div class="r">${V.r.blind ? board() : (packed() ? turn : '') + grid()}</div>${foot(stuck([p.id]))}`;
+  },
+  discuss() {
+    const { lap, blind } = V.r;
+    const ask = `<div><h2>Siapa intelnya?</h2><p class="soft">${blind ? 'Kata satu orang beda tipis, dan dia sendiri nggak tahu.' : lap < LAPS ? 'Debat dulu. Kurang yakin? Tambah satu putaran.' : 'Debat dulu, abis ini voting.'}</p></div>`;
+    return `${packed() ? `<div class="full">${ask}${board()}</div>` : blind ? `<div class="l">${ask}</div><div class="r">${board()}</div>` : `<div class="l">${ask}${board()}</div><div class="r">${words()}</div>`}
+      ${foot(V.host ? choices() : '<p class="soft">Host yang nentuin lanjut atau voting.</p>')}`;
+  },
+  vote() {
+    const wait = V.r.order.filter(i => !V.r.voted.includes(i));
+    return `<div class="l"><div><h2>Voting!</h2><p class="soft">Pilih di HP masing-masing. ${wait.length ? `Tinggal ${wait.length} suara lagi.` : ''}</p></div>${ticks(V.r.order, i => V.r.voted.includes(i))}</div><div class="r">${board()}</div>${foot(stuck(wait))}`;
+  },
+  tie() {
+    const d = P(V.r.order[0]);
+    return `<div class="l"><div class="turn">${av(d, 120, { cls: 'bob' })}<div><h2>Seri!</h2><p class="soft">${esc(d.name)} kasih petunjuk pertama, jadi dia yang nentuin.</p></div></div></div><div class="r">${ticks(V.r.tied, () => true)}</div>${foot(stuck([d.id]))}`;
+  },
+  guess() {
+    const p = P(V.r.imp), { named, guesses } = V.r;
+    return `<div class="l">${stage()}<div class="after"><h2 id="n-${named.length}-${guesses.length}">${guesses.length ? 'Salah! Sekali lagi' : named.length ? 'Bener!' : 'Ketahuan!'}</h2><p class="soft">${esc(p.name)} lagi nebak ${numbered() ? `kata nomor ${named.length + 1}` : 'katanya'} di HP-nya. Jangan kasih kode!</p>${hints()}</div></div><div class="r">${grid({ hit: named, miss: guesses })}</div>${foot(stuck([p.id]))}`;
+  },
+  result: () => `<div class="l">${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div>${answer()}</div><div class="r">${scores()}${here().length > 5 ? '' : trivia()}</div>${foot(encore() ? '' : onward(), 'after')}`,
+  over: () => encore() ? big.result() : `<div class="l">${champ()}<div class="after"><p>${story()} Katanya ${list(V.r.answers.map(esc))}.</p></div></div><div class="r">${scores()}</div>${prizes()}${foot(onward(), 'after')}`,
+};
 
 /* ---------- public rooms ---------- */
 // Everyone is on their own phone here, so cards stay open and the clock keeps things moving.
@@ -734,28 +880,58 @@ const parse = h => { const t = document.createElement('template'); t.innerHTML =
 
 const speaker = () => `<button class="icon" data-u="sound" aria-label="${sound.on ? 'Matikan suara' : 'Nyalakan suara'}">${sound.on ? IC.loud : IC.mute}</button>`;
 const bar = () => {
+  if (onTv() && !aside()) return `<header><button class="icon" data-u="leave" aria-label="Keluar">${IC.back}</button><b>${V.phase === 'lobby' ? 'Sopo Intel' : `${V.round ? `Ronde ${V.round}. ` : ''}Telat? Kodenya ${V.code}`}</b><span>${document.fullscreenEnabled ? `<button class="icon" data-u="full" aria-label="Layar penuh">${IC.full}</button>` : ''}${speaker()}</span></header>`;
   const playing = mode && V && !aside(), title = !playing || mode === 'local' ? 'Sopo Intel' : V.open ? (V.round ? `Ronde ${V.round}` : 'Room publik') : `Room ${V.code}`;
   return `<header><button class="icon" data-u="leave" aria-label="${playing ? 'Keluar' : 'Kembali'}">${IC.back}</button><b>${title}${playing && V.open ? ' <span class="clock" id="clock" role="timer" aria-label="Sisa waktu"></span>' : ''}</b><span>${speaker()}${page === 'rules' || page === 'lesson' ? '' : `<button class="icon" data-u="rules" aria-label="Cara main">${IC.help}</button>`}</span></header>`;
 };
 
 const aside = () => ['rules', 'feedback', 'lesson'].includes(page);   // pages you can open in the middle of a game
+// Is a room waiting for somebody on this phone? Then the browser tab says so.
+function due(v) {
+  if (mode !== 'room' || !v) return false;
+  const any = f => v.players.some(p => p.mine && f(p.id)), r = v.r;
+  switch (v.phase) {
+    case 'pick': return any(i => v.pick.votes[i] == null);
+    case 'fill': return any(i => v.fill.got[i] < v.fill.need);
+    case 'reveal': return any(i => r.cards[i] && !r.seen.includes(i));
+    case 'clues': return any(i => i === r.turn);
+    case 'vote': return any(i => r.cards[i] && !r.voted.includes(i));
+    case 'tie': return any(i => i === r.order[0]);
+    case 'guess': return any(i => i === r.imp);
+  }
+  return false;
+}
+// One column on a phone, two on a laptop with room for them. The shared screen is always laid out as 1280 by 660 or more, and blown up to fit.
+function measure(tv, talk) {
+  const room = innerWidth - (talk && innerWidth >= 860 ? 380 : 0), two = !tv && WIDE.matches && room >= 880, root = document.documentElement.style;
+  column = tv ? 620 : two ? Math.min(520, (room - 84) / 2 + 36) : Math.min(520, room);
+  const zoom = tv ? Math.min(innerWidth / 1280, innerHeight / 660) : two ? Math.max(1, Math.min(1.5, talk ? room / 1100 : innerWidth / 1440, innerHeight / 780)) : 1;
+  root.setProperty('--page', `${column}px`); root.setProperty('--z', zoom.toFixed(3));
+  document.body.classList.toggle('two', two); document.body.classList.toggle('tv', !!tv);
+}
+const redo = () => { last = ''; render(); };
+WIDE.addEventListener('change', redo);
+let resized; addEventListener('resize', () => { clearTimeout(resized); resized = setTimeout(() => { if (WIDE.matches || document.body.classList.contains('tv')) redo(); }, 120); });
 let last = '';
 function render() {
-  const inGame = mode && V, seated = inGame && (mode === 'local' || mine().length), pub = seated && V.open && !aside();
+  const inGame = mode && V, tv = !!inGame && onTv(), seated = inGame && (mode === 'local' || mine().length || tv), pub = seated && V.open && !aside();
+  // Friends around one shared screen just talk, so the chat stays away.
+  const talk = pub || (seated && mode === 'room' && !tv && !V.screen && !aside() && !solo() && TALK.includes(V.phase));
+  measure(tv && !aside(), talk);
   // A new id means a new screen, which plays its entrance.
-  const at = seated && `s-${V.phase}-${V.round}-${['vote', 'reveal', 'fill'].includes(V.phase) ? holder ?? '' : ''}`, quick = seated && V.r?.outcome && !straight() ? 'quick' : '';
+  const at = seated && `s-${V.phase}-${V.round}-${['vote', 'reveal', 'fill'].includes(V.phase) ? holder ?? '' : tv && encore() ? 'encore' : ''}`, quick = seated && V.r?.outcome && !straight() ? 'quick' : '';
   let h;
   if (page === 'rules') h = bar() + rules();
   else if (page === 'lesson') h = bar() + lesson();
   else if (page === 'feedback') h = bar() + feedback();
   else if (pub) h = `${bar()}<main id="${at}" class="${quick}">${live[V.phase]()}</main>`;
-  else if (seated) h = `${bar()}<main id="${at}" class="${quick}">${screens[V.phase]()}</main>`;
+  else if (seated) h = `${bar()}<main id="${at}" class="${quick}">${(tv ? big : screens)[V.phase]()}</main>`;
   else if (page === 'host') h = bar() + hostForm();
   else if (page === 'gate') h = bar() + gate();
   else if (page === 'join' || inGame) h = bar() + joinForm();
   else h = home();
   h = (lost ? '<div class="bar" role="status">Koneksi putus. Nyambungin lagi…</div>' : '') + h;
-  const talk = pub || (seated && mode === 'room' && !aside() && !solo() && TALK.includes(V.phase));
+  document.title = !aside() && due(V) ? '● Giliran lo! Sopo Intel' : TITLE;
   document.body.classList.toggle('live', !!talk);
   document.body.classList.toggle('friends', !!talk && !pub);
   document.body.dataset.phase = talk ? V.phase : '';
@@ -812,6 +988,7 @@ function announce(small, big) {
 // Compare what we saw with what we see now, and play what happened.
 function cue(old, v) {
   if (!old || old.code !== v.code) return;
+  if (v.screen && !onTv()) { if (due(v) && !due(old)) sfx.turn(); return; }
   const count = x => x.players.filter(p => !p.gone).length, votes = x => Object.keys(x.pick?.votes || {}).length;
   const fresh = v.players.find(p => !p.gone && !P(p.id)), swapped = v.players.find(p => P(p.id) && P(p.id).color !== p.color);
   if (fresh) sfx.join(count(v), fresh.color); else if (count(v) < count(old)) sfx.gone(); else if (swapped) sfx.animal(swapped.color);
@@ -828,7 +1005,7 @@ function cue(old, v) {
       case 'guess': sfx.suspense(); soon(SUSPENSE, sfx.caught); break;
       case 'result': case 'over':
         if (voted) { sfx.suspense(); soon(SUSPENSE, end); } else end();
-        if (v.phase === 'over') soon((voted ? SUSPENSE : 0) + 1100, () => { sfx.win(); party(); });
+        if (v.phase === 'over') { const tv = onTv(); soon(tv ? ENCORE : (voted ? SUSPENSE : 0) + 1100, () => { if (tv) redo(); sfx.win(); party(); }); }
     }
   } else if (v.phase === 'clues' && v.r.lap > old.r.lap) { announce(`Putaran ${v.r.lap}`, 'Katanya tetap'); sfx.turn(); }
   else if (v.phase === 'clues' && v.r.clues.length > old.r.clues.length) mode === 'room' && myTurn(v) ? sfx.turn() : sfx.clue(v.r.clues.length);
@@ -845,7 +1022,7 @@ function cue(old, v) {
 
 /* ---------- moves ---------- */
 async function post(path, data) {
-  const down = 'Server gamenya nggak bisa dihubungi. Main di satu HP tetap bisa.';
+  const down = `Server gamenya nggak bisa dihubungi. Main di satu ${device()} tetap bisa.`;
   let r;
   try { r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, ...data }), signal: AbortSignal.timeout?.(35000) }); }
   catch { throw Object.assign(new Error(down), { net: true }); }
@@ -865,7 +1042,7 @@ function take(v) {
     if (v.phase !== V?.phase && (v.open ? v.phase === 'reveal' : !TALK.includes(v.phase))) $('msg').blur();
     cue(V, v);
     V = v;
-    if (v.r) recent = `${v.r.words && v.mode === 'custom' ? 'topik bikinan sendiri' : v.r.topic}, ${MODES[v.mode][0].toLowerCase()}, ${v.r.order.length} pemain, ronde ${v.round}, putaran ${v.r.lap}${v.r.from.length > 1 ? `, kata diganti ${v.r.from.length - 1}x` : ''}, ${mode === 'local' ? 'satu HP' : 'room'}`;
+    if (v.r) recent = `${v.r.words && v.mode === 'custom' ? 'topik bikinan sendiri' : v.r.topic}, ${MODES[v.mode][0].toLowerCase()}, ${v.r.order.length} pemain, ronde ${v.round}, putaran ${v.r.lap}${v.r.from.length > 1 ? `, kata diganti ${v.r.from.length - 1}x` : ''}, ${mode === 'local' ? `satu ${device()}` : V.screen ? 'layar bareng' : 'room'}`;
     ends = v.wait == null ? 0 : Date.now() + v.wait;
     render();
   }
@@ -884,6 +1061,7 @@ async function move(a) {
   try {
     if (mode === 'local') {
       act(game, 'local', a);
+      if (a.type === 'start') store.set('crew', game.players.map(p => p.name));
       count();
       store.set('local', game);
       take(view(game, 'local'));
@@ -894,7 +1072,7 @@ async function move(a) {
   } catch (e) { say(e.message, true); return false; }
 }
 function enter(v) {
-  mode = 'room'; code = v.code; V = null; page = teach(); peek = holder = null; heard = 0; pinned = true;
+  mode = 'room'; code = v.code; V = null; page = v.tv || watching ? 'home' : teach(); store.set('watch', watching ? code : null); peek = holder = null; heard = 0; pinned = true;
   muted.clear(); $('log').replaceChildren();
   store.set('room', code);
   try { history.replaceState(null, '', '#' + code); } catch {}
@@ -915,7 +1093,9 @@ async function poll(me) {
   }
 }
 function leave() {
-  run++; mode = V = game = code = null; page = 'home'; lost = false; sheet = peek = holder = null; ends = 0;
+  run++; mode = V = game = code = null; page = 'home'; lost = watching = false; store.set('watch', null);
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  sheet = peek = holder = null; ends = 0;
   for (const t of later) clearTimeout(t);
   later.clear();
   document.querySelectorAll('.confetti, .drop').forEach(e => e.remove());
@@ -942,6 +1122,18 @@ const ALIBI = [[0, 'Petok petok.'], [2, 'Moooo.'], [1, 'Saya domba biasa, Bang.'
 let alibi = 0, pokeT;
 const taps = {
   local: () => local(newGame('local')),
+  // The same people as last time, in one tap.
+  async crew() { for (const name of store.get('crew') || []) await move({ type: 'add', name }); },
+  async screen() { try { enter(await post('/api/create', { screen: true })); } catch (e) { say(e.message, true); } },
+  // Show a room that is already going, without joining it.
+  async watch() {
+    try {
+      const v = await post('/api/poll', { code: $('jcode').value.trim().toUpperCase(), rev: 0 });
+      if (v.open) throw new Error('Room publik nggak bisa ditampilin.');
+      watching = true; enter(v);
+    } catch (e) { say(e.message, true); }
+  },
+  full() { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); },
   resume: () => local(resume(store.get('local'))),
   host() { page = 'host'; render(); }, join() { page = 'join'; render(); },
   gate() {
@@ -1023,6 +1215,13 @@ document.addEventListener('click', e => {
   if (!QUIET.includes(k)) sfx.tap();
   taps[k](v, b);
 });
+// On a laptop: numbers choose, Enter or Space goes on.
+document.addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || $('sheet').open || /^(INPUT|TEXTAREA|BUTTON|A)$/.test(document.activeElement?.tagName)) return;
+  const b = /^[0-9]$/.test(e.key) ? document.querySelectorAll('main .pickme, main .board button')[(+e.key || 10) - 1]
+    : e.key === 'Enter' || e.key === ' ' ? document.querySelector('main .card.shut[data-u], main .foot .btn:not(:disabled)') : null;
+  if (b) { e.preventDefault(); b.click(); }
+});
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) taps.shut(); });
 $('sheet').addEventListener('close', () => { sheet = null; });
 
@@ -1055,7 +1254,8 @@ document.addEventListener('submit', async e => {
     if (f === 'join') {
       const n = $('jname').value, c = $('jcode').value.trim().toUpperCase();
       store.set('name', n);
-      if ((await post('/api/poll', { code: c, rev: 0 })).open) { code = c; taps.gate(); }
+      const v = await post('/api/poll', { code: c, rev: 0 });
+      if (v.open) { code = c; taps.gate(); } else if (v.tv) enter(v);
       else enter(await post('/api/act', { code: c, action: { type: 'add', name: n } }));
     }
   } catch (err) { say(err.message, true); }
@@ -1069,7 +1269,8 @@ if (invited || saved) {
   page = 'join'; render();
   // Already seated in this room (a refresh or a locked phone)? Go straight back in.
   post('/api/poll', { code, rev: 0 }).then(v => {
-    if (v.players.some(p => p.mine)) enter(v);
+    if (store.get('watch') === code && !v.open) watching = true;
+    if (v.players.some(p => p.mine) || v.tv || watching) enter(v);
     else if (v.open) { if (code === invited) taps.gate(); else leave(); }
   }).catch(e => { if (e.status === 404) { leave(); say(e.message, true); } });
 } else render();

@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { refuse, says, tidy, nickname } from './chat.js';
-import { TOPICS, PAIRS, CATS, MAX, LAPS, PROMPTS, CARD, ENOUGH, newGame, resume, act, view, leave, expire, present } from './public/engine.js';
+import { TOPICS, PAIRS, CATS, MIN, MAX, LAPS, PROMPTS, CARD, ENOUGH, newGame, resume, act, view, leave, expire, present } from './public/engine.js';
 import { FACTS } from './public/facts.js';
+import { SITE, PAGES, PAPER } from './pages.js';
 
 // The server writes feedback to a folder. Tests give it a throwaway one.
 const DATA = mkdtempSync(join(tmpdir(), 'sopointel-'));
@@ -187,7 +189,7 @@ test('rooms over http', async t => {
   assert.deepEqual(await file('/art.js'), [200, 'text/javascript; charset=utf-8']);
   assert.deepEqual(await file('/fonts/lettering.woff2'), [200, 'font/woff2']);
   assert.deepEqual(await file('/share.jpg'), [200, 'image/jpeg']);
-  for (const path of ['/server.js', '/blocklist.txt', '/../server.js', '/%2e%2e/server.js', '/fonts/', '/fonts', '/data/key.txt', '/key.txt', '/feedback.jsonl']) assert.equal((await file(path))[0], 404, path);
+  for (const path of ['/server.js', '/pages.js', '/blocklist.txt', '/../server.js', '/%2e%2e/server.js', '/fonts/', '/fonts', '/data/key.txt', '/key.txt', '/feedback.jsonl']) assert.equal((await file(path))[0], 404, path);
 
   const room = await post('create', { token: A, name: 'Ana' });
   const waiting = post('poll', { token: A, code: room.code, rev: room.rev });
@@ -764,4 +766,135 @@ test('homemade cards: the same card again brings another word, and leaving never
   let h = homemade(4); for (const p of present(h).slice(0, 3)) act(h, p.client, { type: 'put', id: p.id, text: [1, 2, 3, 4].map(i => `${p.id}x${i}`).join() });
   leave(h, 4); assert.equal(h.phase, 'reveal'); h = homemade(3); leave(h, 3); assert.equal(h.phase, 'lobby');
   h = table(3); act(h, 'p1', { type: 'mode', mode: 'custom' }); act(h, 'p1', { type: 'start', same: true }); assert.equal(h.phase, 'fill', 'no card yet, so make one');
+});
+
+test('whoever comes in halfway watches the round, and plays the next one', () => {
+  const g = table(3); act(g, 'p1', { type: 'start' });
+  act(g, 'p4', { type: 'add', name: 'Telat' });
+  assert.deepEqual(view(g, 'p4').r.cards, {}, 'no card'); assert.ok(!g.r.order.includes(4)); assert.equal(g.r.order.length, 3);
+  lookAll(g); clueAll(g); act(g, 'p1', { type: 'vote-open' });
+  assert.throws(() => act(g, 'p4', { type: 'vote', id: 4, for: 1 }), /ronde berikutnya/);
+  voteAll(g, g.r.order.find(i => i !== g.r.imp));
+  assert.equal(g.players[3].score, 0, 'and no points');
+  act(g, 'p1', { type: 'start' }); assert.ok(g.r.order.includes(4)); assert.ok(view(g, 'p4').r.cards[4]);
+  // Halfway through a vote or a card everyone writes, there is still a place.
+  let h = table(3, 'vote'); act(h, 'p1', { type: 'start' }); act(h, 'p4', { type: 'add', name: 'Telat' }); act(h, 'p4', { type: 'pick', n: 0 }); assert.equal(h.phase, 'pick');
+  h = homemade(3); act(h, 'p4', { type: 'add', name: 'Telat' }); assert.equal(h.phase, 'fill'); fillAll(h); assert.equal(h.phase, 'reveal'); assert.equal(h.r.order.length, 4);
+});
+
+test('the host can go on without someone whose phone is gone, and they can come back', () => {
+  const g = table(5); act(g, 'p1', { type: 'start' }); lookAll(g);
+  while (turnOf(g) === g.r.imp || turnOf(g) === 1) act(g, owner(g, turnOf(g)), { type: 'clue', id: turnOf(g), word: 'x' });
+  const lost = turnOf(g), phone = owner(g, lost), name = g.players.find(p => p.id === lost).name;
+  assert.throws(() => act(g, 'p' + (lost === 2 ? 3 : 2), { type: 'drop', id: lost }), /host/); assert.throws(() => act(g, 'p1', { type: 'drop', id: 1 }), /pemain lain/); assert.throws(() => act(g, 'p1', { type: 'drop', id: 99 }), /pemain lain/);
+  act(g, 'p1', { type: 'drop', id: lost });
+  assert.equal(g.phase, 'clues'); assert.notEqual(turnOf(g), lost, 'the next one is up'); assert.equal(present(g).length, 4);
+  const had = g.players.find(p => p.id === lost).score = 1;
+  assert.throws(() => act(g, 'other', { type: 'add', name }), /udah dipakai/, 'nobody else can take the name');
+  act(g, phone, { type: 'add', name: name.toUpperCase() });
+  assert.equal(g.players.length, 5); assert.equal(present(g).find(p => p.id === lost).score, had, 'same seat, same points');
+  // Without the intel there is nothing left to find.
+  const h = table(4); do { act(h, 'p1', { type: 'start' }); if (h.r.imp === 1) act(h, 'p1', { type: 'lobby' }); } while (h.phase === 'lobby');
+  act(h, 'p1', { type: 'drop', id: h.r.imp }); assert.equal(h.r.outcome, 'void'); assert.ok(h.players.every(p => !p.score));
+});
+
+test('the prizes at the end: only what stands out, and a new game starts without them', () => {
+  const g = table(5), count = { sharp: {}, blamed: {}, slick: {} }, plus = (kind, id) => { count[kind][id] = (count[kind][id] || 0) + 1; }; act(g, 'p1', { type: 'start' });
+  for (let i = 0; g.phase !== 'over'; i++) {   // everyone always blames whoever came first, or second if they are first
+    if (i) act(g, 'p1', { type: 'start' });
+    lookAll(g); clueAll(g); act(g, 'p1', { type: 'vote-open' });
+    assert.equal(view(g, 'p1').awards, undefined, 'not before the end');
+    for (const id of g.r.order) { const on = id === 1 ? 2 : 1; if (on === g.r.imp) plus('sharp', id); else plus('blamed', on); act(g, owner(g, id), { type: 'vote', id, for: on }); }
+    while (g.phase === 'guess') act(g, owner(g, g.r.imp), { type: 'guess', word: [...Array(16).keys()].find(w => !g.r.secrets.includes(w) && !g.r.guesses.includes(w)) });
+    if (g.r.outcome === 'escaped') plus('slick', g.r.imp);
+  }
+  const got = Object.fromEntries(view(g, 'p3').awards.map(a => [a.kind, a]));
+  for (const [kind, least] of [['sharp', 2], ['blamed', 2], ['slick', 1]]) {   // the same sums, made here
+    const n = Math.max(0, ...Object.values(count[kind])), ids = Object.keys(count[kind]).filter(id => count[kind][id] === n).map(Number);
+    assert.deepEqual(got[kind], n >= least && ids.length <= 2 ? { kind, n, ids } : undefined, kind);
+  }
+  assert.ok(!got.slick?.ids.includes(1), 'nobody slips away with four votes against them');
+  act(g, 'p1', { type: 'again' }); assert.ok(g.players.every(p => !p.deeds && !p.score)); assert.equal(view(g, 'p1').awards, undefined);
+});
+
+test('a shared screen: no seat, no secrets, and it can run the game', async t => {
+  const port = 3993, dir = mkdtempSync(join(tmpdir(), 'sopointel-tv-')), s = spawn(process.execPath, ['server.js'], { env: env({ PORT: port, DATA: dir }) });
+  t.after(() => { s.kill(); rmSync(dir, { recursive: true, force: true }); });
+  await new Promise(r => s.stdout.once('data', r));
+  const post = async (path, d) => { const r = await fetch(`http://127.0.0.1:${port}/api/${path}`, { method: 'POST', body: JSON.stringify(d) }); return { status: r.status, ...await r.json() }; };
+  const TV = 'e'.repeat(32), T = ['a', 'b', 'c', 'd'].map(c => c.repeat(32)), open = await post('create', { token: TV, screen: true }), { code } = open;
+  assert.equal(open.status, 200); assert.deepEqual(open.players, []); assert.ok(open.tv && open.screen && open.host);
+  const move = (token, action) => post('act', { token, code, action }), look = token => post('poll', { token, code, rev: 0 });
+  assert.equal((await move(TV, { type: 'start' })).status, 409, 'not without players');
+  for (const [i, name] of ['Ana', 'Budi', 'Citra', 'Dedi'].entries()) await move(T[i], { type: 'add', name });
+  let v = await look(T[0]); assert.ok(v.host && v.screen && !v.tv, 'the first phone is the host too'); assert.ok(!(await look(T[1])).host);
+  assert.equal((await move(T[1], { type: 'choose', by: 'random' })).status, 409); assert.equal((await move(TV, { type: 'choose', by: 'vote' })).status, 200);
+  v = await move(TV, { type: 'start' }); assert.equal(v.phase, 'pick'); assert.equal((await move(TV, { type: 'pick', n: 0 })).status, 409, 'it has no vote');
+  assert.equal((await move(TV, { type: 'redraw' })).status, 200, 'but it can ask for other topics');
+  v = await move(TV, { type: 'pick-close' }); assert.equal(v.phase, 'reveal');
+  // Nothing on the big screen gives anybody away, from the deal to the vote.
+  const clean = v => { assert.deepEqual(v.r.cards, {}); for (const k of ['imp', 'secrets', 'secret', 'answers', 'decoys', 'votes', 'by']) assert.equal(v.r[k], undefined, k); assert.ok(!T.some(x => JSON.stringify(v).includes(x))); };
+  clean(v); for (const [i, id] of [1, 2, 3, 4].entries()) assert.equal((await move(T[i], { type: 'seen', id })).status, 200);
+  assert.equal((await move(TV, { type: 'seen', id: 1 })).status, 409, 'and it can’t play for anyone');
+  for (v = await look(TV); v.phase === 'clues'; v = await look(TV)) { clean(v); await move(T[v.r.turn - 1], { type: 'clue', id: v.r.turn, word: 'hm' }); }
+  clean(v); v = await move(TV, { type: 'vote-open' }); for (const i of [0, 1, 2]) await move(T[i], { type: 'vote', id: i + 1, for: i ? 1 : 2 }); v = await look(TV); clean(v); assert.deepEqual([...v.r.voted].sort(), [1, 2, 3]);
+  await move(T[3], { type: 'vote', id: 4, for: 1 }); v = await look(TV);
+  if (v.phase === 'guess') for (let w = 0; (v = await look(TV)).phase === 'guess'; w++) await move(T[v.r.imp - 1], { type: 'guess', word: w });
+  assert.ok(v.r.outcome); assert.equal((await move(TV, { type: 'start' })).status, 200);
+  // Another laptop may look in as well, and sees no more than the first.
+  v = await look('f'.repeat(32)); assert.ok(!v.tv && !v.host); if (v.r) clean(v);
+  const key = readFileSync(join(dir, 'key.txt'), 'utf8').trim(), [d] = Object.values((await post('masukan', { key })).days); assert.deepEqual(d.rounds, { screen: 1 }); assert.deepEqual(d.games, { screen: 1 });
+  // Everybody out? The next phone in is the host.
+  await move(TV, { type: 'lobby' }); for (const [i, id] of [1, 2, 3, 4].entries()) await move(T[i], { type: 'remove', id }); await move(T[2], { type: 'add', name: 'Citra' }); assert.ok((await look(T[2])).host);
+});
+
+test('the code on the big screen leads to the room', async () => {
+  const { dots, qr } = await import('./public/qr.js'), rows = dots('https://sopointel.akmalariq.dev/#ABCD');
+  assert.equal(createHash('sha256').update(rows.map(r => r.join('')).join('')).digest('hex'), '7e7a0067fe28e1c715d9846399d68436641d3c7f814c31252a024661a57ca5cb');
+  assert.match(qr('https://sopointel.akmalariq.dev/#ABCD', 'Kode <QR>'), /^<svg[^>]*role="img"/); assert.notDeepEqual(dots('https://sopointel.akmalariq.dev/#ABCE'), rows);
+});
+
+test('the pages to read: true numbers, links that lead somewhere, and nothing that spoils the game', async t => {
+  const port = 3990, s = spawn(process.execPath, ['server.js'], { env: env({ PORT: port }) });
+  t.after(() => s.kill());
+  await new Promise(r => s.stdout.once('data', r));
+  const seen = new Map(), get = async path => {
+    if (!seen.has(path)) { const r = await fetch(`http://127.0.0.1:${port}${path}`, { redirect: 'manual' }); seen.set(path, { status: r.status, type: r.headers.get('content-type'), to: r.headers.get('location'), text: await r.text() }); }
+    return seen.get(path);
+  };
+  // The sitemap names every page to read and nothing else, and robots.txt says where it is.
+  const map = await get('/sitemap.xml'), listed = [...map.text.matchAll(/<loc>([^<]+)<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)].map(m => m[1]);
+  assert.equal(map.type, 'application/xml; charset=utf-8'); assert.deepEqual(listed, ['/', ...Object.keys(PAGES)].map(p => SITE + p));
+  assert.ok((await get('/robots.txt')).text.includes(`Sitemap: ${SITE}/sitemap.xml`));
+  assert.match((await get('/masukan')).text, /<meta name="robots" content="noindex/, 'the private page stays out of it');
+
+  const titles = [];
+  for (const url of listed) {
+    const path = url.slice(SITE.length), { status, type, text } = await get(path), one = re => { const m = [...text.matchAll(re)]; assert.equal(m.length, 1, `${path} ${re}`); return m[0][1]; };
+    assert.equal(status, 200); assert.equal(type, 'text/html; charset=utf-8');
+    const title = one(/<title>([^<]+)<\/title>/g), about = one(/<meta name="description" content="([^"]+)"/g);
+    assert.ok(title.length <= 65 && about.length >= 90 && about.length <= 170, `${path}: ${title.length}, ${about.length}`); titles.push(title);
+    assert.equal(one(/<link rel="canonical" href="([^"]+)"/g), url);
+    for (const [, json] of text.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)) assert.equal(JSON.parse(json)['@context'], 'https://schema.org');
+    for (const [, to] of text.matchAll(/ href="(\/[^"]*)"/g)) assert.equal((await get(to)).status, 200, `${path} to ${to}`);
+    if (path === '/') continue;
+    one(/<h1[^>]*>([^<]+)</g); assert.ok(!/undefined|NaN|\[object|%other%/.test(text), path); assert.ok(text.includes('url("data:image/svg'), 'the lights are still found in index.html');
+    for (const [, id] of text.matchAll(/ href="#([^"]+)"/g)) assert.equal(text.split(` id="${id}"`).length, 2, id);
+    assert.deepEqual([(await get(path + '/')).status, (await get(path + '/')).to], [301, path]);
+  }
+  assert.equal(new Set(titles).size, 3);
+
+  // The first page says what this is before any script has run, with the real numbers.
+  const first = (await get('/')).text, still = first.slice(first.indexOf('<div id="app">'), first.indexOf('<script type="module">'));
+  for (const p of Object.keys(PAGES)) assert.ok(still.includes(` href="${p}"`), p);
+  for (const [, n] of first.matchAll(/(\d+) topik/g)) assert.equal(+n, TOPICS.length);
+  for (const [, a, b] of first.matchAll(/(\d+) sampai (\d+) orang/g)) assert.deepEqual([+a, +b], [MIN, MAX]);
+
+  // Every word is on the list. The pairs are other ones than in the game, so nobody can look up their opponent's word.
+  const list = (await get('/kata-impostor')).text, plain = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), both = ws => ws.map(w => w.toLowerCase()).sort().join('/'), secret = new Set(PAIRS.map(p => both(p.words)));
+  for (const x of TOPICS) for (const i of [0, 4, 8, 12]) assert.ok(list.includes(`<li>${x.words.slice(i, i + 4).map(plain).join(', ')}</li>`), x.name);
+  assert.deepEqual(Object.keys(PAPER).sort(), Object.keys(CATS).sort());
+  const paper = Object.values(PAPER).flat(); assert.equal(new Set(paper.map(both)).size, paper.length, 'no pair twice');
+  for (const p of paper) assert.ok(p.length === 2 && p[0] !== p[1] && !secret.has(both(p)), p.join());
+  assert.ok(list.includes(`>${paper.length} pasangan kata undercover<`));
 });

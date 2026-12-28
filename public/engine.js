@@ -138,8 +138,9 @@ const clean = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, '').tr
 const EDITION = 4;
 
 // An open game is a public room: it has no host, and the server moves it along on a clock.
-export const newGame = (host, open = false) => ({
-  edition: EDITION, host, open, rev: 1, phase: 'lobby', mode: 'classic', cats: [], choose: 'vote', players: [], nextId: 1, round: 0,
+// A screen is a laptop or TV everyone looks at. It holds no player, never sees a card, and can do what the host can.
+export const newGame = (host, open = false, screen = null) => ({
+  edition: EDITION, host, open, screen, rev: 1, phase: 'lobby', mode: 'classic', cats: [], choose: 'vote', players: [], nextId: 1, round: 0,
   used: [], usedPairs: [], dealer: null, pick: null, fill: null, card: null, r: null,
 });
 
@@ -301,6 +302,7 @@ function swapWord(g) {
 function finish(g, outcome) {
   const r = g.r;
   r.outcome = outcome;
+  if (outcome !== 'void') remember(g, outcome);
   for (const p of g.players) {
     if (outcome === 'void' || p.gone || !r.order.includes(p.id)) continue;
     const isImp = p.id === r.imp;
@@ -310,6 +312,24 @@ function finish(g, outcome) {
   }
   g.dealer = r.imp;
   g.phase = present(g).some(p => p.score >= TARGET) ? 'over' : 'result';
+}
+
+// What a whole game says about people: who sees through the intel, who gets blamed for nothing, and who keeps slipping away.
+const DEEDS = { sharp: 2, blamed: 2, slick: 1 };   // how often it takes to be worth a mention
+const noted = p => p.deeds ??= { sharp: 0, blamed: 0, slick: 0 };
+function remember(g, outcome) {
+  const r = g.r, at = id => g.players.find(p => p.id === Number(id));
+  for (const [id, target] of Object.entries(r.votes)) {
+    if (target === r.imp) { if (at(id)) noted(at(id)).sharp++; } else if (at(target)) noted(at(target)).blamed++;
+  }
+  if (outcome === 'escaped' && at(r.imp)) noted(at(r.imp)).slick++;
+}
+// One name for each, two if they share it. More than that is nothing special.
+export function awards(g) {
+  return Object.entries(DEEDS).flatMap(([kind, least]) => {
+    const n = Math.max(0, ...present(g).map(p => noted(p)[kind])), ids = present(g).filter(p => noted(p)[kind] === n).map(p => p.id);
+    return n >= least && ids.length <= 2 ? [{ kind, n, ids }] : [];
+  });
 }
 
 function accuse(g, id) {
@@ -381,7 +401,7 @@ export function expire(g) {
     case 'tie': idle.push(r.order[0]); finish(g, 'escaped'); break;
     case 'guess': idle.push(r.imp); finish(g, 'caught'); break;
     default: // Waiting, or between rounds: go again if enough people are here.
-      if (g.phase === 'over') for (const p of g.players) p.score = 0;
+      if (g.phase === 'over') for (const p of g.players) { p.score = 0; delete p.deeds; }
       if (present(g).length < MIN) { g.players = present(g); g.phase = 'lobby'; g.r = null; break; }
       g.mode = g.round % 2 ? 'blind' : 'classic';
       start(g);
@@ -392,14 +412,14 @@ export function expire(g) {
 }
 
 export function act(g, client, a) {
-  const r = g.r, isHost = client === g.host;
+  const r = g.r, isHost = client === g.host || (!!g.screen && client === g.screen);
   const host = () => isHost || fail('Cuma host yang bisa.');
   const phase = (...p) => p.includes(g.phase) || fail('Gamenya udah lanjut.');
   const mine = id => {
     const p = present(g).find(p => p.id === id);
     return p && p.client === client ? p : fail('Pemain itu bukan di HP ini.');
   };
-  // For moves in a round. People who arrive mid-round watch until the next one.
+  // For moves in a round. People who arrive in the middle of one watch until the next.
   const seat = id => {
     const p = mine(id);
     if (!r.order.includes(id)) fail('Lo ikut mulai ronde berikutnya.');
@@ -407,20 +427,25 @@ export function act(g, client, a) {
   };
   switch (a?.type) {
     case 'add': {
-      if (!g.open && !['lobby', 'result', 'over'].includes(g.phase)) fail('Lagi main. Masuknya nanti, pas rondenya selesai.');
+      // Dropped while their phone was gone? The same phone gets the same seat back.
+      const back = !g.open && g.players.find(p => p.gone && p.client === client && p.name.toLowerCase() === clean(a.name, 14).toLowerCase());
+      if (back && present(g).length < MAX) { delete back.gone; break; }
       if (present(g).length >= MAX) fail(`Udah penuh, maksimal ${MAX} pemain.`);
       const name = clean(a.name, g.open ? 24 : 14) || fail('Isi namanya dulu.');
       if (g.players.some(p => p.name.toLowerCase() === name.toLowerCase())) fail('Namanya udah dipakai. Ganti yang lain.');
       g.players.push({ id: g.nextId++, name, client, score: 0, color: freeColors(g)[0] ?? g.nextId % MAX });
+      if (!g.open) g.host ??= client;   // a shared screen waits for its first player
       break;
     }
     case 'remove': {
       phase('lobby');
       if (!isHost) mine(a.id);
       g.players = g.players.filter(p => p.id !== a.id);
-      if (g.players.length && !g.players.some(p => p.client === g.host)) g.host = g.players[0].client;
+      if (g.players.length ? !g.players.some(p => p.client === g.host) : g.screen) g.host = g.players[0]?.client ?? null;
       break;
     }
+    // Go on without someone whose phone is gone. If they were the intel, the round is off.
+    case 'drop': host(); phase('pick', 'fill', 'reveal', 'clues', 'discuss', 'vote', 'tie', 'guess'); present(g).some(p => p.id === a.id && p.client !== client) || fail('Pilih pemain lain.'); leave(g, a.id); return;
     // Swap a player's character for the next one nobody is using.
     case 'skin': {
       phase('lobby');
@@ -457,7 +482,7 @@ export function act(g, client, a) {
     case 'redraw': {
       phase('pick');
       const own = present(g).filter(p => p.client === client);
-      if (!own.length || !canRedraw(g)) fail('Topiknya nggak bisa dikocok lagi.');
+      if (!own.length && !isHost || !canRedraw(g)) fail('Topiknya nggak bisa dikocok lagi.');
       for (const p of own) { g.pick.votes[p.id] = -1; p.idle = 0; }
       if (isHost) redraw(g); else settle(g);
       break;
@@ -507,7 +532,7 @@ export function act(g, client, a) {
       break;
     }
     case 'lobby': host(); g.phase = 'lobby'; g.r = null; g.pick = g.fill = null; break;
-    case 'again': host(); phase('over'); g.players.forEach(p => { p.score = 0; }); g.phase = 'lobby'; g.r = null; g.round = 0; break;
+    case 'again': host(); phase('over'); g.players.forEach(p => { p.score = 0; delete p.deeds; }); g.phase = 'lobby'; g.r = null; g.round = 0; break;
     default: fail('Langkahnya nggak dikenal.');
   }
   g.rev++;
@@ -517,7 +542,8 @@ export function act(g, client, a) {
 export function view(g, client, online = () => true) {
   const r = g.r, done = isDone(g);
   const v = {
-    rev: g.rev, phase: g.phase, open: !!g.open, mode: g.mode, cats: g.cats, choose: g.choose, round: g.round, host: client === g.host,
+    rev: g.rev, phase: g.phase, open: !!g.open, mode: g.mode, cats: g.cats, choose: g.choose, round: g.round,
+    host: client === g.host || (!!g.screen && client === g.screen), screen: !!g.screen, tv: !!g.screen && client === g.screen,
     players: g.players.map(p => ({ id: p.id, name: p.name, score: p.score, color: p.color, mine: p.client === client && !p.gone, host: p.client === g.host, gone: !!p.gone, online: !p.gone && online(p.client) })),
   };
   if (g.pick) v.pick = {
@@ -541,5 +567,6 @@ export function view(g, client, online = () => true) {
   };
   if (g.phase === 'guess' || done) v.r.imp = r.imp;
   if (done) Object.assign(v.r, { ...(r.words && { by: r.secrets.map(s => r.by[s]) }), answers: held(r), decoys: r.blind ? held(r, true) : [], votes: r.votes, outcome: r.outcome, points: r.points });
+  if (g.phase === 'over') v.awards = awards(g);
   return v;
 }

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sopointel.akmalariq.dev/sitemap.xml

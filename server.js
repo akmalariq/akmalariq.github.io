@@ -1,12 +1,13 @@
 // Sopo Intel server: static files plus rooms held in memory. No dependencies, Node 20+.
 import { createServer } from 'node:http';
-import { readFileSync, readdirSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, writeFileSync, renameSync, statSync } from 'node:fs';
 import { appendFile, readFile, stat } from 'node:fs/promises';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { newGame, act, view, leave, expire, present, MIN, MAX, CATS, TOPICS, PAIRS } from './public/engine.js';
 import { nickname, tidy, refuse, says } from './chat.js';
+import { pages } from './pages.js';
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC = process.env.PUBLIC === 'on';      // rooms with strangers
@@ -33,6 +34,8 @@ for (const f of readdirSync(root, { recursive: true })) {
 }
 FILES.set('/', FILES.get('/index.html'));
 FILES.set('/masukan', FILES.get('/masukan.html'));
+// The rules and the list of words, written from the game's own tables, and the sitemap that names them.
+for (const [path, f] of pages(new Date(Math.max(...['pages.js', 'public/index.html', 'public/engine.js'].map(f => statSync(new URL(f, import.meta.url)).mtimeMs))).toISOString().slice(0, 10))) FILES.set(path, f);
 // The page offers rooms with strangers only when they are switched on.
 if (PUBLIC) FILES.get('/').body = String(FILES.get('/').body).replace('<html lang="id">', '<html lang="id" data-public>');
 const HEADERS = {
@@ -97,7 +100,7 @@ function change(room, fn) {
   if (!g.round) room.begun = false;
   if (g.r?.outcome && room.counted !== g.r) {
     room.counted = g.r;
-    if (tally({ where: g.open ? 'public' : 'room', players: g.r.order.length, mode: g.mode, topic: view(g, '').r.topic, outcome: g.r.outcome, first: !room.begun })) room.begun = true;
+    if (tally({ where: g.open ? 'public' : g.screen ? 'screen' : 'room', players: g.r.order.length, mode: g.mode, topic: view(g, '').r.topic, outcome: g.r.outcome, first: !room.begun })) room.begun = true;
   }
   if (g.open) { narrate(room, was); schedule(room); }
   else if (g.r && g.round !== was.round) tell(room, `Ronde ${g.round}`);
@@ -270,7 +273,7 @@ function save() {
 }
 // One finished round. Only values from these lists are ever kept. Rounds that broke off are not counted.
 function tally({ where, players, mode, topic, outcome, first }) {
-  if (!['phone', 'room', 'public'].includes(where) || !['classic', 'blind', 'custom'].includes(mode) || !['escaped', 'stolen', 'caught'].includes(outcome)
+  if (!['phone', 'room', 'screen', 'public'].includes(where) || !['classic', 'blind', 'custom'].includes(mode) || !['escaped', 'stolen', 'caught'].includes(outcome)
     || !Number.isInteger(players) || players < MIN || players > MAX || (mode === 'classic' && !NAMES.has(topic))) return false;
   const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
   const d = days[day] ??= { games: {}, rounds: {}, players: {}, modes: {}, outcomes: {}, topics: {} }, add = (part, key) => { d[part][key] = (d[part][key] || 0) + 1; };
@@ -322,8 +325,9 @@ async function api(path, req, res) {
 
   if (path === '/api/create') {
     if (limited(ip, 'create', 30)) no('Kebanyakan bikin room dari sini. Coba lagi sepuluh menit lagi.', 429);
-    const game = newGame(client);
-    act(game, client, { type: 'add', name: q.name });
+    // A shared screen opens a room without sitting in it. The first phone to join is the host.
+    const game = q.screen === true ? newGame(null, false, client) : newGame(client);
+    if (!game.screen) act(game, client, { type: 'add', name: q.name });
     const room = openRoom(game);
     room.seen.set(client, Date.now());
     return send(res, 200, show(room, client));
@@ -340,7 +344,7 @@ async function api(path, req, res) {
     if (limited(ip, 'code', 60)) no('Kebanyakan salah kode. Coba lagi sepuluh menit lagi.', 429);
     no('Nggak ada room dengan kode itu. Mungkin udah tutup.', 404);
   }
-  const here = () => { if (seated(room, client)) room.seen.set(client, Date.now()); };
+  const here = () => { if (seated(room, client) || client === room.game.screen) room.seen.set(client, Date.now()); };
 
   if (path === '/api/act') {
     if (q.action?.type === 'chat') chat(room, client, q.action);
@@ -402,6 +406,7 @@ const server = createServer((req, res) => {
   }
   if (path === '/health') return send(res, 200, { ok: true, rooms: rooms.size });
   const f = (req.method === 'GET' || req.method === 'HEAD') && FILES.get(path);
+  if (!f && path !== '/' && FILES.has(path.replace(/\/$/, ''))) return void res.writeHead(301, { ...HEADERS, location: path.slice(0, -1) }).end();
   if (!f) return send(res, 404, { error: 'Nggak ketemu.' });
   res.writeHead(200, { ...HEADERS, 'content-type': f.type, 'cache-control': f.cache });
   res.end(req.method === 'HEAD' ? undefined : f.body);
