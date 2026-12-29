@@ -93,30 +93,13 @@ signal the automated deploy uses to skip a rebuild.
 
 ### Automated publishing
 
-`.github/workflows/publish.yml` runs four times a day and redeploys **only** when
-`publish-due` finds a post whose date has arrived but which is not yet on the live
-site. On a quiet day it does nothing.
-
-To enable it, add two repository secrets under **Settings → Secrets and variables
-→ Actions**:
-
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
-
-Until those exist the workflow builds but its deploy step will fail, so add them
-before relying on it.
+`.github/workflows/publish.yml` runs four times a day and publishes a post whose date has
+come, **if** that post is part of the last release the owner approved. Merging alone never
+publishes a post. See [`docs/RELEASING.md`](../docs/RELEASING.md).
 
 ## Deploy
 
-The blog ships inside the `portfolio` Worker. Two options:
-
-- **Manual:** `bun run build` here, then `npm run deploy` from the repo root.
-- **Automated (preferred):** the scheduled workflow above, which handles posts
-  whose date has arrived. For everything else — a fix, a redesign — deploy by
-  hand with `npm run deploy`.
-- **Cloudflare Workers Builds:** build command `npm run build`, deploy command
-  `npx wrangler deploy`, run from the repo root. The output `blog/` is gitignored and
-  regenerated on every build.
+Through the `release` workflow, after the owner's approval. Same document.
 
 `.assetsignore` in the repo root keeps the source (`blog-src/`, `node_modules`, configs)
 and Astro internals out of the uploaded assets.

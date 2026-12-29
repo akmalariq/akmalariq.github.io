@@ -24,7 +24,9 @@ npm run check:structure   # structural checks — run this first, it catches dri
 npm run build:site        # assemble dist/ from the HTML + blog output (no blog rebuild)
 npm run build:blog        # sync tokens, then Astro build -> blog/
 npm run build             # check:structure && build:blog && build:site
-npm run deploy            # build, then wrangler pages deploy dist --project-name akmalariq --branch main
+npm test                  # tests of the release approval rules
+npm run check:dist        # links, metadata and sitemaps of the built site
+npm run deploy            # emergencies only: skips the approval, needs the owner's yes
 npm run sync:tokens       # regenerate the blog's token copy from css/tokens.css
 ```
 
@@ -37,6 +39,15 @@ layout changes** — the blog is a separate build and will otherwise serve stale
 tokens.
 
 Always prefix shell commands with `rtk` (see the parent `projects/AGENTS.md`).
+
+---
+
+## Changes and releases
+
+Work on a branch and open a pull request. Merging does not deploy: the owner approves an
+exact commit (`docs/RELEASING.md`). Do not deploy, do not approve releases, and keep
+changes to `.github/` or `scripts/approved-release.mjs` in a pull request of their own.
+`blog-src/src/content/blog/` posts with a date that has passed go live with the next release.
 
 ---
 
@@ -166,7 +177,7 @@ blog-src/             Astro blog (outputs to ../blog, gitignored)
 ```bash
 npm run check:structure   # must print "Structure is intact."
 npm run build
-npx wrangler pages deploy dist --project-name akmalariq --branch main
+npm run check:dist
 ```
 
 ### What the checker enforces

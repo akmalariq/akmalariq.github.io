@@ -1,0 +1,51 @@
+name: ci
+
+# Tests every pull request and every commit on main. Holds no secrets and cannot
+# deploy anything.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: blog-src/package-lock.json
+
+      # A merged change to these files changes what can reach production, so it
+      # deserves a closer look than a new article.
+      - name: Point out changes to the release rules
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE...HEAD" -- .github scripts/approved-release.mjs functions wrangler.jsonc package.json blog-src/package.json blog-src/package-lock.json)
+          if [ -n "$changed" ]; then
+            echo "::warning title=Release rules or server code changed::Read these closely before merging: $(echo $changed)"
+          fi
+
+      - run: npm test
+      # Structure, guide prices, the Astro blog and the complete site.
+      - run: npm run build
+      - run: npm run check:dist
+      - name: Cloudflare Functions compile
+        run: npx --yes wrangler@4.177.0 pages functions build --outdir "$RUNNER_TEMP/functions"

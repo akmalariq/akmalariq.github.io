@@ -1,13 +1,12 @@
 name: publish
 
 # A scheduled post goes live on its own date (Astro withholds anything whose
-# pubDate has not arrived — see blog-src/src/lib/posts.ts). All this workflow
-# does is make sure something rebuilds the site on the day, so a post never has
-# to be remembered and flipped by hand.
+# pubDate has not arrived, see blog-src/src/lib/posts.ts). This job rebuilds the
+# site on the day, so a post never has to be remembered.
 #
-# It redeploys only when the repo and the live sitemap actually disagree. On a
-# quiet day the check reports "nothing due" and the job ends without touching
-# production.
+# It builds the commit of the last release the owner approved, never the newest
+# commit on main. A post that was merged but not released stays offline, whatever
+# its date. Without an approved release it does nothing.
 
 on:
   schedule:
@@ -18,44 +17,72 @@ on:
     - cron: "0 12 * * *"
     - cron: "0 18 * * *"
   workflow_dispatch:
-    inputs:
-      force:
-        description: "Deploy even if no blog post is due (use after a non-blog change)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
+  actions: read
 
-# Never let two deploys race for the same production alias.
 concurrency:
-  group: publish-production
+  group: publish
   cancel-in-progress: false
 
 jobs:
   publish:
+    # A manual run from a branch must not use the branch's version of this file.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: scheduled-publish
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { path: tools, fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 24 }
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+      - name: Find the last approved release
+        id: approved
+        run: node tools/scripts/approved-release.mjs latest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
-      # Needs no dependencies — it reads frontmatter and the live sitemap.
-      - name: Check whether a post is due
+      - name: It must still be part of main
+        if: steps.approved.outputs.sha != ''
+        env:
+          SHA: ${{ steps.approved.outputs.sha }}
+        run: git -C tools merge-base --is-ancestor "$SHA" HEAD
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.approved.outputs.sha != ''
+        with: { path: site, ref: "${{ steps.approved.outputs.sha }}", persist-credentials: false }
+
+      - name: Check whether an approved post is due
         id: due
-        run: node scripts/publish-due.mjs
+        if: steps.approved.outputs.sha != ''
+        run: node site/scripts/publish-due.mjs
 
-      # `npm run build` runs check:structure first, so a build that would break
-      # the design system fails here instead of shipping.
-      - name: Build
-        if: steps.due.outputs.due == 'true' || inputs.force
-        run: npm run build
+      - name: Build and check
+        if: steps.due.outputs.due == 'true'
+        run: |
+          (cd site && npm run build)
+          node tools/scripts/check-dist.mjs "$PWD/site/dist"
+          node tools/scripts/check-live.mjs before "$PWD/site/dist"
+
+      # A release may have started while this was building. It wins.
+      - name: Still the last approved release
+        id: still
+        if: steps.due.outputs.due == 'true'
+        run: node tools/scripts/approved-release.mjs latest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Deploy to Cloudflare Pages
-        if: steps.due.outputs.due == 'true' || inputs.force
+        if: steps.due.outputs.due == 'true' && steps.still.outputs.sha == steps.approved.outputs.sha
+        working-directory: site
         env:
+          SHA: ${{ steps.approved.outputs.sha }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler pages deploy dist --project-name akmalariq --branch main
+        run: |
+          npx --yes wrangler@4.177.0 pages deploy dist --project-name akmalariq --branch main --commit-hash "$SHA" --commit-message "Scheduled post, release $SHA"
+          node ../tools/scripts/check-live.mjs after "$PWD/dist"
+          echo "Published the due posts of approved release \`$SHA\`." >> "$GITHUB_STEP_SUMMARY"

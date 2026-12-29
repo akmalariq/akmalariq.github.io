@@ -36,6 +36,7 @@ const told = new Map(
   [...html.matchAll(/"price": "(\d+)"[^}]*\/guides\/checkout\/\?p=([\w-]+)"/g)].map((m) => [m[2], Number(m[1])]),
 );
 
+let missingPdfs = 0;
 for (const product of config.products) {
   const block = html.match(
     new RegExp(
@@ -93,7 +94,12 @@ for (const product of config.products) {
   } else {
     if (!product.file) failures.push(`${product.id}: no PDF file in the catalogue`);
     else if (!(await exists(`guides/${product.file}`))) {
-      failures.push(`${product.id}: PDF missing at guides/${product.file}`);
+      // The PDFs are kept out of this public repo, so a build on GitHub never has
+      // them. That is fine while nobody can buy; once the shop opens it must stop
+      // the build, or the site would sell files nobody can download.
+      const text = `${product.id}: PDF missing at guides/${product.file}`;
+      if (config.store?.open) failures.push(text);
+      else missingPdfs++;
     }
   }
 }
@@ -115,5 +121,5 @@ if (failures.length) {
 }
 
 console.log(
-  `Guide store ok: ${config.products.length} product(s), ${onLaunch ? "launch" : "regular"} prices, PDFs present.`,
+  `Guide store ok: ${config.products.length} product(s), ${onLaunch ? "launch" : "regular"} prices, ${missingPdfs ? `${missingPdfs} PDF(s) not in this copy (the shop is closed)` : "PDFs present"}.`,
 );
