@@ -1,0 +1,151 @@
+---
+// Drawings for the free-hosting guide. Simplified on purpose: they show what to
+// look for in the Cloudflare dashboard, they are not screenshots of it.
+// 340 units wide so the text stays readable on a phone. Colours come from tokens.
+interface Props {
+  name: "verify" | "files" | "menu" | "drop" | "domains" | "redirect" | "mail" | "done";
+  alt: string;
+  caption: string;
+}
+const { name, alt, caption } = Astro.props;
+const heights = { verify: 190, files: 330, menu: 262, drop: 330, domains: 236, redirect: 190, mail: 292, done: 190 };
+const h = heights[name];
+---
+
+<figure class="figure sketch">
+  <svg viewBox={`0 0 340 ${h}`} role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    {name === "verify" && (
+      <g>
+        <rect class="card" x="10" y="10" width="320" height="170" rx="12" />
+        <path class="ink" d="M28 30 h34 v24 h-34 z M28 30 l17 14 l17 -14" />
+        <text class="b" x="76" y="38">Cloudflare</text>
+        <text class="s" x="76" y="56">Verify your email address</text>
+        <path class="rule" d="M10 72 H330" />
+        <text class="t" x="28" y="100">Please confirm this address is yours.</text>
+        <rect class="fill" x="28" y="118" width="150" height="40" rx="8" />
+        <text class="on m" x="103" y="143">Verify email</text>
+        <g class="tap"><circle cx="205" cy="138" r="13" /><text x="205" y="143">1</text></g>
+        <text class="s" x="226" y="143">click this link</text>
+      </g>
+    )}
+    {name === "files" && (
+      <g>
+        <path class="card" d="M10 26 a8 8 0 0 1 8 -8 h70 l12 14 h222 a8 8 0 0 1 8 8 v78 a8 8 0 0 1 -8 8 h-304 a8 8 0 0 1 -8 -8 z" />
+        <text class="b" x="24" y="56">my-site</text>
+        <text class="s" x="92" y="56">the folder</text>
+        <path class="ink" d="M26 72 h18 l8 8 v30 h-26 z M44 72 v8 h8" />
+        <text class="t" x="64" y="97">index.html</text>
+        <text class="s" x="150" y="97">the page people see first</text>
+        <path class="arrow" d="M170 134 V164 M163 156 L170 165 L177 156" />
+        <text class="s" x="188" y="154">double-click to check</text>
+        <rect class="card" x="10" y="174" width="320" height="146" rx="12" />
+        <path class="rule" d="M10 204 H330" />
+        <g class="dots"><circle cx="27" cy="189" r="4" /><circle cx="41" cy="189" r="4" /><circle cx="55" cy="189" r="4" /></g>
+        <text class="s" x="72" y="194">your browser</text>
+        <text class="h" x="28" y="248">Hello, I am Your Name</text>
+        <text class="t" x="28" y="278">This is my first website on</text>
+        <text class="t" x="28" y="298">my own domain.</text>
+      </g>
+    )}
+    {name === "menu" && (
+      <g>
+        <text class="s" x="10" y="20">Click these, in this order:</text>
+        {["Workers & Pages", "Create application", "Get started (under Pages)", "Drag and drop your files"].map((label, i) => (
+          <g>
+            <rect class={i === 3 ? "fill" : "card"} x="46" y={34 + i * 57} width="284" height="42" rx="8" />
+            <text class={i === 3 ? "on" : "b"} x="62" y={60 + i * 57}>{label}</text>
+            <g class="tap"><circle cx="23" cy={55 + i * 57} r="13" /><text x="23" y={60 + i * 57}>{i + 1}</text></g>
+            {i < 3 && <path class="arrow" d={`M188 ${78 + i * 57} v10 M183 ${84 + i * 57} l5 5 l5 -5`} />}
+          </g>
+        ))}
+      </g>
+    )}
+    {name === "drop" && (
+      <g>
+        <path class="card" d="M110 18 a7 7 0 0 1 7 -7 h32 l9 11 h65 a7 7 0 0 1 7 7 v32 a7 7 0 0 1 -7 7 h-106 a7 7 0 0 1 -7 -7 z" />
+        <text class="b m" x="170" y="51">my-site</text>
+        <path class="arrow" d="M170 74 V110 M163 102 L170 111 L177 102" />
+        <text class="s" x="188" y="96">drag the whole folder</text>
+        <rect class="drop" x="10" y="120" width="320" height="92" rx="12" />
+        <text class="b m" x="170" y="162">Drop it here</text>
+        <text class="s m" x="170" y="184">the upload box in Cloudflare</text>
+        <path class="arrow" d="M170 218 V250 M163 242 L170 251 L177 242" />
+        <text class="s" x="188" y="238">then deploy</text>
+        <rect class="card" x="10" y="260" width="320" height="60" rx="12" />
+        <text class="b m" x="170" y="286">my-site.pages.dev</text>
+        <text class="s m" x="170" y="306">your free test address, already online</text>
+      </g>
+    )}
+    {name === "domains" && (
+      <g>
+        <rect class="card" x="10" y="10" width="320" height="216" rx="12" />
+        <text class="b" x="28" y="40">Custom domains</text>
+        <rect class="fill" x="28" y="56" width="216" height="38" rx="8" />
+        <text class="on m" x="136" y="80">Set up a custom domain</text>
+        <path class="rule" d="M10 112 H330 M10 168 H330" />
+        <text class="t" x="28" y="145">yourdomain.com</text>
+        <text class="t" x="28" y="202">www.yourdomain.com</text>
+        <path class="ok" d="M240 140 l5 6 l10 -12 M240 197 l5 6 l10 -12" />
+        <text class="b" x="264" y="145">Active</text>
+        <text class="b" x="264" y="202">Active</text>
+      </g>
+    )}
+    {name === "redirect" && (
+      <g>
+        <rect class="card" x="10" y="10" width="320" height="54" rx="12" />
+        <text class="t m" x="170" y="42">www.yourdomain.com</text>
+        <path class="arrow" d="M170 70 V116 M163 108 L170 117 L177 108" />
+        <text class="s" x="188" y="98">sent on automatically</text>
+        <rect class="on-card" x="10" y="126" width="320" height="54" rx="12" />
+        <text class="b m" x="170" y="158">yourdomain.com</text>
+      </g>
+    )}
+    {name === "mail" && (
+      <g>
+        <rect class="card" x="10" y="10" width="320" height="58" rx="12" />
+        <text class="s m" x="170" y="34">Someone writes to</text>
+        <text class="b m" x="170" y="54">hello@yourdomain.com</text>
+        <path class="arrow" d="M170 74 V106 M163 98 L170 107 L177 98" />
+        <rect class="card" x="10" y="116" width="320" height="58" rx="12" />
+        <text class="b m" x="170" y="140">Cloudflare Email Routing</text>
+        <text class="s m" x="170" y="160">passes it on</text>
+        <path class="arrow" d="M170 180 V212 M163 204 L170 213 L177 204" />
+        <rect class="on-card" x="10" y="222" width="320" height="58" rx="12" />
+        <text class="s m" x="170" y="246">You read it in</text>
+        <text class="b m" x="170" y="266">your normal Gmail inbox</text>
+      </g>
+    )}
+    {name === "done" && (
+      <g>
+        <rect class="card" x="10" y="10" width="320" height="170" rx="12" />
+        <rect class="bar" x="24" y="24" width="292" height="34" rx="17" />
+        <path class="ok" d="M40 40 h12 v9 h-12 z M42.500 40 v-3 a3.500 3.500 0 0 1 7 0 v3" />
+        <text class="b" x="62" y="46">https://yourdomain.com</text>
+        <path class="rule" d="M10 72 H330" />
+        <text class="h" x="28" y="112">Hello, I am Your Name</text>
+        <text class="t" x="28" y="140">This is my first website on</text>
+        <text class="t" x="28" y="160">my own domain.</text>
+      </g>
+    )}
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .sketch svg { display: block; width: 100%; max-width: 400px; margin: 0 auto; }
+  .sketch text { font-family: inherit; font-size: 14px; fill: var(--text-primary); }
+  .sketch .b { font-weight: 700; }
+  .sketch .h { font-weight: 700; font-size: 21px; }
+  .sketch .s { font-size: 13px; fill: var(--text-secondary); }
+  .sketch .m, .sketch .tap text { text-anchor: middle; }
+  .sketch .card { fill: var(--bg-primary); stroke: var(--text-secondary); stroke-width: 1; }
+  .sketch .on-card { fill: var(--bg-primary); stroke: var(--accent); stroke-width: 2; }
+  .sketch .bar { fill: var(--bg-secondary); stroke: var(--border); }
+  .sketch .drop { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 7 6; }
+  .sketch .fill, .sketch .tap circle { fill: var(--accent); }
+  .sketch .on, .sketch .tap text { fill: var(--bg-primary); font-weight: 700; }
+  .sketch .rule { fill: none; stroke: var(--border); }
+  .sketch .ink { fill: none; stroke: var(--text-primary); stroke-width: 1.5; stroke-linejoin: round; }
+  .sketch .arrow, .sketch .ok { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sketch .dots circle { fill: var(--border); }
+</style>

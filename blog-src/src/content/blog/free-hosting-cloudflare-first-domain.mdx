@@ -1,0 +1,253 @@
+---
+title: "You bought a domain on Cloudflare. Here is how to put a site on it for free"
+description: "A beginner's walkthrough: upload a page to Cloudflare Pages, connect your new domain, redirect www, and get a working email address. No server, no terminal, no hosting bill."
+pubDate: 2026-12-29
+tags: ["cloudflare", "hosting", "beginners"]
+level: "Foundations"
+draft: false
+---
+
+import Figure from "../../components/Figure.astro";
+import Callout from "../../components/Callout.astro";
+import HostingSketch from "../../components/HostingSketch.astro";
+import Quiz from "../../components/Quiz.astro";
+
+## A domain is an address, not a house
+
+You paid for a domain, typed it into your browser, and got an error. Nothing is broken. A domain is
+only a name. Three separate things have to exist before that name shows a website:
+
+1. **The domain**: the name you rent, year by year. You have this.
+2. **DNS**: the directory that says where the name points. Because you bought the domain at
+   Cloudflare, it is already set up in your account.
+3. **Hosting**: a computer that holds your files and sends them to visitors. This is the missing
+   piece, and for a simple site Cloudflare does it for free.
+
+<Figure caption="What happens when someone visits. You own the first box, Cloudflare fills in the second, and this guide builds the third.">
+  <svg viewBox="0 0 300 290" style="display:block;width:100%;max-width:300px;margin:0 auto" role="img" aria-label="A visitor types your domain, DNS looks up where it points, and Cloudflare Pages sends back your files" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="currentColor" stroke-width="1.3">
+      <rect x="25" y="5" width="250" height="68" rx="10" />
+      <rect x="25" y="111" width="250" height="68" rx="10" />
+      <rect x="25" y="217" width="250" height="68" rx="10" />
+      <path d="M150 73 V105 M144 97 L150 105 L156 97" />
+      <path d="M150 179 V211 M144 203 L150 211 L156 203" />
+    </g>
+    <g fill="currentColor" text-anchor="middle" font-family="inherit">
+      <text x="150" y="35" font-size="17">Domain</text>
+      <text x="150" y="57" font-size="14" opacity="0.8">yourdomain.com</text>
+      <text x="150" y="141" font-size="17">DNS</text>
+      <text x="150" y="163" font-size="14" opacity="0.8">where it points</text>
+      <text x="150" y="247" font-size="17">Hosting</text>
+      <text x="150" y="269" font-size="14" opacity="0.8">your files, on Pages</text>
+    </g>
+  </svg>
+</Figure>
+
+The pictures in this guide are simplified drawings, not screenshots. They show which words to look for,
+so your screen will look different around them.
+
+In this guide, replace `yourdomain.com` with your own domain everywhere.
+
+## What "free" covers
+
+The hosting here is Cloudflare Pages on the Free plan. It serves **static sites**: HTML, CSS,
+JavaScript, images and fonts. That is enough for a portfolio, a company profile, a landing page, a
+menu, documentation or a blog like this one, which runs on Pages too.
+
+| | Free plan |
+|---|---|
+| Visits to static files | no charge, no cap |
+| HTTPS certificate | included |
+| Custom domains | 100 per project |
+| Largest single file | 25 MiB |
+| Files by drag and drop | 1,000 |
+| Files per site by other methods | 20,000 |
+| Builds, if you connect GitHub | 500 per month |
+
+You still pay to renew the domain. WordPress will not run here, because it needs PHP and a
+database.
+
+## Step 1: Verify your email
+
+Do this first, because it can take a working site offline later. The rules for domain names require
+you to confirm the email address you registered the domain with. Find the verification email from
+Cloudflare, check spam too, and click the link.
+
+<HostingSketch name="verify" alt="An email from Cloudflare with a link to verify your address" caption="Look for an email like this one. The wording may differ a little." />
+
+If you ignore it, the domain is put on hold and visitors see a parking page instead of your site. It
+comes back after you verify.
+
+While you are in the domain settings, look at **Auto-renew**. It is on by default. Leave it on, and
+keep a valid payment card in the account.
+
+## Step 2: Make a page
+
+If you already have a site as a folder of files, skip to step 3. Your folder needs a file named
+exactly `index.html` at its top level. That is the page people see first.
+
+If you have nothing yet, create a folder called `my-site`. Inside it, use a plain text editor such as
+Notepad to save this as `index.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Name</title>
+    <style>
+      body { max-width: 36rem; margin: 4rem auto; padding: 0 1rem;
+             font: 1.1rem/1.6 system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <h1>Hello, I am Your Name</h1>
+    <p>This is my first website on my own domain.</p>
+  </body>
+</html>
+```
+
+Double-click the file. If it opens in your browser and looks right, it is ready.
+
+<HostingSketch name="files" alt="A folder named my-site holding index.html, which opens in a browser as a simple page" caption="One folder, one file. Opening the file shows your page, only on your computer for now." />
+
+<Callout type="warn" title="Check the real file name">
+Windows hides file endings by default, so Notepad may save `index.html.txt`. In the Save dialog,
+set "Save as type" to "All files". Use lowercase too: `Index.html` is a different name.
+</Callout>
+
+## Step 3: Upload it to Pages
+
+1. Log in to the [Cloudflare dashboard](https://dash.cloudflare.com) with the account that holds
+   your domain. Using the same account makes step 4 automatic.
+2. Open **Workers & Pages** and select **Create application**.
+3. Find the Pages option, **Get started**, then **Drag and drop your files**.
+4. Give the project a name, for example `my-site`. It becomes part of your free test address.
+5. Drag in the `my-site` folder, or a zip of it, and deploy.
+
+<HostingSketch name="menu" alt="Four clicks in order: Workers and Pages, Create application, Get started under Pages, Drag and drop your files" caption="The four clicks that lead to the upload box." />
+
+<HostingSketch name="drop" alt="The my-site folder is dragged into the upload box, and the site appears at my-site.pages.dev" caption="Drag the folder in, deploy, and your page has a public address." />
+
+You get an address ending in `.pages.dev`. Open it. Your site is now on the internet, just not on
+your domain yet. Do not continue until this address works. If it fails here, the problem is in your
+files, not your domain.
+
+<Callout type="info" title="If the dashboard steers you to Workers">
+Cloudflare now recommends a newer product, Workers, for new sites. Its setup guides use a command
+line or a Git repository. For a first site uploaded from a folder, Pages is the simpler door, so look for
+the Pages option on the create screen. Button names do move; the ones here match Cloudflare's
+documentation in December 2026.
+</Callout>
+
+## Step 4: Connect your domain
+
+1. In **Workers & Pages**, open your project.
+2. Go to **Custom domains** and select **Set up a custom domain**.
+3. Type `yourdomain.com`, select **Continue**, and confirm.
+4. Do the same again for `www.yourdomain.com`.
+
+Cloudflare creates the DNS records and the HTTPS certificate. Wait until both
+domains show as active, then open `https://yourdomain.com`.
+
+<HostingSketch name="domains" alt="The Custom domains page with yourdomain.com and www.yourdomain.com both marked Active" caption="What you are waiting for: both names marked as active." />
+
+<Callout type="warn" title="Do not create the DNS record yourself">
+Many tutorials tell you to open the DNS page and add a CNAME to your `.pages.dev` address. If you do
+that without adding the domain inside the Pages project first, visitors get error 522. Start from
+**Custom domains** and let Cloudflare write the record.
+</Callout>
+
+## Step 5: Send www to one address
+
+Both addresses now show your site. It is tidier to have one official address and send the other one to
+it, so that links and search results agree.
+
+<HostingSketch name="redirect" alt="www.yourdomain.com sends visitors on to yourdomain.com" caption="Whichever one people type, they end up at the same address." />
+
+1. In the dashboard, open your domain, then **Rules**, and create a **Redirect Rule**.
+2. Choose the wildcard pattern option and fill in:
+
+| Field | Value |
+|---|---|
+| Request URL | `http*://www.*` |
+| Target URL | `https://${2}` |
+| Status code | `301` |
+| Preserve query string | on |
+
+Save it, then visit `www.yourdomain.com`. The address bar should change to `yourdomain.com`.
+
+## Step 6 (optional): Get an email address on your domain
+
+Cloudflare's Email Routing is available on the Free plan. It forwards mail sent to an
+address like `hello@yourdomain.com` to an inbox you already have, such as Gmail.
+
+<HostingSketch name="mail" alt="Mail to hello@yourdomain.com passes through Cloudflare Email Routing to your Gmail inbox" caption="You get a professional address without a new inbox to check." />
+
+1. Open **Compute**, then **Email Service**, then **Email Routing**, and onboard your domain.
+2. Add your Gmail address under **Destination Addresses** and click the link in the email it sends.
+3. Select your domain, open **Routing Rules**, and select **Create routing rule**.
+4. Set the pattern to `hello`, the action to **Send to an email**, and the destination to your Gmail
+   address. Save.
+
+Test it by writing to the new address from a different account.
+
+This only **receives** mail. If you reply from Gmail, people see your Gmail address. If you already
+pay for email on this domain, skip this step, because the two setups conflict.
+
+## Changing your site later
+
+Edit the files on your computer, open the project in **Workers & Pages**, select **Create a new
+deployment**, choose production, and upload the **whole folder** again, not only the file you changed.
+Your domain stays connected.
+
+### When uploading by hand gets annoying
+
+If you update often, keep the site in a GitHub repository. Cloudflare can then publish every change
+you push. Put your site files in a folder called `public`, choose **Import an existing Git
+repository** instead of drag and drop, leave the **Build command** blank, and set the **Build output
+directory** to `public`.
+
+A drag-and-drop project cannot be converted to a Git one later. You create a second project, check it
+on its own `.pages.dev` address, and then move the domain: remove it from the old project and add it
+to the new one. If you already use GitHub, start there.
+
+## When something goes wrong
+
+| What you see | Cause and fix |
+|---|---|
+| 404 on the `.pages.dev` address | There is no `index.html` at the top level. Check the name, and that it is not inside a second folder. |
+| Error 522 on your domain | The DNS record was added by hand. Add the domain under **Custom domains** in the project. |
+| Only `.pages.dev` works | Your domain may still be setting up. Check its status under **Custom domains**. |
+| A parking page | The registration email is not verified. See step 1. |
+| Images or styling missing | The paths are wrong. Use `images/me.jpg`, not a path starting with `C:`, and match capital letters. |
+| Your old version | The browser kept a copy. Open a private window. |
+
+<Callout type="win" title="You are done when">
+`https://yourdomain.com` opens your page on your phone with Wi-Fi off, and `www` leads to the same
+place.
+</Callout>
+
+<HostingSketch name="done" alt="A browser showing your page at https://yourdomain.com with a padlock" caption="The finish line: your page, your name, and a secure connection." />
+
+<Quiz title="Check yourself">
+1. Your `.pages.dev` address works but your own domain shows error 522. Is the problem in your HTML?
+   <details><summary>Answer</summary>No. The files are being served correctly. The domain points at Pages, but the project does not know about it. Add it under Custom domains.</details>
+2. Hosting is free. What can still take your site offline?
+   <details><summary>Answer</summary>The domain: an unverified registration email, or a renewal that fails because the card expired.</details>
+3. You want a WordPress site. Can you upload it to Pages?
+   <details><summary>Answer</summary>No. WordPress needs a server running PHP and a database. Pages sends ready-made files.</details>
+</Quiz>
+
+## Sources
+
+Checked in December 2026:
+
+- [Pages: Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
+- [Pages: Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+- [Pages: Limits](https://developers.cloudflare.com/pages/platform/limits/)
+- [Pages: Build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+- [Rules: Redirect www to root](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/)
+- [Registrar: Register a domain](https://developers.cloudflare.com/registrar/get-started/register-domain/)
+- [Email Service: Route emails](https://developers.cloudflare.com/email-service/get-started/route-emails/)
