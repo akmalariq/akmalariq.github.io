@@ -167,6 +167,7 @@ dialog[open]{display:grid;gap:14px;animation:up .3s both cubic-bezier(.2,1.1,.3,
 .chips button{min-height:46px;padding:8px 16px;border:0;border-radius:23px;background:var(--pane2);font-weight:700}
 .mineput button{display:flex;align-items:center;gap:9px;padding-right:13px}.mineput button i{font-style:normal;color:var(--soft);font-size:20px;line-height:1}.ask{padding-block:20px 14px;gap:4px}.ask .paint{font-size:min(34px,calc((var(--page) - 92px)/var(--n)))}
 .lesson{align-content:start}.lesson .mid{margin:0;gap:8px}.show{display:grid;place-items:center;min-height:min(290px,43svh);padding:20px 10px 14px;border-radius:20px;background:radial-gradient(closest-side,#ffcf7a4d,#ffcf7a00),var(--pane)}
+.others{display:grid;gap:8px;width:100%;text-align:left}.others h3{font-size:16px;color:var(--soft)}.others a{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 12px 8px 8px;border-radius:14px;background:var(--pane);color:var(--text);text-decoration:none;line-height:1.25}.others img{flex:none;border-radius:11px}.others b,.others small{display:block}.others small{color:var(--soft);font-size:14px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;text-align:center}.duo small{display:block;margin-top:8px;font-weight:700;font-size:15px}.duo>div:last-child .mini4{animation:peek .5s .5s both}
 .mini4{padding:16px 10px 11px;gap:6px;animation:none}.mini4::before{inset:7px 4px 4px;border-width:2px}.mini4::after{left:-6px;right:-6px}.mini4>b{font:400 24px/1.05 Sopo,Impact,sans-serif;white-space:nowrap}.mini4>div{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}.mini4 i{font-style:normal;font-weight:700;font-size:13px;line-height:1.2;padding:4px 0;border-radius:6px;background:#fff8e2;color:var(--ink);box-shadow:inset 0 0 0 1px #2b130b30}.mini4 i.on{background:var(--chili)}
 @media(max-height:620px),(max-width:350px){.show{min-height:0;padding:16px 6px 10px}.lesson{gap:10px}.lesson h2{font-size:25px}.lesson p{font-size:15.5px;line-height:1.35}.mini4>.av{display:none}.mini4>b{font-size:19px}.mini4 i{font-size:11.5px;padding:3px 0}.trio{gap:6px}.trio .av{--s:62px!important}.talker>span:first-child{font-size:18px;padding:5px 8px 6px}.duo{gap:8px}.duo small{font-size:14px}}
@@ -684,11 +685,13 @@ const screens = {
   },
   result() {
     const over = V.phase === 'over';
-    return `<div class="l">${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div>${over && !two() ? champ() : ''}${answer()}</div><div class="r">${over && two() ? champ() : ''}${trivia()}${scores()}${prizes()}${over ? '' : setup()}<div class="links">${over || !V.host ? '' : `<button class="link" data-a='{"type":"lobby"}'>Ganti pemain</button>`}${ui('Kasih masukan', 'feedback', 'link')}</div></div>
+    return `<div class="l">${stage()}<div class="after"><h2>${headline()}</h2><p>${story()}</p></div>${over && !two() ? champ() : ''}${answer()}</div><div class="r">${over && two() ? champ() : ''}${trivia()}${scores()}${prizes()}${over ? '' : setup()}<div class="links">${over || !V.host ? '' : `<button class="link" data-a='{"type":"lobby"}'>Ganti pemain</button>`}${ui('Kasih masukan', 'feedback', 'link')}</div>${over && !onTv() ? OTHERS : ''}</div>
       ${foot(onward(), 'after')}`;
   },
 };
 screens.over = screens.result;
+// Once a game is over: what else there is to play. Opens beside this one, so the room stays.
+const OTHERS = `<div class="others"><h3>Game lain dari pembuat yang sama</h3>${[['karir', 'https://panjatkarir.akmalariq.dev/id/', 'Panjat Karir', 'Balapan orang kantor, jurusnya curang'], ['empang', 'https://empang.akmalariq.dev/id/', 'Juragan Empang', 'Ternak cupang sampai punya koi juara']].map(([i, u, n, t]) => `<a href="${u}" target="_blank" rel="noopener"><img src="/teman-${i}.svg" width="46" height="46" alt=""><span><b>${n}</b><small>${t}</small></span></a>`).join('')}</div>`;
 // What comes after a round.
 const onward = () => !V.host ? '<p class="soft">Host yang mulai ronde berikutnya.</p>' : V.phase === 'over' ? btn('Main lagi', { type: 'again' })
   : V.mode === 'custom' && V.r.by ? `${btn('Lanjut, kartu yang sama', { type: 'start', same: true })}${btn('Bikin kartu baru', { type: 'start' }, 'alt')}` : btn('Ronde berikutnya', { type: 'start' });
