@@ -11,6 +11,8 @@ const blog = defineCollection({
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     series: z.string().optional(),
+    category: z.enum(["Data Engineering", "Business Automation", "Building in Public", "Tutorials & Resources"]).optional(),
+    lang: z.enum(["en", "id"]).default("en"),
     level: z.enum(["Foundations", "Intermediate", "Advanced"]).default("Foundations"),
     // Optional override; if omitted the reading time is computed at render time.
     readingTime: z.string().optional(),
