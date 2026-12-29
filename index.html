@@ -22,7 +22,7 @@
     </script>
 
     <title>Akmal Ariq, data and AI engineer in Jakarta</title>
-    <meta name="description" content="I build data tools and keep them running. Twenty-two of them are open right now: live flights, rain, SQL, spreadsheets, payroll and games.">
+    <meta name="description" content="I build data tools and keep them running. Seventeen of them are open right now: live flights, rain, SQL, spreadsheets and payroll. Six games too.">
     <meta name="author" content="Akmal Ariq">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0e4a96">
@@ -37,7 +37,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://akmalariq.dev/">
     <meta property="og:title" content="Akmal Ariq, data and AI engineer in Jakarta">
-    <meta property="og:description" content="I build data tools and keep them running. Twenty-two of them are open right now.">
+    <meta property="og:description" content="I build data tools and keep them running. Seventeen of them are open right now, and six games.">
     <meta property="og:image" content="https://akmalariq.dev/images/og-home.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -45,7 +45,7 @@
     <meta property="og:site_name" content="Akmal Ariq">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Akmal Ariq, data and AI engineer in Jakarta">
-    <meta name="twitter:description" content="I build data tools and keep them running. Twenty-two of them are open right now.">
+    <meta name="twitter:description" content="I build data tools and keep them running. Seventeen of them are open right now, and six games.">
     <meta name="twitter:image" content="https://akmalariq.dev/images/og-home.png">
     <meta name="twitter:image:alt" content="The mountains south of Jakarta under a blue sky, with the words: I build data tools and keep them running.">
     <meta name="twitter:creator" content="@akmalariq">
@@ -107,6 +107,17 @@
                 return now;
             };
             window.sky(Date.now());
+        })();
+    </script>
+
+    <!-- Opened at a section, such as /#games from a QR code: be there at once
+         instead of scrolling down the whole page. Links on the page stay smooth. -->
+    <script>
+        (function () {
+            if (!location.hash) return;
+            var style = document.documentElement.style;
+            style.scrollBehavior = 'auto';
+            addEventListener('load', function () { setTimeout(function () { style.scrollBehavior = ''; }, 400); });
         })();
     </script>
 
@@ -202,7 +213,7 @@
             <div class="wrap sky__copy">
                 <div id="skyCopy">
                     <h1 id="hero-title">I build data tools and keep them running.</h1>
-                    <p>Akmal Ariq, data and AI engineer in Jakarta. Four years on bank and retail pipelines. The 22 tools below are my own, and they are open right now.</p>
+                    <p>Akmal Ariq, data and AI engineer in Jakarta. Four years on bank and retail pipelines. The 17 tools and <a href="#games">6 games</a> below are my own, and they are open right now.</p>
                     <div class="sky__actions">
                         <a class="button button--sky" href="#tools">See the tools</a>
                         <a class="button button--glass" href="mailto:akmalariqs@gmail.com">Email me</a>
@@ -243,10 +254,10 @@
                         <h3>SQL Playground</h3>
                         <p>2.77 million New York taxi trips. Pick a question or write your own SQL.</p>
                     </a>
-                    <a class="shot" href="https://sopointel.akmalariq.dev/">
-                        <img src="/images/tools/sopointel-1400.webp" srcset="/images/tools/sopointel-800.webp 800w, /images/tools/sopointel-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 700px" width="1400" height="875" alt="Sopo Intel: a man with a big moustache, dark glasses and a cap that says he is not a spy, behind a food stall, with cartoon animals around him" loading="lazy" decoding="async">
-                        <h3>Sopo Intel</h3>
-                        <p>A word game for 3 to 10 people. One is the spy, everyone else has to find out who.</p>
+                    <a class="shot" href="https://quake.akmalariq.dev/">
+                        <img src="/images/tools/quake-1400.webp" srcset="/images/tools/quake-800.webp 800w, /images/tools/quake-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 700px" width="1400" height="875" alt="Earthquakes: a map of the world with a dot for every quake, most of them around the Pacific" loading="lazy" decoding="async">
+                        <h3>Earthquakes</h3>
+                        <p>Everything USGS recorded in the last 24 hours, on one map. <span class="now" data-now="quake"></span></p>
                     </a>
                     <a class="shot" href="https://tabel.akmalariq.dev/">
                         <img class="from-left" src="/images/tools/tabel-1400.webp" srcset="/images/tools/tabel-800.webp 800w, /images/tools/tabel-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 640px" width="1400" height="875" alt="Tabel: a question about a sales file, the answer, and bars per branch" loading="lazy" decoding="async">
@@ -255,16 +266,11 @@
                     </a>
                 </div>
 
-                <h3 class="more-title">And sixteen more</h3>
+                <h3 class="more-title">And eleven more</h3>
                 <ul class="more">
                     <li><a href="https://duit.akmalariq.dev/"><img src="/images/tools/s/duit.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Duit</strong> Take-home pay, rent or mortgage, debt, tax and pension, worked out for Indonesia.</span></a></li>
                     <li><a href="https://kit.akmalariq.dev/"><img src="/images/tools/s/kit.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Kit</strong> Ten small tools for images, PDF, data and text. Your files stay in the browser.</span></a></li>
-                    <li><a href="https://quake.akmalariq.dev/"><img src="/images/tools/s/quake.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Earthquakes</strong> Everything USGS recorded in the last 24 hours, on one map. <span class="now" data-now="quake"></span></span></a></li>
                     <li><a href="https://studio.akmalariq.dev/"><img src="/images/tools/s/studio.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Studio</strong> Pixel art and small animations from a sentence or a photo.</span></a></li>
-                    <li><a href="https://kos.akmalariq.dev/"><img src="/images/tools/s/kos.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Juragan Kos</strong> Build a boarding house, fill the rooms, survive the tenants.</span></a></li>
-                    <li><a href="https://empang.akmalariq.dev/"><img src="/images/tools/s/empang.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Juragan Empang</strong> Raise bettas in jars, then catfish, a fishing spot and prize koi.</span></a></li>
-                    <li><a href="https://panjatkarir.akmalariq.dev/"><img src="/images/tools/s/panjatkarir.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Panjat Karir</strong> Hire office characters with unfair powers and race them up the tower.</span></a></li>
-                    <li><a href="https://bareng.akmalariq.dev/"><img src="/images/tools/s/bareng.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Bareng</strong> Party games played from your phones: tug of war and majority.</span></a></li>
                     <li><a href="https://sistem.akmalariq.dev/"><img src="/images/tools/s/sistem.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Sinar Kopi</strong> A demo coffee chain: staff, payroll, till and stock in one database.</span></a></li>
                     <li><a href="https://rampung.akmalariq.dev/"><img src="/images/tools/s/rampung.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Rampung</strong> Payroll prepared by an agent and signed by a person.</span></a></li>
                     <li><a href="https://hris.akmalariq.dev/"><img src="/images/tools/s/hris.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>HRIS</strong> HR and payroll for companies with 20 to 200 employees.</span></a></li>
@@ -273,6 +279,54 @@
                     <li><a href="https://kurator.akmalariq.dev/"><img src="/images/tools/s/kurator.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Kurator</strong> Design references for Indonesian products, for AI assistants, over MCP.</span></a></li>
                     <li><a href="https://deck.akmalariq.dev/"><img src="/images/tools/s/deck.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Decks</strong> Market maps, vehicle comparisons and five-year decisions, as slides.</span></a></li>
                     <li><a href="https://referensi.akmalariq.dev/"><img src="/images/tools/s/referensi.webp" width="240" height="150" alt="" loading="lazy" decoding="async"><span><strong>Referensi</strong> Notes on the design, products and engineering that shaped this work.</span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- akmalariq.dev/#games is shared as a QR code: keep this id. -->
+        <section class="band band--line" id="games" aria-labelledby="games-title">
+            <div class="wrap">
+                <div class="band__head">
+                    <h2 id="games-title">Play any of them.</h2>
+                    <p>Six games for the browser of your phone or laptop. Free, nothing to install, no account needed.</p>
+                </div>
+                <ul class="games">
+                    <li><a href="https://empang.akmalariq.dev/">
+                        <img src="/images/games/empang-960.webp" srcset="/images/games/empang-480.webp 480w, /images/games/empang-960.webp 960w" sizes="(max-width: 760px) 46vw, 372px" width="960" height="504" alt="Juragan Empang: koi, carp and a betta seen from above, between lily pads" loading="lazy" decoding="async">
+                        <h3>Juragan Empang</h3>
+                        <p>Raise bettas in jars, then catfish, a fishing spot and prize koi.</p>
+                        <small>1 player</small>
+                    </a></li>
+                    <li><a href="https://mahjong.akmalariq.dev/">
+                        <img src="/images/games/mahjong-960.webp" srcset="/images/games/mahjong-480.webp 480w, /images/games/mahjong-960.webp 960w" sizes="(max-width: 760px) 46vw, 372px" width="960" height="504" alt="Mahjong Kopitiam: a row of mahjong tiles and four players, one of them a cat, one calling pong" loading="lazy" decoding="async">
+                        <h3>Mahjong Kopitiam</h3>
+                        <p>Hong Kong mahjong at a coffee shop table. A practice hand shows you how.</p>
+                        <small>1 to 4 players, also online</small>
+                    </a></li>
+                    <li><a href="https://panjatkarir.akmalariq.dev/">
+                        <img src="/images/games/panjatkarir-960.webp" srcset="/images/games/panjatkarir-480.webp 480w, /images/games/panjatkarir-960.webp 960w" sizes="(max-width: 760px) 46vw, 372px" width="960" height="504" alt="Panjat Karir: seven office characters on a staircase, the boss with a crown at the top" loading="lazy" decoding="async">
+                        <h3>Panjat Karir</h3>
+                        <p>Hire office characters with unfair powers and race them up the tower.</p>
+                        <small>1 to 6 players, also online</small>
+                    </a></li>
+                    <li><a href="https://sopointel.akmalariq.dev/">
+                        <img src="/images/games/sopointel-960.webp" srcset="/images/games/sopointel-480.webp 480w, /images/games/sopointel-960.webp 960w" sizes="(max-width: 760px) 46vw, 372px" width="960" height="504" alt="Sopo Intel: a man with a big moustache and dark glasses behind a food stall, with cartoon animals around him" loading="lazy" decoding="async">
+                        <h3>Sopo Intel</h3>
+                        <p>One of you is the spy and does not know the word. Find out who.</p>
+                        <small>3 to 10 players, in Indonesian</small>
+                    </a></li>
+                    <li><a href="https://kos.akmalariq.dev/">
+                        <img src="/images/games/kos-960.webp" srcset="/images/games/kos-480.webp 480w, /images/games/kos-960.webp 960w" sizes="(max-width: 760px) 46vw, 372px" width="960" height="504" alt="Juragan Kos: a small boarding house with four rooms" loading="lazy" decoding="async">
+                        <h3>Juragan Kos</h3>
+                        <p>Build a boarding house, fill the rooms, survive the tenants.</p>
+                        <small>1 player, in Indonesian</small>
+                    </a></li>
+                    <li><a href="https://bareng.akmalariq.dev/">
+                        <img src="/images/games/bareng-960.webp" srcset="/images/games/bareng-480.webp 480w, /images/games/bareng-960.webp 960w" sizes="(max-width: 760px) 46vw, 372px" width="960" height="504" alt="Bareng: the two party games Tarik and Mayoritas" loading="lazy" decoding="async">
+                        <h3>Bareng</h3>
+                        <p>Party games played from your phones: tug of war and majority.</p>
+                        <small>2 to 8 players, in Indonesian</small>
+                    </a></li>
                 </ul>
             </div>
         </section>
