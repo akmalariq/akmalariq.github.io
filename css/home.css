@@ -170,6 +170,8 @@ h1, h2, h3 { font-weight: 600; text-wrap: balance; }
    so the title sits close under the header and two covers fit side by side. */
 #games { scroll-margin-top: calc(clamp(76px, 10vw, 148px) * -0.6); }
 .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px); }
+.games--threads { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1040px) { .games--threads { grid-template-columns: 1fr 1fr; } }
 .games a { display: block; text-decoration: none; }
 .games img { width: 100%; border: 1px solid var(--border); border-radius: var(--radius-md); }
 .games h3 { margin-top: 16px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.022em; }
