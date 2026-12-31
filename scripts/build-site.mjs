@@ -17,6 +17,7 @@ const OUT = join(ROOT, "dist");
 const ENTRIES = [
   "index.html",
   "404.html", // disables Pages' SPA fallback → real 404s
+  "_redirects", // short addresses, such as /threads for posts
   "_headers", // security + cache headers (Pages reads this from the output dir)
   "robots.txt",
   "sitemap.xml",

@@ -249,6 +249,7 @@ h1, h2, h3 { font-weight: 600; text-wrap: balance; }
     .more a { grid-template-columns: 88px 1fr; gap: 16px; }
     .more img { width: 88px; }
     .games { grid-template-columns: 1fr 1fr; gap: 30px 14px; }
+    .games--threads { grid-template-columns: 1fr; }
     .games h3 { margin-top: 11px; font-size: 1.0625rem; }
     .games p { margin-top: 3px; font-size: 0.9375rem; line-height: 1.45; }
     .games small { margin-top: 6px; font-size: 0.8125rem; line-height: 1.4; }
