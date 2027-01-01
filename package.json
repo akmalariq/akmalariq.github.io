@@ -11,6 +11,8 @@
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name akmalariq --branch main",
     "sync:tokens": "node scripts/sync-tokens.mjs",
     "check:structure": "node scripts/check-structure.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
+    "test": "node --test test/*.test.mjs",
     "check:guides": "node scripts/check-guides.mjs",
     "publish:due": "node scripts/publish-due.mjs"
   },
