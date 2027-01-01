@@ -1,5 +1,8 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { isPublished } from "../lib/posts";
+import { topicFor } from "../lib/topics";
+import PostCard from "../components/PostCard.astro";
 import Base from "./Base.astro";
 import TOC from "../components/TOC.astro";
 import CTA from "../components/CTA.astro";
@@ -17,13 +20,18 @@ const minutes = data.readingTime ?? readingTime(entry.body);
 const postUrl = new URL(url(`${entry.slug}/`), Astro.site).href;
 const words = entry.body.trim().split(/\s+/).filter(Boolean).length;
 
+const related = (await getCollection("blog", isPublished)).filter(p => p.slug !== entry.slug)
+  .map(p => ({ post: p, score: p.data.tags.filter(t => data.tags.includes(t)).length * 2 + Number(topicFor(p.data) === topicFor(data)) }))
+  .sort((a,b) => b.score - a.score || b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf())
+  .slice(0, 3);
 const schema = {
+  "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: data.title,
   description: data.description,
   datePublished: data.pubDate.toISOString(),
   dateModified: (data.updated ?? data.pubDate).toISOString(),
-  inLanguage: "en",
+  inLanguage: data.lang,
   wordCount: words,
   keywords: data.tags.join(", "),
   ...(data.series ? { articleSection: data.series } : {}),
@@ -45,6 +53,7 @@ const modifiedIso = (data.updated ?? data.pubDate).toISOString();
 <Base
   title={`${data.title} — Akmal Ariq`}
   description={data.description}
+  lang={data.lang}
   ogType="article"
   publishedTime={publishedIso}
   modifiedTime={modifiedIso}
@@ -53,6 +62,7 @@ const modifiedIso = (data.updated ?? data.pubDate).toISOString();
 >
   <article class="article container container--narrow">
     <header class="article__header">
+      <a class="journal-read" href={url("/")}>← {data.lang === "id" ? "Semua artikel" : "All articles"}</a>
       <div class="article__meta">
         <time datetime={isoDate(data.pubDate)}>{formatDate(data.pubDate)}</time>
         {data.series && <span class="dot" aria-hidden="true" />}
@@ -87,6 +97,10 @@ const modifiedIso = (data.updated ?? data.pubDate).toISOString();
       <a href={url("/")}>← All posts</a>
     </p>
 
-    <CTA />
+    {related.length > 0 && <section class="related-posts" aria-labelledby="related-title">
+      <h2 id="related-title">{data.lang === "id" ? "Bacaan berikutnya" : "Keep reading"}</h2>
+      <ul class="post-list">{related.map(({post}) => <li><PostCard post={post}/></li>)}</ul>
+    </section>}
+    {data.lang === "id" ? <CTA title="Ingin merapikan proses manual?" text="Coba demo HRIS atau diskusikan kebutuhan sistem perusahaan kamu." primaryLabel="Coba HRIS" primaryHref="https://hris.akmalariq.dev/" secondaryLabel="Diskusikan proyek" secondaryHref="/#contact" /> : <CTA />}
   </article>
 </Base>

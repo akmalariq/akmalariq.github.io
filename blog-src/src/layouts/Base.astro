@@ -5,6 +5,7 @@ import { url } from "../lib/url";
 
 interface Props {
   title: string;
+  lang?: "en" | "id";
   description: string;
   ogType?: "website" | "article";
   publishedTime?: string;
@@ -16,6 +17,7 @@ interface Props {
 
 const {
   title,
+  lang = "en",
   description,
   ogType = "website",
   publishedTime,
@@ -49,7 +51,7 @@ const blocks = [websiteSchema, ...(Array.isArray(structuredData) ? structuredDat
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -61,6 +63,7 @@ const blocks = [websiteSchema, ...(Array.isArray(structuredData) ? structuredDat
 
     <meta name="theme-color" content="#0c4490" />
     <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={lang === "id" ? "id_ID" : "en_US"} />
     <meta property="og:site_name" content="Akmal Ariq — Blog" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

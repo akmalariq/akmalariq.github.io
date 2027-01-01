@@ -2,56 +2,92 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
+import CTA from "../components/CTA.astro";
 import { url } from "../lib/url";
 import { isPublished } from "../lib/posts";
+import { formatDateShort, readingTime } from "../lib/format";
+import { topicFor, topics } from "../lib/topics";
 
-const posts = (await getCollection("blog", isPublished)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-
-const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const posts = (await getCollection("blog", isPublished)).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const featured = posts[0];
+const tags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
+const available = topics.filter(t => posts.some(p => topicFor(p.data) === t));
 ---
-
-<Base
-  title="Blog — Akmal Ariq · Data Engineering Notes"
-  description="Notes on data engineering, storage, and system design — written to be re-read. English-first; Indonesian translations to follow."
->
-  <section class="page-head">
-    <div class="container container--narrow">
-      <p class="page-head__eyebrow">Notes</p>
-      <h1>Data engineering, explained slowly</h1>
-      <p>
-        Working notes on storage, pipelines, and system design — the fundamentals I keep
-        coming back to. English-first; Indonesian translations to follow.
-      </p>
+<Base title="Writing — Akmal Ariq | Engineering & Business Automation" description="Practical notes on data engineering, business automation and building software. Articles in English and Bahasa Indonesia.">
+  <section class="journal-head container">
+    <div>
+      <p class="journal-kicker">Writing / Akmal Ariq</p>
+      <h1>Data, systems<br/>and the work behind them.</h1>
+      <p>Practical notes on building reliable data pipelines, automating business processes and shipping useful software.</p>
+    </div>
+    <div class="journal-links">
+      <a href={url("rss.xml")}>Subscribe via RSS ↗</a>
+      <a href="/projects/">Explore case studies ↗</a>
     </div>
   </section>
-
-  <div class="container container--narrow">
-    {
-      posts.length === 0 ? (
-        <p class="empty">No posts yet.</p>
-      ) : (
-        <ul class="post-list">
-          {posts.map((post) => (
-            <li>
-              <PostCard post={post} />
-            </li>
-          ))}
-        </ul>
-      )
-    }
-
-    {
-      tags.length > 0 && (
-        <div class="tag-row" style="padding-bottom:3rem">
-          {tags.map((tag) => (
-            <a class="tag" href={url(`tags/${tag}/`)}>
-              {tag}
-            </a>
-          ))}
+  <div class="container journal">
+    {featured && <section class="journal-feature" aria-labelledby="featured-title">
+      <div class="journal-feature__topic"><span>Latest article</span><strong>{topicFor(featured.data)}</strong><span>{formatDateShort(featured.data.pubDate)} · {featured.data.readingTime ?? readingTime(featured.body)}</span></div>
+      <div class="journal-feature__body">
+        <h2 id="featured-title"><a href={url(featured.slug + "/")}>{featured.data.title}</a></h2>
+        <p>{featured.data.description}</p>
+        <a class="journal-read" href={url(featured.slug + "/")}>Read article →</a>
+      </div>
+    </section>}
+    <div class="journal-layout">
+      <section aria-labelledby="articles">
+        <h2 id="articles">All articles</h2>
+        <div id="journal-controls" hidden>
+          <label class="journal-search">Search articles<input id="journal-search" type="search" placeholder="Search title, topic or tag" /></label>
+          <div class="journal-filter" role="group" aria-label="Filter by topic">
+            <button type="button" data-topic="all" aria-pressed="true">All</button>
+            {available.map(t => <button type="button" data-topic={t} aria-pressed="false">{t}</button>)}
+          </div>
+          <p id="journal-count" role="status" aria-live="polite"></p>
         </div>
-      )
-    }
+        <ul class="post-list journal-posts" id="journal-posts">
+          {posts.map(post => <li data-topic={topicFor(post.data)} data-search={[post.data.title,post.data.description,topicFor(post.data),post.data.series,...post.data.tags,post.data.lang].join(" ").toLowerCase()}><PostCard post={post} /></li>)}
+        </ul>
+        <p id="journal-empty" hidden>No articles match your search. Try another keyword or topic.</p>
+        {posts.length === 0 && <p class="empty">No posts yet.</p>}
+      </section>
+      <aside class="journal-aside" aria-label="Explore writing">
+        <h2>Browse topics</h2>
+        <div class="tag-row">{tags.map(tag => <a class="tag" href={url("tags/" + tag + "/")}>{tag}</a>)}</div>
+        <h2>Put the ideas to work</h2>
+        <p>Explore live tools and real engineering case studies.</p>
+        <a href="/#tools">Browse public tools →</a>
+        <a href="https://hris.akmalariq.dev/">Explore HR & payroll →</a>
+        <a href="https://tabel.akmalariq.dev/">Analyze spreadsheets →</a>
+      </aside>
+    </div>
+    <CTA title="Have a manual process worth automating?" text="Let's talk about the work you do today, the data you have, and what a practical first version could look like." primaryLabel="Discuss your project" secondaryLabel="See case studies" />
   </div>
 </Base>
+<script>
+  const controls = document.querySelector<HTMLElement>("#journal-controls");
+  const input = document.querySelector<HTMLInputElement>("#journal-search");
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-topic][aria-pressed]"));
+  const rows = Array.from(document.querySelectorAll<HTMLElement>("#journal-posts > li"));
+  let topic = "all";
+  function update() {
+    const terms = (input?.value ?? "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const row of rows) {
+      const matches = (topic === "all" || row.dataset.topic === topic) && terms.every(term => (row.dataset.search ?? "").includes(term));
+      row.hidden = !matches;
+      if (matches) count++;
+    }
+    const status = document.querySelector("#journal-count");
+    if (status) status.textContent = count + (count === 1 ? " article" : " articles");
+    const empty = document.querySelector<HTMLElement>("#journal-empty");
+    if (empty) empty.hidden = count !== 0 || rows.length === 0;
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.topic === topic)));
+  }
+  if (controls && input) {
+    controls.hidden = false;
+    input.addEventListener("input", update);
+    buttons.forEach(button => button.addEventListener("click", () => { topic = button.dataset.topic ?? "all"; update(); }));
+    update();
+  }
+</script>

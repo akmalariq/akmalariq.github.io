@@ -1,0 +1,40 @@
+---
+title: "Cara merapikan absensi dan cuti karyawan tanpa spreadsheet berantakan"
+description: "Mulai dari satu daftar karyawan, catatan kehadiran dan alur persetujuan cuti sebelum beralih ke sistem HRIS yang lebih lengkap."
+pubDate: 2026-12-29
+lang: id
+category: Business Automation
+tags: [hris, absensi, cuti, business-automation, indonesia]
+level: Foundations
+draft: false
+---
+
+Bisnis kecil sering memulai pengelolaan karyawan dengan spreadsheet. Itu masuk akal: mudah dibuat, tidak perlu pelatihan panjang, dan bisa diubah kapan saja. Masalahnya muncul ketika data karyawan, absensi, dan persetujuan cuti tersebar di beberapa file.
+
+## Mulai dari tiga sumber data
+
+| Data | Kolom minimum |
+| --- | --- |
+| Karyawan | ID, nama, departemen, status, tanggal bergabung |
+| Kehadiran | ID karyawan, tanggal, jam masuk, jam pulang, catatan |
+| Cuti | ID pengajuan, ID karyawan, tanggal mulai, tanggal selesai, status |
+
+Gunakan ID yang stabil, bukan nama, untuk menghubungkan ketiga tabel. Nama bisa berubah atau sama dengan nama karyawan lain.
+
+## Buat alur persetujuan yang jelas
+
+Karyawan mengajukan cuti, atasan memeriksa jadwal tim, lalu HR meninjau keputusan. Simpan waktu pengajuan dan keputusan serta siapa yang menyetujuinya. Jangan menghapus riwayat saat ada perubahan.
+
+Status sederhana seperti menunggu, disetujui, ditolak, dan dibatalkan sudah cukup untuk memulai. Tentukan siapa yang boleh melihat dan mengubah setiap status.
+
+## Ukur masalah sebelum membeli software
+
+Selama satu periode, catat berapa lama tim mengumpulkan absensi, berapa koreksi yang diperlukan, dan berapa pengajuan yang terlambat diproses. Bandingkan ukuran yang sama setelah perubahan.
+
+Tidak semua bisnis perlu sistem yang kompleks. Proses yang jelas dan satu sumber data yang konsisten lebih penting daripada banyak fitur.
+
+## Coba alurnya
+
+[Lihat HRIS untuk perusahaan Indonesia](https://hris.akmalariq.dev/). Kamu juga bisa [mendiskusikan proses manual yang ingin diperbaiki](https://akmalariq.dev/#contact).
+
+Jangan memasukkan data karyawan asli ke demo publik. Untuk penggunaan produksi, akses, penyimpanan, pencadangan, dan perlindungan data harus dirancang sesuai kebutuhan perusahaan.
